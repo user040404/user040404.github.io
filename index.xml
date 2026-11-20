@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Tue, 10 Nov 2026 14:26:27 +0900</lastBuildDate>
+			<lastBuildDate>Fri, 20 Nov 2026 17:50:32 +0900</lastBuildDate>
 		
 			<atom:link href="https://user040404.github.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>脱ワープロソフトのすすめ</title>
+				<link>https://user040404.github.io/document.html</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
+				<guid>https://user040404.github.io/document.html</guid>
+				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;ここではWindowsでワープロソフトを使わずに文書を作成する方法を紹介します。以下で紹介する方法ならワープロソフトよりも見栄えのいい文書を簡単に作成できます。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>お気に入りのソフト</title>
 				<link>https://user040404.github.io/applications.html</link>
@@ -103,13 +110,6 @@
 				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
 				<guid>https://user040404.github.io/dsp.html</guid>
 				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;オーディオプレーヤの再生時にフィルターとして機能するDSPについて説明します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;dspの機能&#34;&gt;DSPの機能&lt;/h2&gt;&#xA;&lt;p&gt;主なDSPとしてイコライザ・コンプレッサ・リバーブがあります。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>脱ワープロソフトのすすめ</title>
-				<link>https://user040404.github.io/document.html</link>
-				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
-				<guid>https://user040404.github.io/document.html</guid>
-				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;ここではWindowsでワープロソフトを使わずに文書を作成する方法を紹介します。以下で紹介する方法ならワープロソフトよりも見栄えのいい文書を簡単に作成できます。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>ウェブサイト開設の手引き</title>
