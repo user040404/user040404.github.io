@@ -9,7 +9,7 @@
 </head>
 <body><header>
 <script type="text/javascript" src="//xa.shinobi.jp/ufo/190668700"></script><noscript><a href="//xa.shinobi.jp/bin/gg?190668700" target="_blank"><img src="//xa.shinobi.jp/bin/ll?190668700" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript>
-<div id="date"><time datetime="2026-11-20 17:50:32">2026-11-20 17:50:32</time></div>
+<div id="date"><time datetime="2026-11-22 01:44:12">2026-11-22 01:44:12</time></div>
 <div><a href="https://user040404.github.io/">トップページ</a></div>
 <h1>脱ワープロソフトのすすめ</h1>
 <nav id="TableOfContents">
@@ -63,7 +63,7 @@
 			</tr>
 	</tbody>
 </table>
-<p>ここでは処理系およびドキュメントクラスとしてLuaLaTeX/jlreqを使用することにします。<a href="https://texwiki.texjp.org/?jlreq">jlreq</a>は<a href="https://www.w3.org/TR/jlreq/?lang=ja">日本語組版処理の要件</a>を満たしているドキュメントクラスです。</p>
+<p>ここでは処理系およびドキュメントクラスとしてLuaLaTeX/JLReqを使用することにします。<a href="https://texwiki.texjp.org/?jlreq">JLReq</a>は<a href="https://www.w3.org/TR/jlreq/?lang=ja">日本語組版処理の要件</a>を満たしているドキュメントクラスです。</p>
 <h3 id="texに必要なもの">TeXに必要なもの</h3>
 <p>TeXを使用するために必要なものは以下の3つです。</p>
 <table>
@@ -88,14 +88,15 @@
 			</tr>
 	</tbody>
 </table>
-<p>TeXディストリビューションには組版に必要なプログラム(パッケージ)が含まれています。TeXエディタはTeXを使いやすくする統合環境です。ここで紹介しているLyXを使用すれば、ワープロソフトのようなインターフェイスで文書を作成・編集できます。PDFビューアは組版処理されたPDF形式の文書を確認するために使用します。<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
+<p>TeXディストリビューションには組版に必要なプログラム(パッケージ)が含まれています。TeXエディタはTeXを使いやすくする統合環境です。ここで紹介しているLyXを使用すれば、ワープロソフトのようなインターフェイスで文書を作成・編集できます。PDFビューアは組版処理されたPDF形式の文書を表示するために使用します。<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
 <h3 id="texのインストール">TeXのインストール</h3>
+<p>TeXのインストールはインストーラを実行するだけです。</p>
 <p>最初にTeX-Liveをインストールします。インストールの詳細については<a href="https://www.nagaoka-ct.ac.jp/ec/labo/visu/usb/tex2/index.shtml">USBメモリ活用講座【実践編・TeX文書作成環境ポータブル化】</a>を参照してください。フルインストールではなく必要なパッケージのみをインストールするようにしたほうがいいでしょう。</p>
 <p>次にLyXをインストールします。<a href="https://www.lyx.org/WebJa.Home">LyXの公式サイト</a>から最新のインストーラをダウンロードして実行してください。<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>TeX-Liveのインストール先を変更した場合、latex.exeの場所を聞かれることがあるので、TeX-Liveのインストール先にあるlatex.exeのパス(C:\texlive\2026\bin\windowsなど)を指定するようにしてください。</p>
 <p>最後にSumatraPDFをインストールします。<a href="https://www.sumatrapdfreader.org/free-pdf-reader">SumatraPDFの公式サイト</a>から最新版をダウンロードしてインストールしてください。</p>
 <h3 id="lyxの初期設定">LyXの初期設定</h3>
 <p>LyXで文書の作成を始める前にLyXの初期設定を済ませておきます。</p>
-<p>最初にTeXのインストール状況を確認します。LyXを起動したらメニューから [ツール] &gt; [TeX情報] を選択してください。表示されたダイアログにファイル名がリストされなければ、以下のようにしてLyXにTeXの場所を教えてやる必要があります。</p>
+<p>最初にTeXのインストール状況を確認します。LyXを起動したらメニューから [ツール] &gt; [TeX情報] を選択してください。表示されたダイアログにファイルがリストされなければ、以下のようにしてLyXにTeXの場所を教えてやる必要があります。</p>
 <ol>
 <li>メニューから [ツール] &gt; [設定] を選択して左のリストから[パス]を選択します。</li>
 <li>[PATH接頭辞]にTeX-Liveのインストール先にあるlatex.exeのパスを追加します。</li>
