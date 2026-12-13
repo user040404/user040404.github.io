@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Sun, 22 Nov 2026 02:04:25 +0900</lastBuildDate>
+			<lastBuildDate>Mon, 14 Dec 2026 07:04:50 +0900</lastBuildDate>
 		
 			<atom:link href="https://user040404.github.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>ウェブサイト開設の手引き</title>
+				<link>https://user040404.github.io/website.html</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
+				<guid>https://user040404.github.io/website.html</guid>
+				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://ja.wikipedia.org/wiki/Hugo_%28%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%29&#34;&gt;Hugo&lt;/a&gt;で作成したウェブサイトを&lt;a href=&#34;https://ja.wikipedia.org/wiki/GitHub&#34;&gt;GitHub&lt;/a&gt;で公開する方法を紹介します。Hugoは&lt;a href=&#34;https://ja.wikipedia.org/wiki/Markdown&#34;&gt;Markdown&lt;/a&gt;ファイル(*.md)から&lt;a href=&#34;https://ja.wikipedia.org/wiki/HyperText_Markup_Language&#34;&gt;HTML&lt;/a&gt;ファイル(*.html)を生成します。生成されたHTMLファイルをGitHubにアップロードすればウェブサイトが公開されます。HTMLファイルのアップロードには&lt;a href=&#34;https://ja.wikipedia.org/wiki/Git&#34;&gt;Git&lt;/a&gt;を使用します。HugoおよびGitについては&lt;a href=&#34;https://maku77.github.io/&#34;&gt;天才まくまくノート&lt;/a&gt;を参照してください。&lt;/p&gt;&#xA;&lt;h2 id=&#34;hugoおよびgitのインストール&#34;&gt;HugoおよびGitのインストール&lt;/h2&gt;&#xA;&lt;p&gt;HugoおよびGitはコマンドラインで操作するアプリケーションです。ここではコマンドラインの環境としてWindowsターミナルとPowerShellを使用します。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>お気に入りのソフト</title>
 				<link>https://user040404.github.io/applications.html</link>
@@ -110,13 +117,6 @@
 				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
 				<guid>https://user040404.github.io/dsp.html</guid>
 				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;オーディオプレーヤの再生時にフィルターとして機能するDSPについて説明します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;dspの機能&#34;&gt;DSPの機能&lt;/h2&gt;&#xA;&lt;p&gt;主なDSPとしてイコライザ・コンプレッサ・リバーブがあります。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>ウェブサイト開設の手引き</title>
-				<link>https://user040404.github.io/website.html</link>
-				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
-				<guid>https://user040404.github.io/website.html</guid>
-				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://ja.wikipedia.org/wiki/Hugo_%28%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%29&#34;&gt;Hugo&lt;/a&gt;で作成したウェブサイトを&lt;a href=&#34;https://ja.wikipedia.org/wiki/GitHub&#34;&gt;GitHub&lt;/a&gt;で公開する方法を紹介します。Hugoは&lt;a href=&#34;https://ja.wikipedia.org/wiki/Markdown&#34;&gt;Markdown&lt;/a&gt;ファイル(*.md)から&lt;a href=&#34;https://ja.wikipedia.org/wiki/HyperText_Markup_Language&#34;&gt;HTML&lt;/a&gt;ファイル(*.html)を生成します。生成されたHTMLファイルをGitHubにアップロードすればウェブサイトが公開されます。HTMLファイルのアップロードには&lt;a href=&#34;https://ja.wikipedia.org/wiki/Git&#34;&gt;Git&lt;/a&gt;を使用します。HugoおよびGitについては&lt;a href=&#34;https://maku77.github.io/&#34;&gt;天才まくまくノート&lt;/a&gt;を参照してください。&lt;/p&gt;&#xA;&lt;h2 id=&#34;hugoおよびgitのインストール&#34;&gt;HugoおよびGitのインストール&lt;/h2&gt;&#xA;&lt;p&gt;HugoおよびGitはコマンドラインで操作するアプリケーションです。ここではコマンドラインの環境としてWindowsターミナルとPowerShellを使用します。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>テキストのパターンマッチング</title>
