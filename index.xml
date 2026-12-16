@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Wed, 16 Dec 2026 05:09:55 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 16 Dec 2026 13:28:50 +0900</lastBuildDate>
 		
 			<atom:link href="https://user040404.github.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Windowsのカスタマイズ</title>
+				<link>https://user040404.github.io/windows.html</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
+				<guid>https://user040404.github.io/windows.html</guid>
+				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;Windowsを使い始める前にやっておくべきことを紹介します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;パーティションの分割&#34;&gt;パーティションの分割&lt;/h2&gt;&#xA;&lt;p&gt;WindowsはCドライブにインストールされます。したがってWindowsを再インストールするとCドライブに作成したデータはすべて削除されてしまいます。このような場合に備えてCドライブとは別のドライブにデータを保存するのが一般的です。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>PCのセキュリティ対策</title>
 				<link>https://user040404.github.io/security.html</link>
@@ -82,13 +89,6 @@
 				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
 				<guid>https://user040404.github.io/programming.html</guid>
 				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;Windowsでプログラムを作成する方法を紹介します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;プログラミング言語&#34;&gt;プログラミング言語&lt;/h2&gt;&#xA;&lt;p&gt;プログラムを書くために使用する言語、いわゆる&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E8%A8%80%E8%AA%9E&#34;&gt;プログラミング言語&lt;/a&gt;はたくさん存在します。それらのプログラミング言語は、開発の用途や言語の適性によって使い分けられます。&lt;/p&gt;&#xA;&lt;p&gt;以下に掲載するコードは&lt;a href=&#34;https://ja.wikipedia.org/wiki/Rust_%28%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E8%A8%80%E8%AA%9E%29&#34;&gt;Rust&lt;/a&gt;というプログラミング言語で記述されています。Rustは&lt;a href=&#34;https://ja.wikipedia.org/wiki/C%E8%A8%80%E8%AA%9E&#34;&gt;C&lt;/a&gt;および&lt;a href=&#34;https://ja.wikipedia.org/wiki/C%2B%2B&#34;&gt;C++&lt;/a&gt;の後継として期待されている比較的新しいプログラミング言語です。CやC++よりも安全性が高く、CやC++と同じくらい高速なプログラムを作成できます。RustはCやC++と同様、&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2&#34;&gt;システムソフトウェア&lt;/a&gt;の開発に適したプログラミング言語です。システムソフトウェアとはコンピュータのハードウェアを直接操作するようなプログラムのことです。Windowsのデスクトップで動作するような&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2&#34;&gt;アプリケーションソフトウェア&lt;/a&gt;の開発には&lt;a href=&#34;https://ja.wikipedia.org/wiki/Java&#34;&gt;Java&lt;/a&gt;や&lt;a href=&#34;https://ja.wikipedia.org/wiki/C_Sharp&#34;&gt;C#&lt;/a&gt;などのプログラミング言語が向いています。&lt;/p&gt;&#xA;&lt;p&gt;プログラムを作成するにはプログラムのソースコードを編集するためのコードエディタや、ソースファイルから実行ファイルを生成するためのビルドツールなどが必要です。プログラムを作成するために必要なプログラムを総称して&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%83%84%E3%83%BC%E3%83%AB%E3%83%81%E3%82%A7%E3%83%BC%E3%83%B3&#34;&gt;ツールチェーン&lt;/a&gt;といいます。デスクトップアプリケーションを作成するには&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A3%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E3%83%BB%E3%83%84%E3%83%BC%E3%83%AB%E3%82%AD%E3%83%83%E3%83%88&#34;&gt;GUIツールキット&lt;/a&gt;と&lt;a href=&#34;https://ja.wikipedia.org/wiki/GUI%E3%83%93%E3%83%AB%E3%83%80&#34;&gt;GUIビルダ&lt;/a&gt;も必要です。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>Windowsのカスタマイズ</title>
-				<link>https://user040404.github.io/windows.html</link>
-				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
-				<guid>https://user040404.github.io/windows.html</guid>
-				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;Windowsを使い始める前にやっておくべきことを紹介します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;パーティションの分割&#34;&gt;パーティションの分割&lt;/h2&gt;&#xA;&lt;p&gt;WindowsはCドライブにインストールされます。したがってWindowsを再インストールするとCドライブに作成したデータはすべて削除されてしまいます。このような場合に備えてCドライブとは別のドライブにデータを保存するのが一般的です。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Unixの基本事項</title>
