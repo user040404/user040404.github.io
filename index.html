@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 
 <head>
   <meta charset="utf-8" />
@@ -18,52 +18,97 @@
         border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;"
         src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript>
 
-  <div id="head"><a href="./about.html">このサイトについて</a></div>
+  <header class="home-header">
+    <nav class="home-top-nav" aria-label="サイト案内">
+      <a href="./about.html">このサイトについて</a>
+    </nav>
+    <div class="home-intro">
+      <h1>何かをまとめるサイト</h1>
+      <p>学習、PC、ソフトウェアなどの手引きとメモ</p>
+    </div>
+  </header>
 
-  <h1 id="title">何かをまとめるサイト</h1>
+  <main class="home-main">
+    <div class="home-grid">
+      <section class="home-card" aria-labelledby="category-learning">
+        <h2 id="category-learning">学習・PC環境</h2>
+        <ul>
+          <li><a href="./english.html">英語学習の手引</a></li>
+          <li><a href="./pc.html">PC環境のカスタマイズ</a></li>
+          <li><a href="./security.html">PCのセキュリティ対策</a></li>
+        </ul>
+      </section>
 
-  <div class="box">
-    <div class="item"><a href="./english.html">英語学習の手引</a></div>
-    <div class="item"><a href="./pc.html">PC環境のカスタマイズ</a></div>
-    <div class="item"><a href="./security.html">PCのセキュリティ対策</a></div>
-  </div>
-  <div class="box">
-    <div class="item"><a href="./file-types.html">ファイルの種類</a></div>
-    <div class="item"><a href="./pattern-matching.html">テキストのパターンマッチング</a></div>
-  </div>
-  <div class="box">
-    <div class="item"><a href="./windows.html">Windowsのカスタマイズ</a></div>
-    <div class="item"><a href="./fonts_icons.html">フォント・アイコンのカスタマイズ</a></div>
-    <div class="item"><a href="./kana-input.html">かな入力のカスタマイズ</a></div>
-  </div>
-  <div class="box">
-    <div class="item"><a href="./backup.html">ファイルのバックアップ</a></div>
-    <div class="item"><a href="./backup_registry.html">レジストリのバックアップ</a></div>
-  </div>
-  <div class="box">
-    <div class="item"><a href="./document.html">脱ワープロソフトのすすめ</a></div>
-    <div class="item"><a href="./audio-file.html">オーディオファイルの取扱</a></div>
-    <div class="item"><a href="./dsp.html">DSPのカスタマイズ</a></div>
-  </div>
-  <div class="box">
-    <div class="item"><a href="./website.html">ウェブサイト開設の手引</a></div>
-    <div class="item"><a href="./wiki.html">ローカルウィキのすすめ</a></div>
-    <div class="item"><a href="./iptv_radio.html">IPテレビ・ネットラジオの手引</a></div>
-  </div>
-  <div class="box">
-    <div class="item"><a href="./unix.html">Unixの基本事項</a></div>
-    <div class="item"><a href="./unix_install.html">Unixのインストール</a></div>
-    <div class="item"><a href="./unix_usage.html">Unixの基本操作</a></div>
-  </div>
-  <div class="box">
-    <div class="item"><a href="./coding-style.html">コーディングスタイルの例</a></div>
-    <div class="item"><a href="./programming.html">プログラミングの手引</a></div>
-  </div>
-  <div class="box">
-    <div class="item"><a href="./applications.html">お気に入りのソフト</a></div>
-    <div class="item"><a href="./bookmarks.html">お気に入りのサイト</a></div>
-    <div class="item"><a href="./warzone2100.html">Warzone2100クイックスタートガイド</a></div>
-  </div>
+      <section class="home-card" aria-labelledby="category-files">
+        <h2 id="category-files">ファイル・テキスト</h2>
+        <ul>
+          <li><a href="./file-types.html">ファイルの種類</a></li>
+          <li><a href="./pattern-matching.html">テキストのパターンマッチング</a></li>
+        </ul>
+      </section>
+
+      <section class="home-card" aria-labelledby="category-customization">
+        <h2 id="category-customization">Windows・カスタマイズ</h2>
+        <ul>
+          <li><a href="./windows.html">Windowsのカスタマイズ</a></li>
+          <li><a href="./fonts_icons.html">フォント・アイコンのカスタマイズ</a></li>
+          <li><a href="./kana-input.html">かな入力のカスタマイズ</a></li>
+        </ul>
+      </section>
+
+      <section class="home-card" aria-labelledby="category-backup">
+        <h2 id="category-backup">バックアップ</h2>
+        <ul>
+          <li><a href="./backup.html">ファイルのバックアップ</a></li>
+          <li><a href="./backup_registry.html">レジストリのバックアップ</a></li>
+        </ul>
+      </section>
+
+      <section class="home-card" aria-labelledby="category-documents">
+        <h2 id="category-documents">文書・メディア</h2>
+        <ul>
+          <li><a href="./document.html">脱ワープロソフトのすすめ</a></li>
+          <li><a href="./audio-file.html">オーディオファイルの取扱</a></li>
+          <li><a href="./dsp.html">DSPのカスタマイズ</a></li>
+        </ul>
+      </section>
+
+      <section class="home-card" aria-labelledby="category-web">
+        <h2 id="category-web">Web・ネットワーク</h2>
+        <ul>
+          <li><a href="./website.html">ウェブサイト開設の手引</a></li>
+          <li><a href="./wiki.html">ローカルウィキのすすめ</a></li>
+          <li><a href="./iptv_radio.html">IPテレビ・ネットラジオの手引</a></li>
+        </ul>
+      </section>
+
+      <section class="home-card" aria-labelledby="category-unix">
+        <h2 id="category-unix">Unix</h2>
+        <ul>
+          <li><a href="./unix.html">Unixの基本事項</a></li>
+          <li><a href="./unix_install.html">Unixのインストール</a></li>
+          <li><a href="./unix_usage.html">Unixの基本操作</a></li>
+        </ul>
+      </section>
+
+      <section class="home-card" aria-labelledby="category-programming">
+        <h2 id="category-programming">プログラミング</h2>
+        <ul>
+          <li><a href="./coding-style.html">コーディングスタイルの例</a></li>
+          <li><a href="./programming.html">プログラミングの手引</a></li>
+        </ul>
+      </section>
+
+      <section class="home-card" aria-labelledby="category-resources">
+        <h2 id="category-resources">ソフトウェア・リンク</h2>
+        <ul>
+          <li><a href="./applications.html">お気に入りのソフト</a></li>
+          <li><a href="./bookmarks.html">お気に入りのサイト</a></li>
+          <li><a href="./warzone2100.html">Warzone2100クイックスタートガイド</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
 
   <footer>
     <div>Powered by <a href="https://gohugo.io/">Hugo</a></div>
@@ -71,7 +116,6 @@
         href="https://www.amazon.co.jp/b?_encoding=UTF8&tag=foo23-22&linkCode=ur2&linkId=5c65ecd6930af79eab6fbe1abe8e5cb1&camp=247&creative=1211&node=2127209051">Amazonのパソコン・周辺機器</a>
     </div>
   </footer>
-
 </body>
 
 </html>
