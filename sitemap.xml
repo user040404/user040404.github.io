@@ -2,10 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://user040404.github.io/dsp.html</loc>
-    <lastmod>2026-12-17T14:37:23+09:00</lastmod>
+    <loc>https://user040404.github.io/website.html</loc>
+    <lastmod>2026-12-18T02:45:34+09:00</lastmod>
   </url><url>
     <loc>https://user040404.github.io/index.html</loc>
+    <lastmod>2026-12-18T02:45:34+09:00</lastmod>
+  </url><url>
+    <loc>https://user040404.github.io/dsp.html</loc>
     <lastmod>2026-12-17T14:37:23+09:00</lastmod>
   </url><url>
     <loc>https://user040404.github.io/unix.html</loc>
@@ -28,9 +31,6 @@
   </url><url>
     <loc>https://user040404.github.io/security.html</loc>
     <lastmod>2026-12-16T05:09:55+09:00</lastmod>
-  </url><url>
-    <loc>https://user040404.github.io/website.html</loc>
-    <lastmod>2026-12-14T07:04:50+09:00</lastmod>
   </url><url>
     <loc>https://user040404.github.io/bookmarks.html</loc>
     <lastmod>2026-11-22T02:04:25+09:00</lastmod>
