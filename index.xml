@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Thu, 17 Dec 2026 14:16:01 +0900</lastBuildDate>
+			<lastBuildDate>Thu, 17 Dec 2026 14:21:53 +0900</lastBuildDate>
 		
 			<atom:link href="https://user040404.github.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>DSPのカスタマイズ</title>
+				<link>https://user040404.github.io/dsp.html</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
+				<guid>https://user040404.github.io/dsp.html</guid>
+				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;オーディオプレーヤの再生時にフィルターとして機能するDSPについて説明します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;dspの機能&#34;&gt;DSPの機能&lt;/h2&gt;&#xA;&lt;p&gt;主なDSPとしてイコライザ・コンプレッサ・リバーブがあります。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>ファイルのバックアップ</title>
 				<link>https://user040404.github.io/backup.html</link>
@@ -124,13 +131,6 @@
 				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
 				<guid>https://user040404.github.io/english.html</guid>
 				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;英語をマスターするには訓練を重ねることによってネイティブに近い発音と言語感覚を身につける必要があります。しかし、日本語と英語の間には言語的に大きな差異があり、他の国の人々と比べて日本人は英語の習得に多くの時間(およそ2400時間)を必要とします。また、日本では英語に触れる機会が少なく英語に親しむためには意識的に英語に接する必要があります。ここでは英語を学ぶにあたって何をすべきかを説明します。語学に王道はありませんが正しい学び方はあります。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>DSPのカスタマイズ</title>
-				<link>https://user040404.github.io/dsp.html</link>
-				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
-				<guid>https://user040404.github.io/dsp.html</guid>
-				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;オーディオプレーヤの再生時にフィルターとして機能するDSPについて説明します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;dspの機能&#34;&gt;DSPの機能&lt;/h2&gt;&#xA;&lt;p&gt;主なDSPとしてイコライザ・コンプレッサ・リバーブがあります。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>テキストのパターンマッチング</title>
