@@ -9,7 +9,7 @@
 </head>
 <body><header>
 <script type="text/javascript" src="//xa.shinobi.jp/ufo/190668700"></script><noscript><a href="//xa.shinobi.jp/bin/gg?190668700" target="_blank"><img src="//xa.shinobi.jp/bin/ll?190668700" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript>
-<div id="date"><time datetime="2026-12-18 02:45:34">2026-12-18 02:45:34</time></div>
+<div id="date"><time datetime="2026-12-18 08:18:51">2026-12-18 08:18:51</time></div>
 <div><a href="https://user040404.github.io/">トップページ</a></div>
 <h1>ウェブサイト開設の手引き</h1>
 <nav id="TableOfContents">
@@ -45,28 +45,27 @@
 </header>
 <div id="content">
 <h2 id="はじめに">はじめに</h2>
-<p><a href="https://ja.wikipedia.org/wiki/Hugo_%28%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%29">Hugo</a>で作成したウェブサイトを<a href="https://ja.wikipedia.org/wiki/GitHub">GitHub</a>で公開する方法を紹介します。Hugoは<a href="https://ja.wikipedia.org/wiki/Markdown">Markdown</a>ファイル(*.md)から<a href="https://ja.wikipedia.org/wiki/HyperText_Markup_Language">HTML</a>ファイル(*.html)を生成します。生成されたHTMLファイルをGitHubにアップロードすればウェブサイトが公開されます。HTMLファイルのアップロードには<a href="https://ja.wikipedia.org/wiki/Git">Git</a>を使用します。HugoおよびGitについては<a href="https://maku77.github.io/">天才まくまくノート</a>を参照してください。</p>
+<p>Hugoで作成したウェブサイトをGitHubで公開する方法を紹介します。</p>
+<p><a href="https://ja.wikipedia.org/wiki/Hugo_%28%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%29">Hugo</a>ではウェブページを<a href="https://ja.wikipedia.org/wiki/HyperText_Markup_Language">HTML</a>ではなく<a href="https://ja.wikipedia.org/wiki/Markdown">Markdown</a>で記述します。HugoはMarkdownファイル(*.md)をHTMLファイル(*.html)に変換してくれます。</p>
+<p>ウェブサーバにHTMLファイルをアップロードすると、ブラウザからウェブサイトとしてアクセスできるようになります。ここではウェブサーバとして<a href="https://ja.wikipedia.org/wiki/GitHub">GitHub</a>を使用します。HTMLファイルのアップロードには<a href="https://ja.wikipedia.org/wiki/Git">Git</a>を使用します。</p>
+<p>HugoおよびGitについては<a href="https://maku77.github.io/">天才まくまくノート</a>を参照してください。</p>
 <h2 id="hugoおよびgitのインストール">HugoおよびGitのインストール</h2>
-<p>HugoおよびGitはコマンドラインで操作するアプリケーションです。ここではコマンドラインの環境としてWindowsターミナルとPowerShellを使用します。</p>
-<p>以下のコマンドを入力してHugoおよびGitをインストールします。</p>
+<p>Hugo/Gitはコマンドラインで操作するアプリケーションです。ここではコマンドラインの環境としてWindowsターミナルの<a href="https://ja.wikipedia.org/wiki/PowerShell">PowerShell</a>を使用します。</p>
+<p>Hugo/Gitをインストールするには、ターミナルに以下のコマンドを入力します。</p>
 
 
 <figure class="xCodeBlock">
 
 <div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># winget install Hugo.Hugo.Extended Git.Git</span></span></code></pre></div></div>
 </figure>
-<!--
-ここではコマンドラインの環境としてMSYS2を使用します。MSYS2については[Unixの基本操作](/unix.html)を参照してください。
-
-MSYS2からHugoおよびGitをインストールします。
-
+<p>以下のコマンドを入力してHugo/Gitのバージョンが表示されたらインストール完了です。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># pacman -S hugo git</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># hugo version
+</span></span><span style="display:flex;"><span># git --version</span></span></code></pre></div></div>
 </figure>
--->
 <h2 id="ウェブサイトの作成">ウェブサイトの作成</h2>
 <p><a href="https://maku77.github.io/p/bt5enw6/">Hugoで新規のWebサイトを作成する</a>の説明にしたがってウェブサイトを作成します。</p>
 <h3 id="ウェブサイトの新規作成">ウェブサイトの新規作成</h3>
@@ -205,7 +204,7 @@ MSYS2からHugoおよびGitをインストールします。
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># echo &#34;uglyurls = true&#34; &gt;&gt;hugo.toml</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># echo &#34;uglyURLs = true&#34; &gt;&gt;hugo.toml</span></span></code></pre></div></div>
 </figure>
 <h2 id="ウェブサイトの公開">ウェブサイトの公開</h2>
 <h3 id="githubアカウントの取得">GitHubアカウントの取得</h3>
