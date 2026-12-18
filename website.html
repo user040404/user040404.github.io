@@ -9,7 +9,7 @@
 </head>
 <body><header>
 <script type="text/javascript" src="//xa.shinobi.jp/ufo/190668700"></script><noscript><a href="//xa.shinobi.jp/bin/gg?190668700" target="_blank"><img src="//xa.shinobi.jp/bin/ll?190668700" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript>
-<div id="date"><time datetime="2026-12-18 10:00:29">2026-12-18 10:00:29</time></div>
+<div id="date"><time datetime="2026-12-18 10:12:50">2026-12-18 10:12:50</time></div>
 <div><a href="https://user040404.github.io/">トップページ</a></div>
 <h1>ウェブサイト開設の手引き</h1>
 <nav id="TableOfContents">
@@ -151,11 +151,11 @@
 </figure>
 <p>ウェブブラウザからhttp://localhost:1313/にアクセスするとウェブサイトのトップページが表示され、作成した記事のリンクをクリックすると記事が表示されます。</p>
 <p>通常はウェブサーバを起動させた状態でコンテンツの更新作業を行います。contentディレクトリの内容が変更されるとウェブブラウザが自動的にリロードされます。</p>
-<p>ウェブサーバを起動させる以下のような関数をファイルprofile.ps1に定義しておくといいでしょう。</p>
+<p>ウェブサーバを起動させる以下のような関数をファイル%UserProfile%\Documents\PowerShell\profile.ps1に定義しておくといいでしょう。</p>
 
 
 <figure class="xCodeBlock">
-<figcaption class="xCodeBlock_title">profile.ps1</figcaption>
+<figcaption class="xCodeBlock_title">%UserProfile%\Documents\PowerShell\profile.ps1</figcaption>
 <div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#66d9ef">function</span> Start-HugoServer {
 </span></span><span style="display:flex;"><span>    $websiteDirectory = Join-Path -Path $HOME -ChildPath <span style="color:#e6db74">&#39;my_website&#39;</span>
 </span></span><span style="display:flex;"><span>
