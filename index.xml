@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Sat, 19 Dec 2026 08:20:31 +0900</lastBuildDate>
+			<lastBuildDate>Sat, 19 Dec 2026 08:58:31 +0900</lastBuildDate>
 		
 			<atom:link href="https://user040404.github.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>ファイルのバックアップ</title>
+				<link>https://user040404.github.io/backup.html</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
+				<guid>https://user040404.github.io/backup.html</guid>
+				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;ファイルをバックアップする方法を紹介します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;バックアップの準備&#34;&gt;バックアップの準備&lt;/h2&gt;&#xA;&lt;h3 id=&#34;ディスクの構成&#34;&gt;ディスクの構成&lt;/h3&gt;&#xA;&lt;p&gt;ここでは以下のようなディスクの構成を想定します。&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;内蔵のSSD&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;外付けのハードディスク&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;CドライブおよびDドライブ&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Eドライブ&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;CドライブにインストールしたWindowsの再インストールに備えて、CドライブからDドライブに必要なファイルをバックアップします。自身が作成・ダウンロードしたファイルはすべてDドライブに保存するようにします。さらにSSDの故障に備えてハードディスク(DドライブからEドライブ)にもバックアップします。SSDにCドライブしかない場合は新たにDドライブを作成してください。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>ファイルの種類</title>
 				<link>https://user040404.github.io/file-types.html</link>
@@ -40,13 +47,6 @@
 				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
 				<guid>https://user040404.github.io/unix.html</guid>
 				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%83%91%E3%83%BC%E3%82%BD%E3%83%8A%E3%83%AB%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%82%BF&#34;&gt;パーソナルコンピュータ&lt;/a&gt;(PC)を使用するには最初に&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%82%AA%E3%83%9A%E3%83%AC%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0&#34;&gt;オペレーティングシステム&lt;/a&gt;(OS)というソフトウェアをインストールする必要があります。市販のPCには&lt;a href=&#34;https://ja.wikipedia.org/wiki/Microsoft_Windows&#34;&gt;Windows&lt;/a&gt;というOSが付属していますがWindowsではなく&lt;a href=&#34;https://ja.wikipedia.org/wiki/Unix%E7%B3%BB&#34;&gt;Unix系&lt;/a&gt;のOS(&lt;a href=&#34;https://ja.wikipedia.org/wiki/FreeBSD&#34;&gt;FreeBSD&lt;/a&gt;や&lt;a href=&#34;https://ja.wikipedia.org/wiki/Linux&#34;&gt;Linux&lt;/a&gt;)を使用することもできます。&lt;!-- またMSYS2などを使用してWindowsにUnixライクな環境を導入することもできます。 --&gt;ここでは&lt;a href=&#34;https://ja.wikipedia.org/wiki/UNIX&#34;&gt;Unix&lt;/a&gt;を使用するにあたって知っておきたい事柄を紹介します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;ディストリビューション&#34;&gt;ディストリビューション&lt;/h2&gt;&#xA;&lt;p&gt;さまざまな&lt;a href=&#34;https://ja.wikipedia.org/wiki/Linux%E3%83%87%E3%82%A3%E3%82%B9%E3%83%88%E3%83%AA%E3%83%93%E3%83%A5%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3&#34;&gt;ディストリビューション&lt;/a&gt;(配布形態)が存在しますが大きな違いはありません。多くのディストリビューションが無料で提供されています。&lt;/p&gt;&#xA;&lt;h2 id=&#34;ユーザインターフェイス&#34;&gt;ユーザインターフェイス&lt;/h2&gt;&#xA;&lt;p&gt;コマンドを直接入力するキーボード操作中心のインターフェイス(&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%A6%E3%83%BC%E3%82%B6%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%95%E3%82%A7%E3%83%BC%E3%82%B9&#34;&gt;キャラクタユーザインターフェイス&lt;/a&gt;)ですが、Windowsのようなデスクトップ環境(&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%82%B0%E3%83%A9%E3%83%95%E3%82%A3%E3%82%AB%E3%83%AB%E3%83%A6%E3%83%BC%E3%82%B6%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%95%E3%82%A7%E3%83%BC%E3%82%B9&#34;&gt;グラフィカルユーザインターフェイス&lt;/a&gt;)でも操作できます。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>ファイルのバックアップ</title>
-				<link>https://user040404.github.io/backup.html</link>
-				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
-				<guid>https://user040404.github.io/backup.html</guid>
-				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;ファイルをバックアップする方法を紹介します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;バックアップの準備&#34;&gt;バックアップの準備&lt;/h2&gt;&#xA;&lt;h3 id=&#34;ディスクの構成&#34;&gt;ディスクの構成&lt;/h3&gt;&#xA;&lt;p&gt;ここでは以下のようなディスクの構成を想定します。&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;内蔵のSSD&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;外付けのハードディスク&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;CドライブおよびDドライブ&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Eドライブ&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;CドライブにインストールしたWindowsの再インストールに備えてCドライブからDドライブにファイルをバックアップします。自身が作成・ダウンロードしたファイルはすべてDドライブに保存します。さらにSSDの故障に備えてハードディスク(DドライブからEドライブ)にもバックアップします。SSDにCドライブしかない場合は新たにDドライブを作成してください。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>フォント・アイコンのカスタマイズ</title>
