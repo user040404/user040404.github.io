@@ -9,7 +9,7 @@
 </head>
 <body><header>
 <script type="text/javascript" src="//xa.shinobi.jp/ufo/190668700"></script><noscript><a href="//xa.shinobi.jp/bin/gg?190668700" target="_blank"><img src="//xa.shinobi.jp/bin/ll?190668700" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript>
-<div id="date"><time datetime="2026-12-22 08:44:57">2026-12-22 08:44:57</time></div>
+<div id="date"><time datetime="2026-12-22 09:02:59">2026-12-22 09:02:59</time></div>
 <div><a href="https://user040404.github.io/">トップページ</a></div>
 <h1>レジストリのバックアップ</h1>
 <nav id="TableOfContents">
@@ -134,7 +134,7 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e"># ユーザープロファイル配下にエクスポート先を作り、指定キーを .reg 形式で保存します。</span>
 </span></span><span style="display:flex;"><span>$profileDirectory = $HOME
-</span></span><span style="display:flex;"><span>$registryExportFolder = Join-Path -Path $profileDirectory -ChildPath <span style="color:#e6db74">&#39;exported-reg-keys&#39;</span>
+</span></span><span style="display:flex;"><span>$registryExportFolder = Join-Path -Path $profileDirectory -ChildPath <span style="color:#e6db74">&#39;ExportedRegKeys&#39;</span>
 </span></span><span style="display:flex;"><span>$logDirectory = $registryExportFolder
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> (Test-Path -LiteralPath $logDirectory -PathType Container)) {
 </span></span><span style="display:flex;"><span>    New-Item -ItemType Directory -Path $logDirectory -Force -ErrorAction Stop | Out-Null
