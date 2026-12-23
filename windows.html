@@ -90,8 +90,8 @@
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># winget update -r
-</span></span><span style="display:flex;"><span># winget install Microsoft.PowerShell Microsoft.Edit sharkdp.bat GNU.Wget2</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># winget update -r
+</span></span><span style="display:flex"><span># winget install Microsoft.PowerShell Microsoft.Edit sharkdp.bat GNU.Wget2</span></span></code></pre></div></div>
 </figure>
 <p>ターミナルのメニューから[設定]を選択するとターミナルの見た目や機能を細かくカスタマイズできます。コンソールアプリケーション(CUIのアプリケーション)をよく使用するのであれば、ターミナルのフォントや配色を見やすいものにしておきましょう。[プロファイル]の [既定値] &gt; [外観] からフォントを指定できます。ターミナル用のフォントとしてCascadiaが用意されています。日本語に対応した見やすいフォントとしては<a href="https://github.com/yuru7/udev-gothic">UDEV-Gothic</a>や<a href="https://github.com/yuru7/PlemolJP">PlemolJP</a>などがあります。</p>
 <p>ターミナルでWindowsを操作するにはPowerShellを使用します。PowerShellは従来のコマンドプロンプトを置き換えるものです。コマンドプロンプトは機能が乏しく、ほとんど使い物になりませんでした。オブジェクト指向のPowerShellでは、やりたいことを簡単に記述できるようになりました。さまざまなデータとそれらのデータを扱う処理をひとまとめにしたものがオブジェクトです。</p>
@@ -101,334 +101,334 @@
 
 <figure class="xCodeBlock">
 <figcaption class="xCodeBlock_title">%UserProfile%\Documents\PowerShell\profile.ps1</figcaption>
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># サブプロファイルスクリプトのディレクトリパスを設定</span>
-</span></span><span style="display:flex;"><span>$path = Split-Path -Path $PROFILE.CurrentUserCurrentHost
-</span></span><span style="display:flex;"><span>$profileScriptsPath = Join-Path -Path $path -ChildPath <span style="color:#e6db74">&#34;profile.d&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># profile.dフォルダ内のすべての*.ps1スクリプトをインポート</span>
-</span></span><span style="display:flex;"><span>Get-ChildItem -Path $profileScriptsPath -Filter <span style="color:#e6db74">&#34;*.ps1&#34;</span> | ForEach-Object {
-</span></span><span style="display:flex;"><span>    . $_.FullName
-</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-powershell" data-lang="powershell"><span style="display:flex"><span><span style="color:#75715e"># サブプロファイルスクリプトのディレクトリパスを設定</span>
+</span></span><span style="display:flex"><span>$path = Split-Path -Path $PROFILE.CurrentUserCurrentHost
+</span></span><span style="display:flex"><span>$profileScriptsPath = Join-Path -Path $path -ChildPath <span style="color:#e6db74">&#34;profile.d&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># profile.dフォルダ内のすべての*.ps1スクリプトをインポート</span>
+</span></span><span style="display:flex"><span>Get-ChildItem -Path $profileScriptsPath -Filter <span style="color:#e6db74">&#34;*.ps1&#34;</span> | ForEach-Object {
+</span></span><span style="display:flex"><span>    . $_.FullName
+</span></span><span style="display:flex"><span>}</span></span></code></pre></div></div>
 </figure>
 <p>settings.ps1にはPowerShellの全般的な設定を記述します。</p>
 
 
 <figure class="xCodeBlock">
 <figcaption class="xCodeBlock_title">%UserProfile%\Documents\PowerShell\profile.d\settings.ps1</figcaption>
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>$ConfirmPreference = <span style="color:#e6db74">&#39;Medium&#39;</span> <span style="color:#75715e"># PowerShell の確認プロンプトの既定値を「中」に設定します。</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># PowerShell が外部プログラムへ標準入力を渡すときの文字コードを UTF-8 (BOM なし) にします。</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 日本語を含むテキストをパイプで外部コマンドへ渡す場合の文字化けを防ぎます。</span>
-</span></span><span style="display:flex;"><span>$OutputEncoding = [<span style="color:#66d9ef">System.Text.UTF8Encoding</span>]::new($false)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 対話型コンソールの表示文字コードも UTF-8 に統一します。</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 出力がファイルやパイプへリダイレクトされている場合は、呼び出し元の設定を変更しません。</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> [<span style="color:#66d9ef">Console</span>]::IsOutputRedirected) {
-</span></span><span style="display:flex;"><span>    [<span style="color:#66d9ef">Console</span>]::OutputEncoding = $OutputEncoding
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># PSReadLine が利用できるホストでは、Emacs キーバインドと逐次保存型の履歴を有効にします。</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># PowerShell ISE など PSReadLine を使わないホストでもプロファイル読み込みが失敗しないよう確認します。</span>
-</span></span><span style="display:flex;"><span>$setPSReadLineOption = Get-Command -Name Set-PSReadLineOption -ErrorAction SilentlyContinue
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> ($setPSReadLineOption) {
-</span></span><span style="display:flex;"><span>    Set-PSReadLineOption -EditMode Emacs <span style="color:#75715e"># Emacs キーバインドを有効にします。Windows では Ctrl+R で履歴検索、Ctrl+A で行頭へ移動、Ctrl+E で行末へ移動できます。</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 履歴をコマンド実行ごとに保存し、検索できる履歴件数を 5000 件にします。</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> ($setPSReadLineOption.Parameters.ContainsKey(<span style="color:#e6db74">&#39;HistorySaveStyle&#39;</span>)) {
-</span></span><span style="display:flex;"><span>        Set-PSReadLineOption -HistorySaveStyle SaveIncrementally
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> ($setPSReadLineOption.Parameters.ContainsKey(<span style="color:#e6db74">&#39;MaximumHistoryCount&#39;</span>)) {
-</span></span><span style="display:flex;"><span>        Set-PSReadLineOption -MaximumHistoryCount <span style="color:#ae81ff">5000</span>
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 対話型かつ仮想端末対応のときだけ、過去の履歴に基づく入力候補を表示します。</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 古い PSReadLine では未対応のため、パラメーターの有無を先に確認します。</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (
-</span></span><span style="display:flex;"><span>        $setPSReadLineOption.Parameters.ContainsKey(<span style="color:#e6db74">&#39;PredictionSource&#39;</span>) <span style="color:#f92672">-and</span>
-</span></span><span style="display:flex;"><span>        $Host.UI.SupportsVirtualTerminal <span style="color:#f92672">-and</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">-not</span> [<span style="color:#66d9ef">Console</span>]::IsOutputRedirected
-</span></span><span style="display:flex;"><span>    ) {
-</span></span><span style="display:flex;"><span>        Set-PSReadLineOption -PredictionSource History
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># 入力行の末尾に候補を控えめに表示し、入力中の画面占有を避けます。</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> ($setPSReadLineOption.Parameters.ContainsKey(<span style="color:#e6db74">&#39;PredictionViewStyle&#39;</span>)) {
-</span></span><span style="display:flex;"><span>            Set-PSReadLineOption -PredictionViewStyle InlineView
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-powershell" data-lang="powershell"><span style="display:flex"><span>$ConfirmPreference = <span style="color:#e6db74">&#39;Medium&#39;</span> <span style="color:#75715e"># PowerShell の確認プロンプトの既定値を「中」に設定します。</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># PowerShell が外部プログラムへ標準入力を渡すときの文字コードを UTF-8 (BOM なし) にします。</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 日本語を含むテキストをパイプで外部コマンドへ渡す場合の文字化けを防ぎます。</span>
+</span></span><span style="display:flex"><span>$OutputEncoding = [<span style="color:#66d9ef">System.Text.UTF8Encoding</span>]::new($false)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 対話型コンソールの表示文字コードも UTF-8 に統一します。</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 出力がファイルやパイプへリダイレクトされている場合は、呼び出し元の設定を変更しません。</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> [<span style="color:#66d9ef">Console</span>]::IsOutputRedirected) {
+</span></span><span style="display:flex"><span>    [<span style="color:#66d9ef">Console</span>]::OutputEncoding = $OutputEncoding
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># PSReadLine が利用できるホストでは、Emacs キーバインドと逐次保存型の履歴を有効にします。</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># PowerShell ISE など PSReadLine を使わないホストでもプロファイル読み込みが失敗しないよう確認します。</span>
+</span></span><span style="display:flex"><span>$setPSReadLineOption = Get-Command -Name Set-PSReadLineOption -ErrorAction SilentlyContinue
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> ($setPSReadLineOption) {
+</span></span><span style="display:flex"><span>    Set-PSReadLineOption -EditMode Emacs <span style="color:#75715e"># Emacs キーバインドを有効にします。Windows では Ctrl+R で履歴検索、Ctrl+A で行頭へ移動、Ctrl+E で行末へ移動できます。</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#75715e"># 履歴をコマンド実行ごとに保存し、検索できる履歴件数を 5000 件にします。</span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">if</span> ($setPSReadLineOption.Parameters.ContainsKey(<span style="color:#e6db74">&#39;HistorySaveStyle&#39;</span>)) {
+</span></span><span style="display:flex"><span>        Set-PSReadLineOption -HistorySaveStyle SaveIncrementally
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">if</span> ($setPSReadLineOption.Parameters.ContainsKey(<span style="color:#e6db74">&#39;MaximumHistoryCount&#39;</span>)) {
+</span></span><span style="display:flex"><span>        Set-PSReadLineOption -MaximumHistoryCount <span style="color:#ae81ff">5000</span>
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#75715e"># 対話型かつ仮想端末対応のときだけ、過去の履歴に基づく入力候補を表示します。</span>
+</span></span><span style="display:flex"><span>    <span style="color:#75715e"># 古い PSReadLine では未対応のため、パラメーターの有無を先に確認します。</span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">if</span> (
+</span></span><span style="display:flex"><span>        $setPSReadLineOption.Parameters.ContainsKey(<span style="color:#e6db74">&#39;PredictionSource&#39;</span>) <span style="color:#f92672">-and</span>
+</span></span><span style="display:flex"><span>        $Host.UI.SupportsVirtualTerminal <span style="color:#f92672">-and</span>
+</span></span><span style="display:flex"><span>        <span style="color:#f92672">-not</span> [<span style="color:#66d9ef">Console</span>]::IsOutputRedirected
+</span></span><span style="display:flex"><span>    ) {
+</span></span><span style="display:flex"><span>        Set-PSReadLineOption -PredictionSource History
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>        <span style="color:#75715e"># 入力行の末尾に候補を控えめに表示し、入力中の画面占有を避けます。</span>
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">if</span> ($setPSReadLineOption.Parameters.ContainsKey(<span style="color:#e6db74">&#39;PredictionViewStyle&#39;</span>)) {
+</span></span><span style="display:flex"><span>            Set-PSReadLineOption -PredictionViewStyle InlineView
+</span></span><span style="display:flex"><span>        }
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>}</span></span></code></pre></div></div>
 </figure>
 <p>functions.ps1には自分が行う作業をコマンド(関数)として定義します。</p>
 
 
 <figure class="xCodeBlock">
 <figcaption class="xCodeBlock_title">%UserProfile%\Documents\PowerShell\profile.d\functions.ps1</figcaption>
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 現在のユーザー・現在のホスト用プロファイルが置かれているフォルダーへ移動します。</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># $PROFILE.CurrentUserCurrentHost はプロファイル「ファイル」のパスなので、</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># その親フォルダーを取り出して Set-Location に渡します。</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> Set-LocationToProfileDirectory {
-</span></span><span style="display:flex;"><span>    $profileDirectory = Split-Path -Path $PROFILE.CurrentUserCurrentHost -Parent
-</span></span><span style="display:flex;"><span>    Set-Location -LiteralPath $profileDirectory
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># PowerShell から参照できる環境変数を、名前順に一覧表示します。</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 値に空白などが含まれていても見やすいよう、表形式で出力します。</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> Show-EnvironmentVariables {
-</span></span><span style="display:flex;"><span>    Get-ChildItem -LiteralPath Env<span style="color:#960050;background-color:#1e0010">:</span> |
-</span></span><span style="display:flex;"><span>    Sort-Object -Property Name |
-</span></span><span style="display:flex;"><span>    Format-Table -Property Name, Value -AutoSize
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 指定したコマンド名に対応する実行ファイルのフルパスを表示します。</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 同名の実行ファイルが PATH 上に複数ある場合は、見つかったすべてのパスを返します。</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> Get-ExecutablePath {
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">param</span> (
-</span></span><span style="display:flex;"><span>        [Parameter(<span style="color:#a6e22e">Mandatory</span> = $true, <span style="color:#a6e22e">Position</span> = <span style="color:#ae81ff">0</span>)]
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">string[]</span>]$Name
-</span></span><span style="display:flex;"><span>    )
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">foreach</span> ($commandName <span style="color:#66d9ef">in</span> $Name) {
-</span></span><span style="display:flex;"><span>        Get-Command -Name $commandName -CommandType Application -All -ErrorAction Stop |
-</span></span><span style="display:flex;"><span>        Select-Object -ExpandProperty Source
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Unix の sudo のように、指定した PowerShell スクリプトブロックを UAC の昇格確認後に管理者権限で実行します。</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 例: sudo { Get-ChildItem -LiteralPath &#39;C:\Windows&#39; }</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 昇格後は別の PowerShell プロセスで実行されるため、呼び出し元の変数や関数は引き継がれず、</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># コマンドの標準出力・標準エラーは昇格したプロセス側のウィンドウに表示されます。</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> Invoke-ElevatedCommand {
-</span></span><span style="display:flex;"><span>    [CmdletBinding()]
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">param</span> (
-</span></span><span style="display:flex;"><span>        [Parameter(<span style="color:#a6e22e">Mandatory</span> = $true, <span style="color:#a6e22e">Position</span> = <span style="color:#ae81ff">0</span>)]
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">scriptblock</span>]$ScriptBlock
-</span></span><span style="display:flex;"><span>    )
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    $ConfirmPreference = <span style="color:#e6db74">&#39;None&#39;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 現在の PowerShell と同じエディションの実行ファイルを選びます。</span>
-</span></span><span style="display:flex;"><span>    $executableName = <span style="color:#66d9ef">if</span> ($PSVersionTable.PSEdition <span style="color:#f92672">-eq</span> <span style="color:#e6db74">&#39;Core&#39;</span>) { <span style="color:#e6db74">&#39;pwsh.exe&#39;</span> } <span style="color:#66d9ef">else</span> { <span style="color:#e6db74">&#39;powershell.exe&#39;</span> }
-</span></span><span style="display:flex;"><span>    $powerShellPath = Join-Path -Path $PSHOME -ChildPath $executableName
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> (Test-Path -LiteralPath $powerShellPath -PathType Leaf)) {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">throw</span> <span style="color:#e6db74">&#34;昇格実行に使う PowerShell が見つかりません: </span>$powerShellPath<span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># スクリプトブロックを UTF-16LE の Base64 にして、引用符や日本語を含む内容も安全に子プロセスへ渡します。</span>
-</span></span><span style="display:flex;"><span>    $scriptBlockText = [<span style="color:#66d9ef">System.Convert</span>]::ToBase64String(
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">System.Text.Encoding</span>]::Unicode.GetBytes($ScriptBlock.ToString())
-</span></span><span style="display:flex;"><span>    )
-</span></span><span style="display:flex;"><span>    $elevatedScript = <span style="color:#e6db74">@&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">`</span>$ErrorActionPreference<span style="color:#e6db74"> = &#39;Stop&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">`</span>$scriptText<span style="color:#e6db74"> = [System.Text.Encoding]::Unicode.GetString([System.Convert]::FromBase64String(&#39;</span>$scriptBlockText<span style="color:#e6db74">&#39;))
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">try {
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &amp; ([scriptblock]::Create(`</span>$scriptText<span style="color:#e6db74">))
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    if (`</span>$null<span style="color:#e6db74"> -ne `</span>$LASTEXITCODE<span style="color:#e6db74">) {
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        exit `</span>$LASTEXITCODE<span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    }
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">}
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">catch {
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    [Console]::Error.WriteLine(`</span>$_<span style="color:#e6db74">.Exception.ToString())
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    exit 1
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">}
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34;@</span>
-</span></span><span style="display:flex;"><span>    $encodedCommand = [<span style="color:#66d9ef">System.Convert</span>]::ToBase64String(
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">System.Text.Encoding</span>]::Unicode.GetBytes($elevatedScript)
-</span></span><span style="display:flex;"><span>    )
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># UAC の確認を表示し、処理が終わるまで待って終了コードを取得します。</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ファイルシステム以外のプロバイダー上では、ユーザーのホームフォルダーを作業場所にします。</span>
-</span></span><span style="display:flex;"><span>    $currentLocation = Get-Location
-</span></span><span style="display:flex;"><span>    $workingDirectory = <span style="color:#66d9ef">if</span> ($currentLocation.Provider.Name <span style="color:#f92672">-eq</span> <span style="color:#e6db74">&#39;FileSystem&#39;</span>) {
-</span></span><span style="display:flex;"><span>        $currentLocation.Path
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span> {
-</span></span><span style="display:flex;"><span>        $HOME
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>    $process = Start-Process `
-</span></span><span style="display:flex;"><span>        -FilePath $powerShellPath `
-</span></span><span style="display:flex;"><span>        -ArgumentList @(<span style="color:#e6db74">&#39;-NoProfile&#39;</span>, <span style="color:#e6db74">&#39;-EncodedCommand&#39;</span>, $encodedCommand) `
-</span></span><span style="display:flex;"><span>        -Verb RunAs `
-</span></span><span style="display:flex;"><span>        -WorkingDirectory $workingDirectory `
-</span></span><span style="display:flex;"><span>        -Wait `
-</span></span><span style="display:flex;"><span>        -PassThru `
-</span></span><span style="display:flex;"><span>        -ErrorAction Stop
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> ($process.ExitCode <span style="color:#f92672">-ne</span> <span style="color:#ae81ff">0</span>) {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">throw</span> <span style="color:#e6db74">&#34;昇格した PowerShell が終了コード </span>$($process.ExitCode)<span style="color:#e6db74"> で終了しました。&#34;</span>
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Unix の touch のように、存在しないファイルを空の状態で作成し、既存ファイルの内容は保ったまま</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 最終アクセス時刻と最終更新時刻を現在時刻に設定します。既存のディレクトリも対象にできます。</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> Set-FileTimestamp {
-</span></span><span style="display:flex;"><span>    [CmdletBinding()]
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">param</span> (
-</span></span><span style="display:flex;"><span>        [Parameter(<span style="color:#a6e22e">Mandatory</span> = $true, <span style="color:#a6e22e">Position</span> = <span style="color:#ae81ff">0</span>, <span style="color:#a6e22e">ValueFromPipeline</span> = $true, <span style="color:#a6e22e">ValueFromPipelineByPropertyName</span> = $true)]
-</span></span><span style="display:flex;"><span>        [Alias(<span style="color:#e6db74">&#39;FullName&#39;</span>)]
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">string[]</span>]$Path
-</span></span><span style="display:flex;"><span>    )
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">process</span> {
-</span></span><span style="display:flex;"><span>        $currentLocation = Get-Location
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> ($currentLocation.Provider.Name <span style="color:#f92672">-ne</span> <span style="color:#e6db74">&#39;FileSystem&#39;</span>) {
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">throw</span> <span style="color:#e6db74">&#39;touch はファイルシステム上のパスで実行してください。&#39;</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">foreach</span> ($targetPath <span style="color:#66d9ef">in</span> $Path) {
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> ([<span style="color:#66d9ef">string</span>]::IsNullOrWhiteSpace($targetPath)) {
-</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">throw</span> <span style="color:#e6db74">&#39;touch の対象パスに空の文字列は指定できません。&#39;</span>
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># PowerShell で一般的な ~/path 表記もホームフォルダーの絶対パスに置き換えます。</span>
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> ($targetPath <span style="color:#f92672">-eq</span> <span style="color:#e6db74">&#39;~&#39;</span>) {
-</span></span><span style="display:flex;"><span>                $targetPath = $HOME
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">elseif</span> ($targetPath.StartsWith(<span style="color:#e6db74">&#39;~\&#39;</span>) <span style="color:#f92672">-or</span> $targetPath.StartsWith(<span style="color:#e6db74">&#39;~/&#39;</span>)) {
-</span></span><span style="display:flex;"><span>                $targetPath = Join-Path -Path $HOME -ChildPath $targetPath.Substring(<span style="color:#ae81ff">2</span>)
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># 相対パスは現在の PowerShell の場所を基準に絶対パスへ変換します。</span>
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> ([<span style="color:#66d9ef">System.IO.Path</span>]::IsPathRooted($targetPath)) {
-</span></span><span style="display:flex;"><span>                $fullPath = [<span style="color:#66d9ef">System.IO.Path</span>]::GetFullPath($targetPath)
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">else</span> {
-</span></span><span style="display:flex;"><span>                $fullPath = [<span style="color:#66d9ef">System.IO.Path</span>]::GetFullPath(
-</span></span><span style="display:flex;"><span>                    (Join-Path -Path $currentLocation.Path -ChildPath $targetPath)
-</span></span><span style="display:flex;"><span>                )
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (Test-Path -LiteralPath $fullPath) {
-</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># 既存ファイルを開いて書き込まないため、内容やファイルサイズは変更しません。</span>
-</span></span><span style="display:flex;"><span>                $item = Get-Item -LiteralPath $fullPath -Force -ErrorAction Stop
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">else</span> {
-</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># OpenOrCreate はファイルがなければ作成し、存在する場合も内容を切り詰めません。</span>
-</span></span><span style="display:flex;"><span>                $stream = [<span style="color:#66d9ef">System.IO.File</span>]::Open(
-</span></span><span style="display:flex;"><span>                    $fullPath,
-</span></span><span style="display:flex;"><span>                    [<span style="color:#66d9ef">System.IO.FileMode</span>]::OpenOrCreate,
-</span></span><span style="display:flex;"><span>                    [<span style="color:#66d9ef">System.IO.FileAccess</span>]::Write,
-</span></span><span style="display:flex;"><span>                    [<span style="color:#66d9ef">System.IO.FileShare</span>]::ReadWrite
-</span></span><span style="display:flex;"><span>                )
-</span></span><span style="display:flex;"><span>                $stream.Dispose()
-</span></span><span style="display:flex;"><span>                $item = Get-Item -LiteralPath $fullPath -Force -ErrorAction Stop
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># ファイルまたはディレクトリのアクセス時刻と更新時刻を同じ現在時刻に設定します。</span>
-</span></span><span style="display:flex;"><span>            $timestamp = Get-Date
-</span></span><span style="display:flex;"><span>            $item.LastAccessTime = $timestamp
-</span></span><span style="display:flex;"><span>            $item.LastWriteTime = $timestamp
-</span></span><span style="display:flex;"><span>            $item.Refresh()
-</span></span><span style="display:flex;"><span>            Write-Output $item
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 現在の PowerShell プロセスで有効な PATH を、登録順と番号を付けて一覧表示します。</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># PATH は前方の項目ほど優先されるため、検索順を保ち、並べ替えずに表示します。</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 空の項目も隠さず表示することで、PATH 内に空要素がある場合も確認できます。</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> Show-Path {
-</span></span><span style="display:flex;"><span>    $pathEntries = <span style="color:#66d9ef">if</span> ($null <span style="color:#f92672">-eq</span> $env:Path) {
-</span></span><span style="display:flex;"><span>        @(<span style="color:#e6db74">&#39;&#39;</span>)
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span> {
-</span></span><span style="display:flex;"><span>        @($env:Path.Split([<span style="color:#66d9ef">char[]</span>]@(<span style="color:#e6db74">&#39;;&#39;</span>)))
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> ($index = <span style="color:#ae81ff">0</span>; $index <span style="color:#f92672">-lt</span> $pathEntries.Count; $index++) {
-</span></span><span style="display:flex;"><span>        $entry = $pathEntries[$index]
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> ([<span style="color:#66d9ef">string</span>]::IsNullOrEmpty($entry)) {
-</span></span><span style="display:flex;"><span>            $entry = <span style="color:#e6db74">&#39;&lt;空の項目&gt;&#39;</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        Write-Output (<span style="color:#e6db74">&#39;{0,2}: {1}&#39;</span> <span style="color:#f92672">-f</span> ($index + <span style="color:#ae81ff">1</span>), $entry)
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># モニター制御とワークステーションロックに使う Windows API を一度だけ読み込みます。</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 型がすでに定義されていれば再読み込みしないため、プロファイルを再読み込みしても衝突しません。</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> Initialize-MonitorControlType {
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> (<span style="color:#e6db74">&#39;PowerShellMonitorControl&#39;</span> <span style="color:#f92672">-as</span> [<span style="color:#66d9ef">type</span>])) {
-</span></span><span style="display:flex;"><span>        Add-Type -TypeDefinition <span style="color:#e6db74">@&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">using System;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">using System.Runtime.InteropServices;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">public static class PowerShellMonitorControl
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">{
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    [DllImport(&#34;user32.dll&#34;, SetLastError = true)]
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    public static extern IntPtr SendMessageTimeout(
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        IntPtr hWnd,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        uint Msg,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        IntPtr wParam,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        IntPtr lParam,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        uint fuFlags,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        uint uTimeout,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        out IntPtr lpdwResult);
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    [DllImport(&#34;user32.dll&#34;, SetLastError = true)]
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    [return: MarshalAs(UnmanagedType.Bool)]
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    public static extern bool LockWorkStation();
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">}
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#39;@</span> -ErrorAction Stop
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># モニターの電源状態をオフにします。PC 自体はスリープ状態にしません。</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Windows の user32.dll に対して SC_MONITORPOWER をブロードキャストし、</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># すべてのディスプレイへ電源オフを要求します。</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> Turn-OffMonitor {
-</span></span><span style="display:flex;"><span>    Initialize-MonitorControlType
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># HWND_BROADCAST、WM_SYSCOMMAND、SC_MONITORPOWER、電源オフ(2)を指定します。</span>
-</span></span><span style="display:flex;"><span>    $result = [<span style="color:#66d9ef">IntPtr</span>]::Zero
-</span></span><span style="display:flex;"><span>    $sendResult = [<span style="color:#66d9ef">PowerShellMonitorControl</span>]::SendMessageTimeout(
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">IntPtr</span>]0xffff,
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">uint32</span>]0x0112,
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">IntPtr</span>]0xf170,
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">IntPtr</span>]<span style="color:#ae81ff">2</span>,
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">uint32</span>]<span style="color:#ae81ff">2</span>,
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">uint32</span>]<span style="color:#ae81ff">5000</span>,
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">ref</span>]$result
-</span></span><span style="display:flex;"><span>    )
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> ($sendResult <span style="color:#f92672">-eq</span> [<span style="color:#66d9ef">IntPtr</span>]::Zero) {
-</span></span><span style="display:flex;"><span>        $win32Error = [<span style="color:#66d9ef">Runtime.InteropServices.Marshal</span>]::GetLastWin32Error()
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">throw</span> [<span style="color:#66d9ef">System.ComponentModel.Win32Exception</span>]::new($win32Error, <span style="color:#e6db74">&#39;モニターをオフにできませんでした。&#39;</span>)
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># まず Windows のワークステーションをロックし、ロック画面への切り替えを待ってから</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Turn-OffMonitor を呼び出してディスプレイをオフにします。</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> Lock-ComputerAndTurn-OffMonitor {
-</span></span><span style="display:flex;"><span>    Initialize-MonitorControlType
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ロック要求が失敗した場合はモニターをオフにせず、原因を呼び出し元へ返します。</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> [<span style="color:#66d9ef">PowerShellMonitorControl</span>]::LockWorkStation()) {
-</span></span><span style="display:flex;"><span>        $win32Error = [<span style="color:#66d9ef">Runtime.InteropServices.Marshal</span>]::GetLastWin32Error()
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">throw</span> [<span style="color:#66d9ef">System.ComponentModel.Win32Exception</span>]::new($win32Error, <span style="color:#e6db74">&#39;コンピューターをロックできませんでした。&#39;</span>)
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ロック画面が表示されてからモニターをオフにするため、短時間待機します。</span>
-</span></span><span style="display:flex;"><span>    Start-Sleep -Seconds <span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span>    Turn-OffMonitor
-</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-powershell" data-lang="powershell"><span style="display:flex"><span><span style="color:#75715e"># 現在のユーザー・現在のホスト用プロファイルが置かれているフォルダーへ移動します。</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># $PROFILE.CurrentUserCurrentHost はプロファイル「ファイル」のパスなので、</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># その親フォルダーを取り出して Set-Location に渡します。</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">function</span> Set-LocationToProfileDirectory {
+</span></span><span style="display:flex"><span>    $profileDirectory = Split-Path -Path $PROFILE.CurrentUserCurrentHost -Parent
+</span></span><span style="display:flex"><span>    Set-Location -LiteralPath $profileDirectory
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># PowerShell から参照できる環境変数を、名前順に一覧表示します。</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 値に空白などが含まれていても見やすいよう、表形式で出力します。</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">function</span> Show-EnvironmentVariables {
+</span></span><span style="display:flex"><span>    Get-ChildItem -LiteralPath Env<span style="color:#960050;background-color:#1e0010">:</span> |
+</span></span><span style="display:flex"><span>    Sort-Object -Property Name |
+</span></span><span style="display:flex"><span>    Format-Table -Property Name, Value -AutoSize
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 指定したコマンド名に対応する実行ファイルのフルパスを表示します。</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 同名の実行ファイルが PATH 上に複数ある場合は、見つかったすべてのパスを返します。</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">function</span> Get-ExecutablePath {
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">param</span> (
+</span></span><span style="display:flex"><span>        [Parameter(<span style="color:#a6e22e">Mandatory</span> = $true, <span style="color:#a6e22e">Position</span> = <span style="color:#ae81ff">0</span>)]
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">string[]</span>]$Name
+</span></span><span style="display:flex"><span>    )
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">foreach</span> ($commandName <span style="color:#66d9ef">in</span> $Name) {
+</span></span><span style="display:flex"><span>        Get-Command -Name $commandName -CommandType Application -All -ErrorAction Stop |
+</span></span><span style="display:flex"><span>        Select-Object -ExpandProperty Source
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Unix の sudo のように、指定した PowerShell スクリプトブロックを UAC の昇格確認後に管理者権限で実行します。</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 例: sudo { Get-ChildItem -LiteralPath &#39;C:\Windows&#39; }</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 昇格後は別の PowerShell プロセスで実行されるため、呼び出し元の変数や関数は引き継がれず、</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># コマンドの標準出力・標準エラーは昇格したプロセス側のウィンドウに表示されます。</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">function</span> Invoke-ElevatedCommand {
+</span></span><span style="display:flex"><span>    [CmdletBinding()]
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">param</span> (
+</span></span><span style="display:flex"><span>        [Parameter(<span style="color:#a6e22e">Mandatory</span> = $true, <span style="color:#a6e22e">Position</span> = <span style="color:#ae81ff">0</span>)]
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">scriptblock</span>]$ScriptBlock
+</span></span><span style="display:flex"><span>    )
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    $ConfirmPreference = <span style="color:#e6db74">&#39;None&#39;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#75715e"># 現在の PowerShell と同じエディションの実行ファイルを選びます。</span>
+</span></span><span style="display:flex"><span>    $executableName = <span style="color:#66d9ef">if</span> ($PSVersionTable.PSEdition <span style="color:#f92672">-eq</span> <span style="color:#e6db74">&#39;Core&#39;</span>) { <span style="color:#e6db74">&#39;pwsh.exe&#39;</span> } <span style="color:#66d9ef">else</span> { <span style="color:#e6db74">&#39;powershell.exe&#39;</span> }
+</span></span><span style="display:flex"><span>    $powerShellPath = Join-Path -Path $PSHOME -ChildPath $executableName
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> (Test-Path -LiteralPath $powerShellPath -PathType Leaf)) {
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">throw</span> <span style="color:#e6db74">&#34;昇格実行に使う PowerShell が見つかりません: </span>$powerShellPath<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#75715e"># スクリプトブロックを UTF-16LE の Base64 にして、引用符や日本語を含む内容も安全に子プロセスへ渡します。</span>
+</span></span><span style="display:flex"><span>    $scriptBlockText = [<span style="color:#66d9ef">System.Convert</span>]::ToBase64String(
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">System.Text.Encoding</span>]::Unicode.GetBytes($ScriptBlock.ToString())
+</span></span><span style="display:flex"><span>    )
+</span></span><span style="display:flex"><span>    $elevatedScript = <span style="color:#e6db74">@&#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">`</span>$ErrorActionPreference<span style="color:#e6db74"> = &#39;Stop&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">`</span>$scriptText<span style="color:#e6db74"> = [System.Text.Encoding]::Unicode.GetString([System.Convert]::FromBase64String(&#39;</span>$scriptBlockText<span style="color:#e6db74">&#39;))
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">try {
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    &amp; ([scriptblock]::Create(`</span>$scriptText<span style="color:#e6db74">))
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    if (`</span>$null<span style="color:#e6db74"> -ne `</span>$LASTEXITCODE<span style="color:#e6db74">) {
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        exit `</span>$LASTEXITCODE<span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    }
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">}
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">catch {
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    [Console]::Error.WriteLine(`</span>$_<span style="color:#e6db74">.Exception.ToString())
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    exit 1
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">}
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34;@</span>
+</span></span><span style="display:flex"><span>    $encodedCommand = [<span style="color:#66d9ef">System.Convert</span>]::ToBase64String(
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">System.Text.Encoding</span>]::Unicode.GetBytes($elevatedScript)
+</span></span><span style="display:flex"><span>    )
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#75715e"># UAC の確認を表示し、処理が終わるまで待って終了コードを取得します。</span>
+</span></span><span style="display:flex"><span>    <span style="color:#75715e"># ファイルシステム以外のプロバイダー上では、ユーザーのホームフォルダーを作業場所にします。</span>
+</span></span><span style="display:flex"><span>    $currentLocation = Get-Location
+</span></span><span style="display:flex"><span>    $workingDirectory = <span style="color:#66d9ef">if</span> ($currentLocation.Provider.Name <span style="color:#f92672">-eq</span> <span style="color:#e6db74">&#39;FileSystem&#39;</span>) {
+</span></span><span style="display:flex"><span>        $currentLocation.Path
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex"><span>        $HOME
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>    $process = Start-Process `
+</span></span><span style="display:flex"><span>        -FilePath $powerShellPath `
+</span></span><span style="display:flex"><span>        -ArgumentList @(<span style="color:#e6db74">&#39;-NoProfile&#39;</span>, <span style="color:#e6db74">&#39;-EncodedCommand&#39;</span>, $encodedCommand) `
+</span></span><span style="display:flex"><span>        -Verb RunAs `
+</span></span><span style="display:flex"><span>        -WorkingDirectory $workingDirectory `
+</span></span><span style="display:flex"><span>        -Wait `
+</span></span><span style="display:flex"><span>        -PassThru `
+</span></span><span style="display:flex"><span>        -ErrorAction Stop
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">if</span> ($process.ExitCode <span style="color:#f92672">-ne</span> <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">throw</span> <span style="color:#e6db74">&#34;昇格した PowerShell が終了コード </span>$($process.ExitCode)<span style="color:#e6db74"> で終了しました。&#34;</span>
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Unix の touch のように、存在しないファイルを空の状態で作成し、既存ファイルの内容は保ったまま</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 最終アクセス時刻と最終更新時刻を現在時刻に設定します。既存のディレクトリも対象にできます。</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">function</span> Set-FileTimestamp {
+</span></span><span style="display:flex"><span>    [CmdletBinding()]
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">param</span> (
+</span></span><span style="display:flex"><span>        [Parameter(<span style="color:#a6e22e">Mandatory</span> = $true, <span style="color:#a6e22e">Position</span> = <span style="color:#ae81ff">0</span>, <span style="color:#a6e22e">ValueFromPipeline</span> = $true, <span style="color:#a6e22e">ValueFromPipelineByPropertyName</span> = $true)]
+</span></span><span style="display:flex"><span>        [Alias(<span style="color:#e6db74">&#39;FullName&#39;</span>)]
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">string[]</span>]$Path
+</span></span><span style="display:flex"><span>    )
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">process</span> {
+</span></span><span style="display:flex"><span>        $currentLocation = Get-Location
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">if</span> ($currentLocation.Provider.Name <span style="color:#f92672">-ne</span> <span style="color:#e6db74">&#39;FileSystem&#39;</span>) {
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">throw</span> <span style="color:#e6db74">&#39;touch はファイルシステム上のパスで実行してください。&#39;</span>
+</span></span><span style="display:flex"><span>        }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">foreach</span> ($targetPath <span style="color:#66d9ef">in</span> $Path) {
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">if</span> ([<span style="color:#66d9ef">string</span>]::IsNullOrWhiteSpace($targetPath)) {
+</span></span><span style="display:flex"><span>                <span style="color:#66d9ef">throw</span> <span style="color:#e6db74">&#39;touch の対象パスに空の文字列は指定できません。&#39;</span>
+</span></span><span style="display:flex"><span>            }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>            <span style="color:#75715e"># PowerShell で一般的な ~/path 表記もホームフォルダーの絶対パスに置き換えます。</span>
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">if</span> ($targetPath <span style="color:#f92672">-eq</span> <span style="color:#e6db74">&#39;~&#39;</span>) {
+</span></span><span style="display:flex"><span>                $targetPath = $HOME
+</span></span><span style="display:flex"><span>            }
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">elseif</span> ($targetPath.StartsWith(<span style="color:#e6db74">&#39;~\&#39;</span>) <span style="color:#f92672">-or</span> $targetPath.StartsWith(<span style="color:#e6db74">&#39;~/&#39;</span>)) {
+</span></span><span style="display:flex"><span>                $targetPath = Join-Path -Path $HOME -ChildPath $targetPath.Substring(<span style="color:#ae81ff">2</span>)
+</span></span><span style="display:flex"><span>            }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>            <span style="color:#75715e"># 相対パスは現在の PowerShell の場所を基準に絶対パスへ変換します。</span>
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">if</span> ([<span style="color:#66d9ef">System.IO.Path</span>]::IsPathRooted($targetPath)) {
+</span></span><span style="display:flex"><span>                $fullPath = [<span style="color:#66d9ef">System.IO.Path</span>]::GetFullPath($targetPath)
+</span></span><span style="display:flex"><span>            }
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex"><span>                $fullPath = [<span style="color:#66d9ef">System.IO.Path</span>]::GetFullPath(
+</span></span><span style="display:flex"><span>                    (Join-Path -Path $currentLocation.Path -ChildPath $targetPath)
+</span></span><span style="display:flex"><span>                )
+</span></span><span style="display:flex"><span>            }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">if</span> (Test-Path -LiteralPath $fullPath) {
+</span></span><span style="display:flex"><span>                <span style="color:#75715e"># 既存ファイルを開いて書き込まないため、内容やファイルサイズは変更しません。</span>
+</span></span><span style="display:flex"><span>                $item = Get-Item -LiteralPath $fullPath -Force -ErrorAction Stop
+</span></span><span style="display:flex"><span>            }
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex"><span>                <span style="color:#75715e"># OpenOrCreate はファイルがなければ作成し、存在する場合も内容を切り詰めません。</span>
+</span></span><span style="display:flex"><span>                $stream = [<span style="color:#66d9ef">System.IO.File</span>]::Open(
+</span></span><span style="display:flex"><span>                    $fullPath,
+</span></span><span style="display:flex"><span>                    [<span style="color:#66d9ef">System.IO.FileMode</span>]::OpenOrCreate,
+</span></span><span style="display:flex"><span>                    [<span style="color:#66d9ef">System.IO.FileAccess</span>]::Write,
+</span></span><span style="display:flex"><span>                    [<span style="color:#66d9ef">System.IO.FileShare</span>]::ReadWrite
+</span></span><span style="display:flex"><span>                )
+</span></span><span style="display:flex"><span>                $stream.Dispose()
+</span></span><span style="display:flex"><span>                $item = Get-Item -LiteralPath $fullPath -Force -ErrorAction Stop
+</span></span><span style="display:flex"><span>            }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>            <span style="color:#75715e"># ファイルまたはディレクトリのアクセス時刻と更新時刻を同じ現在時刻に設定します。</span>
+</span></span><span style="display:flex"><span>            $timestamp = Get-Date
+</span></span><span style="display:flex"><span>            $item.LastAccessTime = $timestamp
+</span></span><span style="display:flex"><span>            $item.LastWriteTime = $timestamp
+</span></span><span style="display:flex"><span>            $item.Refresh()
+</span></span><span style="display:flex"><span>            Write-Output $item
+</span></span><span style="display:flex"><span>        }
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 現在の PowerShell プロセスで有効な PATH を、登録順と番号を付けて一覧表示します。</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># PATH は前方の項目ほど優先されるため、検索順を保ち、並べ替えずに表示します。</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 空の項目も隠さず表示することで、PATH 内に空要素がある場合も確認できます。</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">function</span> Show-Path {
+</span></span><span style="display:flex"><span>    $pathEntries = <span style="color:#66d9ef">if</span> ($null <span style="color:#f92672">-eq</span> $env:Path) {
+</span></span><span style="display:flex"><span>        @(<span style="color:#e6db74">&#39;&#39;</span>)
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex"><span>        @($env:Path.Split([<span style="color:#66d9ef">char[]</span>]@(<span style="color:#e6db74">&#39;;&#39;</span>)))
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">for</span> ($index = <span style="color:#ae81ff">0</span>; $index <span style="color:#f92672">-lt</span> $pathEntries.Count; $index++) {
+</span></span><span style="display:flex"><span>        $entry = $pathEntries[$index]
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">if</span> ([<span style="color:#66d9ef">string</span>]::IsNullOrEmpty($entry)) {
+</span></span><span style="display:flex"><span>            $entry = <span style="color:#e6db74">&#39;&lt;空の項目&gt;&#39;</span>
+</span></span><span style="display:flex"><span>        }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>        Write-Output (<span style="color:#e6db74">&#39;{0,2}: {1}&#39;</span> <span style="color:#f92672">-f</span> ($index + <span style="color:#ae81ff">1</span>), $entry)
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># モニター制御とワークステーションロックに使う Windows API を一度だけ読み込みます。</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 型がすでに定義されていれば再読み込みしないため、プロファイルを再読み込みしても衝突しません。</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">function</span> Initialize-MonitorControlType {
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> (<span style="color:#e6db74">&#39;PowerShellMonitorControl&#39;</span> <span style="color:#f92672">-as</span> [<span style="color:#66d9ef">type</span>])) {
+</span></span><span style="display:flex"><span>        Add-Type -TypeDefinition <span style="color:#e6db74">@&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">using System;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">using System.Runtime.InteropServices;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">public static class PowerShellMonitorControl
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">{
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    [DllImport(&#34;user32.dll&#34;, SetLastError = true)]
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    public static extern IntPtr SendMessageTimeout(
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        IntPtr hWnd,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        uint Msg,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        IntPtr wParam,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        IntPtr lParam,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        uint fuFlags,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        uint uTimeout,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        out IntPtr lpdwResult);
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    [DllImport(&#34;user32.dll&#34;, SetLastError = true)]
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    [return: MarshalAs(UnmanagedType.Bool)]
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    public static extern bool LockWorkStation();
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">}
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#39;@</span> -ErrorAction Stop
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># モニターの電源状態をオフにします。PC 自体はスリープ状態にしません。</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Windows の user32.dll に対して SC_MONITORPOWER をブロードキャストし、</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># すべてのディスプレイへ電源オフを要求します。</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">function</span> Turn-OffMonitor {
+</span></span><span style="display:flex"><span>    Initialize-MonitorControlType
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#75715e"># HWND_BROADCAST、WM_SYSCOMMAND、SC_MONITORPOWER、電源オフ(2)を指定します。</span>
+</span></span><span style="display:flex"><span>    $result = [<span style="color:#66d9ef">IntPtr</span>]::Zero
+</span></span><span style="display:flex"><span>    $sendResult = [<span style="color:#66d9ef">PowerShellMonitorControl</span>]::SendMessageTimeout(
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">IntPtr</span>]0xffff,
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">uint32</span>]0x0112,
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">IntPtr</span>]0xf170,
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">IntPtr</span>]<span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">uint32</span>]<span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">uint32</span>]<span style="color:#ae81ff">5000</span>,
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">ref</span>]$result
+</span></span><span style="display:flex"><span>    )
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">if</span> ($sendResult <span style="color:#f92672">-eq</span> [<span style="color:#66d9ef">IntPtr</span>]::Zero) {
+</span></span><span style="display:flex"><span>        $win32Error = [<span style="color:#66d9ef">Runtime.InteropServices.Marshal</span>]::GetLastWin32Error()
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">throw</span> [<span style="color:#66d9ef">System.ComponentModel.Win32Exception</span>]::new($win32Error, <span style="color:#e6db74">&#39;モニターをオフにできませんでした。&#39;</span>)
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># まず Windows のワークステーションをロックし、ロック画面への切り替えを待ってから</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Turn-OffMonitor を呼び出してディスプレイをオフにします。</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">function</span> Lock-ComputerAndTurn-OffMonitor {
+</span></span><span style="display:flex"><span>    Initialize-MonitorControlType
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#75715e"># ロック要求が失敗した場合はモニターをオフにせず、原因を呼び出し元へ返します。</span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> [<span style="color:#66d9ef">PowerShellMonitorControl</span>]::LockWorkStation()) {
+</span></span><span style="display:flex"><span>        $win32Error = [<span style="color:#66d9ef">Runtime.InteropServices.Marshal</span>]::GetLastWin32Error()
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">throw</span> [<span style="color:#66d9ef">System.ComponentModel.Win32Exception</span>]::new($win32Error, <span style="color:#e6db74">&#39;コンピューターをロックできませんでした。&#39;</span>)
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#75715e"># ロック画面が表示されてからモニターをオフにするため、短時間待機します。</span>
+</span></span><span style="display:flex"><span>    Start-Sleep -Seconds <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex"><span>    Turn-OffMonitor
+</span></span><span style="display:flex"><span>}</span></span></code></pre></div></div>
 </figure>
 <p>aliases.ps1にはコマンドのエイリアス(別名)を指定します。</p>
 
 
 <figure class="xCodeBlock">
 <figcaption class="xCodeBlock_title">%UserProfile%\Documents\PowerShell\profile.d\aliases.ps1</figcaption>
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>Set-Alias -Name c -Value Clear-Host
-</span></span><span style="display:flex;"><span>Set-Alias -Name h -Value Set-LocationToProfileDirectory
-</span></span><span style="display:flex;"><span>Set-Alias -Name j -Value bat.exe <span style="color:#75715e"># sharkdp.bat (色分け表示に対応したページャ)</span>
-</span></span><span style="display:flex;"><span>Set-Alias -Name e -Value edit.exe <span style="color:#75715e"># Microsoft.Edit (ターミナルで使用できるテキストエディタ)</span>
-</span></span><span style="display:flex;"><span>Set-Alias -Name off -Value Turn-OffMonitor
-</span></span><span style="display:flex;"><span>Set-Alias -Name lock -Value Lock-ComputerAndTurn-OffMonitor
-</span></span><span style="display:flex;"><span>Set-Alias -Name reboot -Value Restart-Computer
-</span></span><span style="display:flex;"><span>Set-Alias -Name halt -Value Stop-Computer
-</span></span><span style="display:flex;"><span>Set-Alias -Name open -Value Invoke-Item
-</span></span><span style="display:flex;"><span>Set-Alias -Name which -Value Get-ExecutablePath
-</span></span><span style="display:flex;"><span>Set-Alias -Name ls-env -Value Show-EnvironmentVariables
-</span></span><span style="display:flex;"><span>Set-Alias -Name ls-path -Value Show-Path
-</span></span><span style="display:flex;"><span>Set-Alias -Name sudo -Value Invoke-ElevatedCommand
-</span></span><span style="display:flex;"><span>Set-Alias -Name touch -Value Set-FileTimestamp</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-powershell" data-lang="powershell"><span style="display:flex"><span>Set-Alias -Name c -Value Clear-Host
+</span></span><span style="display:flex"><span>Set-Alias -Name h -Value Set-LocationToProfileDirectory
+</span></span><span style="display:flex"><span>Set-Alias -Name j -Value bat.exe <span style="color:#75715e"># sharkdp.bat (色分け表示に対応したページャ)</span>
+</span></span><span style="display:flex"><span>Set-Alias -Name e -Value edit.exe <span style="color:#75715e"># Microsoft.Edit (ターミナルで使用できるテキストエディタ)</span>
+</span></span><span style="display:flex"><span>Set-Alias -Name off -Value Turn-OffMonitor
+</span></span><span style="display:flex"><span>Set-Alias -Name lock -Value Lock-ComputerAndTurn-OffMonitor
+</span></span><span style="display:flex"><span>Set-Alias -Name reboot -Value Restart-Computer
+</span></span><span style="display:flex"><span>Set-Alias -Name halt -Value Stop-Computer
+</span></span><span style="display:flex"><span>Set-Alias -Name open -Value Invoke-Item
+</span></span><span style="display:flex"><span>Set-Alias -Name which -Value Get-ExecutablePath
+</span></span><span style="display:flex"><span>Set-Alias -Name ls-env -Value Show-EnvironmentVariables
+</span></span><span style="display:flex"><span>Set-Alias -Name ls-path -Value Show-Path
+</span></span><span style="display:flex"><span>Set-Alias -Name sudo -Value Invoke-ElevatedCommand
+</span></span><span style="display:flex"><span>Set-Alias -Name touch -Value Set-FileTimestamp</span></span></code></pre></div></div>
 </figure>
 <div class="footnotes" role="doc-endnotes">
 <hr>

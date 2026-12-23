@@ -9,7 +9,7 @@
 </head>
 <body><header>
 <script type="text/javascript" src="//xa.shinobi.jp/ufo/190668700"></script><noscript><a href="//xa.shinobi.jp/bin/gg?190668700" target="_blank"><img src="//xa.shinobi.jp/bin/ll?190668700" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript>
-<div id="date"><time datetime="2026-12-17 14:16:01">2026-12-17 14:16:01</time></div>
+<div id="date"><time datetime="2026-12-24 07:49:31">2026-12-24 07:49:31</time></div>
 <div><a href="https://user040404.github.io/">トップページ</a></div>
 <h1>脱ワープロソフトのすすめ</h1>
 <nav id="TableOfContents">
@@ -68,15 +68,21 @@
 <table>
 	<thead>
 			<tr>
-					<th>TeXディストリビューション</th>
-					<th>TeXエディタ<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></th>
-					<th>PDFビューア</th>
+					<th>TeXに必要なもの</th>
+					<th></th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
+					<td>TeXディストリビューション</td>
 					<td><a href="https://ja.wikipedia.org/wiki/TeX_Live">TeX-Live</a></td>
+			</tr>
+			<tr>
+					<td>TeXエディタ<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></td>
 					<td><a href="https://ja.wikipedia.org/wiki/LyX">LyX</a></td>
+			</tr>
+			<tr>
+					<td>PDFビューア</td>
 					<td><a href="https://www.sumatrapdfreader.org/free-pdf-reader.html">SumatraPDF</a></td>
 			</tr>
 	</tbody>
@@ -121,7 +127,7 @@
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-tex" data-lang="tex"><span style="display:flex;"><span><span style="color:#66d9ef">\usepackage</span><span style="color:#a6e22e">[bizud]</span>{luatexja-preset}</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-tex" data-lang="tex"><span style="display:flex"><span><span style="color:#66d9ef">\usepackage</span><span style="color:#a6e22e">[bizud]</span>{luatexja-preset}</span></span></code></pre></div></div>
 </figure>
 <p>フォントの指定方法については<a href="https://texwiki.texjp.org/?LuaTeX-ja">LuaTeX-ja - TeX Wiki</a>および<a href="https://web.archive.org/web/20250303221913/https://ja.osdn.net/projects/luatex-ja/wiki/LuaTeX-ja%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9">LuaTeX-jaの使い方</a>を参照してください。</p>
 <!--
@@ -129,12 +135,12 @@
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-tex" data-lang="tex"><span style="display:flex;"><span><span style="color:#66d9ef">\usepackage</span>{luatexja-fontspec}
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">\setmainfont</span>{BIZ UDMincho}
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">\setsansfont</span>{BIZ UDGothic}
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">\setmainjfont</span>{BIZ UDMincho}
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">\setsansjfont</span>{BIZ UDGothic}
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">\setmonofont</span>{UDEVGothic}</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-tex" data-lang="tex"><span style="display:flex"><span><span style="color:#66d9ef">\usepackage</span>{luatexja-fontspec}
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">\setmainfont</span>{BIZ UDMincho}
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">\setsansfont</span>{BIZ UDGothic}
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">\setmainjfont</span>{BIZ UDMincho}
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">\setsansjfont</span>{BIZ UDGothic}
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">\setmonofont</span>{UDEVGothic}</span></span></code></pre></div></div>
 </figure>
  -->
 <ol start="7">

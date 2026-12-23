@@ -34,125 +34,125 @@
 
 <figure class="xCodeBlock">
 <figcaption class="xCodeBlock_title">%UserProfile%\Backup-RegKeys.ps1</figcaption>
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>$ConfirmPreference = <span style="color:#e6db74">&#39;None&#39;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># レジストリのバックアップ対象キーを指定します。</span>
-</span></span><span style="display:flex;"><span>$keysToExport = @(
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;HKCU\Software\Microsoft\Windows\CurrentVersion\Run&#39;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters&#39;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;HKCU\Console&#39;</span>
-</span></span><span style="display:flex;"><span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> Export-RegistryKeys {
-</span></span><span style="display:flex;"><span>    [CmdletBinding(<span style="color:#a6e22e">SupportsShouldProcess</span> = $true)]
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">param</span>(
-</span></span><span style="display:flex;"><span>        [Parameter(<span style="color:#a6e22e">Mandatory</span> = $true)]
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">string[]</span>]$Paths,
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        [Parameter(<span style="color:#a6e22e">Mandatory</span> = $true)]
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">string</span>]$OutputFolder
-</span></span><span style="display:flex;"><span>    )
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">try</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> (Test-Path -LiteralPath $OutputFolder -PathType Container)) {
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> ($PSCmdlet.ShouldProcess($OutputFolder, <span style="color:#e6db74">&#39;レジストリエクスポート先フォルダーを作成&#39;</span>)) {
-</span></span><span style="display:flex;"><span>                New-Item -ItemType Directory -Path $OutputFolder -Force -ErrorAction Stop | Out-Null
-</span></span><span style="display:flex;"><span>                Write-Log -Message <span style="color:#e6db74">&#34;レジストリエクスポート先フォルダーを作成しました: </span>$OutputFolder<span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">else</span> {
-</span></span><span style="display:flex;"><span>                Write-Log -Message <span style="color:#e6db74">&#34;WhatIf または ShouldProcess によりフォルダー作成をスキップしました: </span>$OutputFolder<span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">return</span>
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">catch</span> {
-</span></span><span style="display:flex;"><span>        Write-Log -Message <span style="color:#e6db74">&#34;レジストリエクスポート先を準備できません: </span>$OutputFolder<span style="color:#e6db74"> / </span>$($_.Exception.Message)<span style="color:#e6db74">&#34;</span> -Level ERROR
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span>
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    $regExe = Join-Path $env:SystemRoot <span style="color:#e6db74">&#39;System32\reg.exe&#39;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> (Test-Path -LiteralPath $regExe -PathType Leaf)) {
-</span></span><span style="display:flex;"><span>        Write-Log -Message <span style="color:#e6db74">&#34;reg.exe が見つかりません: </span>$regExe<span style="color:#e6db74">&#34;</span> -Level ERROR
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span>
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">foreach</span> ($path <span style="color:#66d9ef">in</span> $Paths) {
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># ファイル名に使えない記号を置き換え、キーごとに別の .reg ファイルを作ります。</span>
-</span></span><span style="display:flex;"><span>        $safeName = ($path <span style="color:#f92672">-replace</span> <span style="color:#e6db74">&#39;[\\/:*?&#34;&lt;&gt;|]&#39;</span>, <span style="color:#e6db74">&#39;_&#39;</span>) + <span style="color:#e6db74">&#39;.reg&#39;</span>
-</span></span><span style="display:flex;"><span>        $outputFile = Join-Path $OutputFolder $safeName
-</span></span><span style="display:flex;"><span>        $registryPath = $path <span style="color:#f92672">-replace</span> <span style="color:#e6db74">&#39;^HKCU\\&#39;</span>, <span style="color:#e6db74">&#39;HKEY_CURRENT_USER\&#39;</span>
-</span></span><span style="display:flex;"><span>        Write-Log -Message <span style="color:#e6db74">&#34;レジストリキーをエクスポートします: </span>$registryPath<span style="color:#e6db74"> -&gt; </span>$outputFile<span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> $PSCmdlet.ShouldProcess($outputFile, <span style="color:#e6db74">&#34;レジストリキーをエクスポート: </span>$registryPath<span style="color:#e6db74">&#34;</span>)) {
-</span></span><span style="display:flex;"><span>            Write-Log -Message <span style="color:#e6db74">&#34;WhatIf または ShouldProcess によりエクスポートをスキップしました: </span>$registryPath<span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">continue</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">try</span> {
-</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># ネイティブコマンドは例外だけで失敗を判定できないため、出力と終了コードも確認します。</span>
-</span></span><span style="display:flex;"><span>            $commandOutput = @(&amp; $regExe export $registryPath $outputFile /y <span style="color:#ae81ff">2</span>&gt;&amp;<span style="color:#ae81ff">1</span>)
-</span></span><span style="display:flex;"><span>            $exitCode = $LASTEXITCODE
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">foreach</span> ($outputLine <span style="color:#66d9ef">in</span> $commandOutput) {
-</span></span><span style="display:flex;"><span>                Write-Log -Message <span style="color:#e6db74">&#34;reg.exe: </span>$outputLine<span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> ($exitCode <span style="color:#f92672">-ne</span> <span style="color:#ae81ff">0</span>) {
-</span></span><span style="display:flex;"><span>                Write-Log -Message <span style="color:#e6db74">&#34;レジストリキーのエクスポートに失敗しました (終了コード: </span>$exitCode<span style="color:#e6db74">): </span>$registryPath<span style="color:#e6db74">&#34;</span> -Level ERROR
-</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">continue</span>
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> (Test-Path -LiteralPath $outputFile -PathType Leaf)) {
-</span></span><span style="display:flex;"><span>                Write-Log -Message <span style="color:#e6db74">&#34;reg.exe は成功を返しましたが、出力ファイルがありません: </span>$outputFile<span style="color:#e6db74">&#34;</span> -Level ERROR
-</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">continue</span>
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>            Write-Log -Message <span style="color:#e6db74">&#34;レジストリキーをエクスポートしました: </span>$outputFile<span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">catch</span> {
-</span></span><span style="display:flex;"><span>            Write-Log -Message <span style="color:#e6db74">&#34;レジストリキーのエクスポート中にエラーが発生しました: </span>$registryPath<span style="color:#e6db74"> / </span>$($_.Exception.Message)<span style="color:#e6db74">&#34;</span> -Level ERROR
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> Write-Log {
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">param</span>(
-</span></span><span style="display:flex;"><span>        [Parameter(<span style="color:#a6e22e">Mandatory</span> = $true)]
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">string</span>]$Message,
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        [ValidateSet(<span style="color:#e6db74">&#39;INFO&#39;</span>, <span style="color:#e6db74">&#39;WARN&#39;</span>, <span style="color:#e6db74">&#39;ERROR&#39;</span>)]
-</span></span><span style="display:flex;"><span>        [<span style="color:#66d9ef">string</span>]$Level = <span style="color:#e6db74">&#39;INFO&#39;</span>
-</span></span><span style="display:flex;"><span>    )
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 時刻・重要度付きの同じメッセージを、画面とログファイルの両方に書き込みます。</span>
-</span></span><span style="display:flex;"><span>    $line = <span style="color:#e6db74">&#39;{0} [{1}] {2}&#39;</span> <span style="color:#f92672">-f</span> (Get-Date -Format <span style="color:#e6db74">&#39;yyyy-MM-dd HH:mm:ss.fff&#39;</span>), $Level, $Message
-</span></span><span style="display:flex;"><span>    [<span style="color:#66d9ef">Console</span>]::Out.WriteLine($line)
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> ($Level <span style="color:#f92672">-eq</span> <span style="color:#e6db74">&#39;ERROR&#39;</span>) {
-</span></span><span style="display:flex;"><span>        $script:FailureCount++
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> ($script:LogPath) {
-</span></span><span style="display:flex;"><span>        Add-Content -LiteralPath $script:LogPath -Value $line -Encoding UTF8 -ErrorAction Stop
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># ユーザープロファイル配下にエクスポート先を作り、指定キーを .reg 形式で保存します。</span>
-</span></span><span style="display:flex;"><span>$profileDirectory = $HOME
-</span></span><span style="display:flex;"><span>$registryExportFolder = Join-Path -Path $profileDirectory -ChildPath <span style="color:#e6db74">&#39;ExportedRegKeys&#39;</span>
-</span></span><span style="display:flex;"><span>$logDirectory = $registryExportFolder
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> (Test-Path -LiteralPath $logDirectory -PathType Container)) {
-</span></span><span style="display:flex;"><span>    New-Item -ItemType Directory -Path $logDirectory -Force -ErrorAction Stop | Out-Null
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>$script:LogPath = Join-Path $logDirectory (
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;Backup-FilesAndRegKeys_{0}_{1}.log&#39;</span> <span style="color:#f92672">-f</span> (Get-Date -Format <span style="color:#e6db74">&#39;yyyyMMdd_HHmmss_fff&#39;</span>), $PID
-</span></span><span style="display:flex;"><span>)
-</span></span><span style="display:flex;"><span>New-Item -ItemType File -Path $script:LogPath -ErrorAction Stop | Out-Null
-</span></span><span style="display:flex;"><span>Write-Log -Message <span style="color:#e6db74">&#34;レジストリのバックアップ先: </span>$registryExportFolder<span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>Export-RegistryKeys -Paths $keysToExport -OutputFolder $registryExportFolder</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-powershell" data-lang="powershell"><span style="display:flex"><span>$ConfirmPreference = <span style="color:#e6db74">&#39;None&#39;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># レジストリのバックアップ対象キーを指定します。</span>
+</span></span><span style="display:flex"><span>$keysToExport = @(
+</span></span><span style="display:flex"><span>    <span style="color:#e6db74">&#39;HKCU\Software\Microsoft\Windows\CurrentVersion\Run&#39;</span>,
+</span></span><span style="display:flex"><span>    <span style="color:#e6db74">&#39;HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters&#39;</span>,
+</span></span><span style="display:flex"><span>    <span style="color:#e6db74">&#39;HKCU\Console&#39;</span>
+</span></span><span style="display:flex"><span>)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">function</span> Export-RegistryKeys {
+</span></span><span style="display:flex"><span>    [CmdletBinding(<span style="color:#a6e22e">SupportsShouldProcess</span> = $true)]
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">param</span>(
+</span></span><span style="display:flex"><span>        [Parameter(<span style="color:#a6e22e">Mandatory</span> = $true)]
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">string[]</span>]$Paths,
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>        [Parameter(<span style="color:#a6e22e">Mandatory</span> = $true)]
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">string</span>]$OutputFolder
+</span></span><span style="display:flex"><span>    )
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">try</span> {
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> (Test-Path -LiteralPath $OutputFolder -PathType Container)) {
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">if</span> ($PSCmdlet.ShouldProcess($OutputFolder, <span style="color:#e6db74">&#39;レジストリエクスポート先フォルダーを作成&#39;</span>)) {
+</span></span><span style="display:flex"><span>                New-Item -ItemType Directory -Path $OutputFolder -Force -ErrorAction Stop | Out-Null
+</span></span><span style="display:flex"><span>                Write-Log -Message <span style="color:#e6db74">&#34;レジストリエクスポート先フォルダーを作成しました: </span>$OutputFolder<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>            }
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex"><span>                Write-Log -Message <span style="color:#e6db74">&#34;WhatIf または ShouldProcess によりフォルダー作成をスキップしました: </span>$OutputFolder<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>                <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex"><span>            }
+</span></span><span style="display:flex"><span>        }
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">catch</span> {
+</span></span><span style="display:flex"><span>        Write-Log -Message <span style="color:#e6db74">&#34;レジストリエクスポート先を準備できません: </span>$OutputFolder<span style="color:#e6db74"> / </span>$($_.Exception.Message)<span style="color:#e6db74">&#34;</span> -Level ERROR
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    $regExe = Join-Path $env:SystemRoot <span style="color:#e6db74">&#39;System32\reg.exe&#39;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> (Test-Path -LiteralPath $regExe -PathType Leaf)) {
+</span></span><span style="display:flex"><span>        Write-Log -Message <span style="color:#e6db74">&#34;reg.exe が見つかりません: </span>$regExe<span style="color:#e6db74">&#34;</span> -Level ERROR
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">foreach</span> ($path <span style="color:#66d9ef">in</span> $Paths) {
+</span></span><span style="display:flex"><span>        <span style="color:#75715e"># ファイル名に使えない記号を置き換え、キーごとに別の .reg ファイルを作ります。</span>
+</span></span><span style="display:flex"><span>        $safeName = ($path <span style="color:#f92672">-replace</span> <span style="color:#e6db74">&#39;[\\/:*?&#34;&lt;&gt;|]&#39;</span>, <span style="color:#e6db74">&#39;_&#39;</span>) + <span style="color:#e6db74">&#39;.reg&#39;</span>
+</span></span><span style="display:flex"><span>        $outputFile = Join-Path $OutputFolder $safeName
+</span></span><span style="display:flex"><span>        $registryPath = $path <span style="color:#f92672">-replace</span> <span style="color:#e6db74">&#39;^HKCU\\&#39;</span>, <span style="color:#e6db74">&#39;HKEY_CURRENT_USER\&#39;</span>
+</span></span><span style="display:flex"><span>        Write-Log -Message <span style="color:#e6db74">&#34;レジストリキーをエクスポートします: </span>$registryPath<span style="color:#e6db74"> -&gt; </span>$outputFile<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> $PSCmdlet.ShouldProcess($outputFile, <span style="color:#e6db74">&#34;レジストリキーをエクスポート: </span>$registryPath<span style="color:#e6db74">&#34;</span>)) {
+</span></span><span style="display:flex"><span>            Write-Log -Message <span style="color:#e6db74">&#34;WhatIf または ShouldProcess によりエクスポートをスキップしました: </span>$registryPath<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex"><span>        }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">try</span> {
+</span></span><span style="display:flex"><span>            <span style="color:#75715e"># ネイティブコマンドは例外だけで失敗を判定できないため、出力と終了コードも確認します。</span>
+</span></span><span style="display:flex"><span>            $commandOutput = @(&amp; $regExe export $registryPath $outputFile /y <span style="color:#ae81ff">2</span>&gt;&amp;<span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex"><span>            $exitCode = $LASTEXITCODE
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">foreach</span> ($outputLine <span style="color:#66d9ef">in</span> $commandOutput) {
+</span></span><span style="display:flex"><span>                Write-Log -Message <span style="color:#e6db74">&#34;reg.exe: </span>$outputLine<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>            }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">if</span> ($exitCode <span style="color:#f92672">-ne</span> <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex"><span>                Write-Log -Message <span style="color:#e6db74">&#34;レジストリキーのエクスポートに失敗しました (終了コード: </span>$exitCode<span style="color:#e6db74">): </span>$registryPath<span style="color:#e6db74">&#34;</span> -Level ERROR
+</span></span><span style="display:flex"><span>                <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex"><span>            }
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> (Test-Path -LiteralPath $outputFile -PathType Leaf)) {
+</span></span><span style="display:flex"><span>                Write-Log -Message <span style="color:#e6db74">&#34;reg.exe は成功を返しましたが、出力ファイルがありません: </span>$outputFile<span style="color:#e6db74">&#34;</span> -Level ERROR
+</span></span><span style="display:flex"><span>                <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex"><span>            }
+</span></span><span style="display:flex"><span>            Write-Log -Message <span style="color:#e6db74">&#34;レジストリキーをエクスポートしました: </span>$outputFile<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>        }
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">catch</span> {
+</span></span><span style="display:flex"><span>            Write-Log -Message <span style="color:#e6db74">&#34;レジストリキーのエクスポート中にエラーが発生しました: </span>$registryPath<span style="color:#e6db74"> / </span>$($_.Exception.Message)<span style="color:#e6db74">&#34;</span> -Level ERROR
+</span></span><span style="display:flex"><span>        }
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">function</span> Write-Log {
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">param</span>(
+</span></span><span style="display:flex"><span>        [Parameter(<span style="color:#a6e22e">Mandatory</span> = $true)]
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">string</span>]$Message,
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>        [ValidateSet(<span style="color:#e6db74">&#39;INFO&#39;</span>, <span style="color:#e6db74">&#39;WARN&#39;</span>, <span style="color:#e6db74">&#39;ERROR&#39;</span>)]
+</span></span><span style="display:flex"><span>        [<span style="color:#66d9ef">string</span>]$Level = <span style="color:#e6db74">&#39;INFO&#39;</span>
+</span></span><span style="display:flex"><span>    )
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#75715e"># 時刻・重要度付きの同じメッセージを、画面とログファイルの両方に書き込みます。</span>
+</span></span><span style="display:flex"><span>    $line = <span style="color:#e6db74">&#39;{0} [{1}] {2}&#39;</span> <span style="color:#f92672">-f</span> (Get-Date -Format <span style="color:#e6db74">&#39;yyyy-MM-dd HH:mm:ss.fff&#39;</span>), $Level, $Message
+</span></span><span style="display:flex"><span>    [<span style="color:#66d9ef">Console</span>]::Out.WriteLine($line)
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">if</span> ($Level <span style="color:#f92672">-eq</span> <span style="color:#e6db74">&#39;ERROR&#39;</span>) {
+</span></span><span style="display:flex"><span>        $script:FailureCount++
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">if</span> ($script:LogPath) {
+</span></span><span style="display:flex"><span>        Add-Content -LiteralPath $script:LogPath -Value $line -Encoding UTF8 -ErrorAction Stop
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># ユーザープロファイル配下にエクスポート先を作り、指定キーを .reg 形式で保存します。</span>
+</span></span><span style="display:flex"><span>$profileDirectory = $HOME
+</span></span><span style="display:flex"><span>$registryExportFolder = Join-Path -Path $profileDirectory -ChildPath <span style="color:#e6db74">&#39;ExportedRegKeys&#39;</span>
+</span></span><span style="display:flex"><span>$logDirectory = $registryExportFolder
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> (Test-Path -LiteralPath $logDirectory -PathType Container)) {
+</span></span><span style="display:flex"><span>    New-Item -ItemType Directory -Path $logDirectory -Force -ErrorAction Stop | Out-Null
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>$script:LogPath = Join-Path $logDirectory (
+</span></span><span style="display:flex"><span>    <span style="color:#e6db74">&#39;Backup-FilesAndRegKeys_{0}_{1}.log&#39;</span> <span style="color:#f92672">-f</span> (Get-Date -Format <span style="color:#e6db74">&#39;yyyyMMdd_HHmmss_fff&#39;</span>), $PID
+</span></span><span style="display:flex"><span>)
+</span></span><span style="display:flex"><span>New-Item -ItemType File -Path $script:LogPath -ErrorAction Stop | Out-Null
+</span></span><span style="display:flex"><span>Write-Log -Message <span style="color:#e6db74">&#34;レジストリのバックアップ先: </span>$registryExportFolder<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>Export-RegistryKeys -Paths $keysToExport -OutputFolder $registryExportFolder</span></span></code></pre></div></div>
 </figure>
 ターミナルで上記のスクリプトを実行します。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># cd
-</span></span><span style="display:flex;"><span># Backup-RegKeys.ps1</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># cd
+</span></span><span style="display:flex"><span># Backup-RegKeys.ps1</span></span></code></pre></div></div>
 </figure>
 <p>出力先のフォルダにレジストリファイル(*.reg)が作成されます。レジストリファイルを実行するとレジストリが復元されます。</p>
 

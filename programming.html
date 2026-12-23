@@ -40,9 +40,9 @@
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ winget install Rustlang.Rustup Microsoft.VisualStudio.Community Microsoft.VisualStudioCode LLVM.LLVM
-</span></span><span style="display:flex;"><span>$ rustup toolchain install stable-x86_64-pc-windows-msvc
-</span></span><span style="display:flex;"><span>$ rustup default stable-x86_64-pc-windows-msvc</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ winget install Rustlang.Rustup Microsoft.VisualStudio.Community Microsoft.VisualStudioCode LLVM.LLVM
+</span></span><span style="display:flex"><span>$ rustup toolchain install stable-x86_64-pc-windows-msvc
+</span></span><span style="display:flex"><span>$ rustup default stable-x86_64-pc-windows-msvc</span></span></code></pre></div></div>
 </figure>
 <ol>
 <li>VS Codeを起動します。</li>
@@ -56,32 +56,32 @@
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ cd ~
-</span></span><span style="display:flex;"><span>$ cargo new hello</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ cd ~
+</span></span><span style="display:flex"><span>$ cargo new hello</span></span></code></pre></div></div>
 </figure>
 <p>パッケージのフォルダ~/helloが作成されて、~/hello/srcにソースファイルmain.rsが生成されます。</p>
 
 
 <figure class="xCodeBlock">
 <figcaption class="xCodeBlock_title">~/hello/src/main.rs</figcaption>
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#66d9ef">fn</span> <span style="color:#a6e22e">main</span>() {
-</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">println!</span>(<span style="color:#e6db74">&#34;Hello, world!&#34;</span>);
-</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-rust" data-lang="rust"><span style="display:flex"><span><span style="color:#66d9ef">fn</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex"><span>    <span style="color:#a6e22e">println!</span>(<span style="color:#e6db74">&#34;Hello, world!&#34;</span>);
+</span></span><span style="display:flex"><span>}</span></span></code></pre></div></div>
 </figure>
 <p>main.rsを実行します。&ldquo;Hello, world!&ldquo;と表示されたら成功です。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ cd hello
-</span></span><span style="display:flex;"><span>$ cargo run -q</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ cd hello
+</span></span><span style="display:flex"><span>$ cargo run -q</span></span></code></pre></div></div>
 </figure>
 <p>プログラムの実行ファイルは~/hello/target/debugにhelloとして作成されます。実行ファイルを直接実行することもできます。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ ~/hello/target/debug/hello</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ ~/hello/target/debug/hello</span></span></code></pre></div></div>
 </figure>
 <p>ソースファイルから実行ファイルを生成する処理をビルドといいます。上記で使用したcargoはRustのビルドツールです。</p>
 <p>次はウィンドウを表示してみましょう。</p>
@@ -89,59 +89,59 @@
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ cd ~
-</span></span><span style="display:flex;"><span>$ cargo new window</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ cd ~
+</span></span><span style="display:flex"><span>$ cargo new window</span></span></code></pre></div></div>
 </figure>
 <p>~/window/src/main.rsを以下のように書き換えます。</p>
 
 
 <figure class="xCodeBlock">
 <figcaption class="xCodeBlock_title">~/window/src/main.rs</figcaption>
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#66d9ef">use</span> eframe::{egui, CreationContext, Frame, NativeOptions};
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">struct</span> <span style="color:#a6e22e">MyEguiApp</span> {
-</span></span><span style="display:flex;"><span>    counter: <span style="color:#66d9ef">u32</span>,
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">impl</span> Default <span style="color:#66d9ef">for</span> MyEguiApp {
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fn</span> <span style="color:#a6e22e">default</span>() -&gt; <span style="color:#a6e22e">Self</span> { Self { counter: <span style="color:#ae81ff">0</span> } }
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">impl</span> MyEguiApp {
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fn</span> <span style="color:#a6e22e">new</span>(_cc: <span style="color:#66d9ef">&amp;</span><span style="color:#a6e22e">CreationContext</span><span style="color:#f92672">&lt;</span>&#39;_<span style="color:#f92672">&gt;</span>) -&gt; <span style="color:#a6e22e">Self</span> {
-</span></span><span style="display:flex;"><span>        Self::default()
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">impl</span> eframe::App <span style="color:#66d9ef">for</span> MyEguiApp {
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fn</span> <span style="color:#a6e22e">ui</span>(<span style="color:#f92672">&amp;</span><span style="color:#66d9ef">mut</span> self, ui: <span style="color:#66d9ef">&amp;</span><span style="color:#a6e22e">mut</span> egui::Ui, _frame: <span style="color:#66d9ef">&amp;</span><span style="color:#a6e22e">mut</span> Frame) {
-</span></span><span style="display:flex;"><span>        egui::CentralPanel::default().show_inside(ui, <span style="color:#f92672">|</span>ui<span style="color:#f92672">|</span> {
-</span></span><span style="display:flex;"><span>            ui.heading(<span style="color:#e6db74">&#34;Hello World!&#34;</span>);
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> ui.button(<span style="color:#e6db74">&#34;Increment&#34;</span>).clicked() {
-</span></span><span style="display:flex;"><span>                self.counter <span style="color:#f92672">=</span> self.counter.wrapping_add(<span style="color:#ae81ff">1</span>);
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>            ui.label(<span style="color:#a6e22e">format!</span>(<span style="color:#e6db74">&#34;Counter: </span><span style="color:#e6db74">{}</span><span style="color:#e6db74">&#34;</span>, self.counter));
-</span></span><span style="display:flex;"><span>        });
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fn</span> <span style="color:#a6e22e">main</span>() {
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">let</span> native_options <span style="color:#f92672">=</span> NativeOptions::default();
-</span></span><span style="display:flex;"><span>    eframe::run_native(
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;My egui App&#34;</span>,
-</span></span><span style="display:flex;"><span>        native_options,
-</span></span><span style="display:flex;"><span>        Box::new(<span style="color:#f92672">|</span>cc<span style="color:#f92672">|</span> Ok(Box::new(MyEguiApp::new(cc)))),
-</span></span><span style="display:flex;"><span>    );
-</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-rust" data-lang="rust"><span style="display:flex"><span><span style="color:#66d9ef">use</span> eframe::{egui, CreationContext, Frame, NativeOptions};
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">struct</span> <span style="color:#a6e22e">MyEguiApp</span> {
+</span></span><span style="display:flex"><span>    counter: <span style="color:#66d9ef">u32</span>,
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">impl</span> Default <span style="color:#66d9ef">for</span> MyEguiApp {
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">fn</span> <span style="color:#a6e22e">default</span>() -&gt; <span style="color:#a6e22e">Self</span> { Self { counter: <span style="color:#ae81ff">0</span> } }
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">impl</span> MyEguiApp {
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">fn</span> <span style="color:#a6e22e">new</span>(_cc: <span style="color:#66d9ef">&amp;</span><span style="color:#a6e22e">CreationContext</span><span style="color:#f92672">&lt;</span>&#39;_<span style="color:#f92672">&gt;</span>) -&gt; <span style="color:#a6e22e">Self</span> {
+</span></span><span style="display:flex"><span>        Self::default()
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">impl</span> eframe::App <span style="color:#66d9ef">for</span> MyEguiApp {
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">fn</span> <span style="color:#a6e22e">ui</span>(<span style="color:#f92672">&amp;</span><span style="color:#66d9ef">mut</span> self, ui: <span style="color:#66d9ef">&amp;</span><span style="color:#a6e22e">mut</span> egui::Ui, _frame: <span style="color:#66d9ef">&amp;</span><span style="color:#a6e22e">mut</span> Frame) {
+</span></span><span style="display:flex"><span>        egui::CentralPanel::default().show_inside(ui, <span style="color:#f92672">|</span>ui<span style="color:#f92672">|</span> {
+</span></span><span style="display:flex"><span>            ui.heading(<span style="color:#e6db74">&#34;Hello World!&#34;</span>);
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">if</span> ui.button(<span style="color:#e6db74">&#34;Increment&#34;</span>).clicked() {
+</span></span><span style="display:flex"><span>                self.counter <span style="color:#f92672">=</span> self.counter.wrapping_add(<span style="color:#ae81ff">1</span>);
+</span></span><span style="display:flex"><span>            }
+</span></span><span style="display:flex"><span>            ui.label(<span style="color:#a6e22e">format!</span>(<span style="color:#e6db74">&#34;Counter: </span><span style="color:#e6db74">{}</span><span style="color:#e6db74">&#34;</span>, self.counter));
+</span></span><span style="display:flex"><span>        });
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">fn</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">let</span> native_options <span style="color:#f92672">=</span> NativeOptions::default();
+</span></span><span style="display:flex"><span>    eframe::run_native(
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">&#34;My egui App&#34;</span>,
+</span></span><span style="display:flex"><span>        native_options,
+</span></span><span style="display:flex"><span>        Box::new(<span style="color:#f92672">|</span>cc<span style="color:#f92672">|</span> Ok(Box::new(MyEguiApp::new(cc)))),
+</span></span><span style="display:flex"><span>    );
+</span></span><span style="display:flex"><span>}</span></span></code></pre></div></div>
 </figure>
 <p>パッケージにGUIツールキットのeframeを追加してmain.rsを実行します。ウィンドウが表示されたら成功です。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ cd window
-</span></span><span style="display:flex;"><span>$ cargo add eframe
-</span></span><span style="display:flex;"><span>$ cargo run -q</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ cd window
+</span></span><span style="display:flex"><span>$ cargo add eframe
+</span></span><span style="display:flex"><span>$ cargo run -q</span></span></code></pre></div></div>
 </figure>
 <p>cargoにはパッケージマネージャとしての機能もあり、<a href="https://crates.io/">create.io</a>に公開されているクレートを追加できます。</p>
 <h2 id="プログラムのデバッグ">プログラムのデバッグ</h2>
@@ -161,31 +161,31 @@
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ cargo new my_project</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ cargo new my_project</span></span></code></pre></div></div>
 </figure>
 <p>フォルダmy_projectのルートにプロジェクトの設定ファイルCargo.tomlが置かれます。ソースファイルはサブフォルダsrcに置かれます。src/main.rsがプログラムのエントリーポイントになり、このファイルに記述されたコードが最初に実行されます。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>my_project/
-</span></span><span style="display:flex;"><span>├── Cargo.toml
-</span></span><span style="display:flex;"><span>└── src/
-</span></span><span style="display:flex;"><span>    └── main.rs</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>my_project/
+</span></span><span style="display:flex"><span>├── Cargo.toml
+</span></span><span style="display:flex"><span>└── src/
+</span></span><span style="display:flex"><span>    └── main.rs</span></span></code></pre></div></div>
 </figure>
 <p>Rustではプロジェクトのことをパッケージといい、プロジェクトが生成する実行ファイルおよび実行ファイルのもとになるソースファイルをクレートといいます。ソースファイルはモジュールとして複数のファイルに分割できます。src/main.rsが最上位のモジュール(ルートモジュール)になります。モジュールに分割したsrc/main.rsは次のようなファイル・フォルダ構成になります。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>src/
-</span></span><span style="display:flex;"><span>├── main.rs
-</span></span><span style="display:flex;"><span>├── sub01.rs
-</span></span><span style="display:flex;"><span>├── sub02.rs
-</span></span><span style="display:flex;"><span>├── sub03.rs
-</span></span><span style="display:flex;"><span>└── sub03/
-</span></span><span style="display:flex;"><span>    └── subsub01.rs
-</span></span><span style="display:flex;"><span>    └── subsub02.rs</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>src/
+</span></span><span style="display:flex"><span>├── main.rs
+</span></span><span style="display:flex"><span>├── sub01.rs
+</span></span><span style="display:flex"><span>├── sub02.rs
+</span></span><span style="display:flex"><span>├── sub03.rs
+</span></span><span style="display:flex"><span>└── sub03/
+</span></span><span style="display:flex"><span>    └── subsub01.rs
+</span></span><span style="display:flex"><span>    └── subsub02.rs</span></span></code></pre></div></div>
 </figure>
 <p>モジュールの詳細については<a href="https://maku77.github.io/p/gxj4n7q/">まくまく Rust ノート</a>を参照してください。以下の記事も参考になります。</p>
 <ul>

@@ -9,7 +9,7 @@
 </head>
 <body><header>
 <script type="text/javascript" src="//xa.shinobi.jp/ufo/190668700"></script><noscript><a href="//xa.shinobi.jp/bin/gg?190668700" target="_blank"><img src="//xa.shinobi.jp/bin/ll?190668700" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript>
-<div id="date"><time datetime="2026-09-11 07:52:24">2026-09-11 07:52:24</time></div>
+<div id="date"><time datetime="2026-12-24 07:49:31">2026-12-24 07:49:31</time></div>
 <div><a href="https://user040404.github.io/">トップページ</a></div>
 <h1>Unixの基本操作</h1>
 <nav id="TableOfContents">
@@ -65,35 +65,35 @@
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># wsl -l -o</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># wsl -l -o</span></span></code></pre></div></div>
 </figure>
 <p>ここではarchlinuxをインストールすることにします。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># wsl --install archlinux</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># wsl --install archlinux</span></span></code></pre></div></div>
 </figure>
 <p>ディストリビューションを起動するには以下のようにします。ディストリビューションはターミナルのメニューからも起動できます。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># wsl -d archlinux</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># wsl -d archlinux</span></span></code></pre></div></div>
 </figure>
 <p>ディストリビューションを削除するには以下のようにします。ディストリビューションをリセットしたいなら削除してから再度インストールします。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># wsl --unregister archlinux</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># wsl --unregister archlinux</span></span></code></pre></div></div>
 </figure>
 <p>ディストリビューションはコマンドwslで管理します。コマンドwslの使い方を確認するには以下のようにします。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># wsl --help</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># wsl --help</span></span></code></pre></div></div>
 </figure>
 <h2 id="コマンドラインの基本操作">コマンドラインの基本操作</h2>
 <p>ターミナルのコマンドラインは以下のようなキー操作で編集します。</p>
@@ -182,447 +182,447 @@
 
 <figure class="xCodeBlock">
 <figcaption class="xCodeBlock_title">init-arch-wsl.sh</figcaption>
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
-</span></span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Arch Linux on WSL の初期設定スクリプト</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># これを root で実行してください。</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 使い方:</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 1. # chmod +x init-arch-wsl.sh</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. # ./init-arch-wsl.sh | tee init-arch-wsl.log</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>set -euo pipefail
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === 設定（必要に応じて変更） ===</span>
-</span></span><span style="display:flex;"><span>NEW_USER<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;user&#34;</span>               <span style="color:#75715e"># ここを作成したいユーザー名に変更</span>
-</span></span><span style="display:flex;"><span>NEW_USER_SHELL<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;/bin/bash&#34;</span>    <span style="color:#75715e"># /bin/bash または /bin/zsh など</span>
-</span></span><span style="display:flex;"><span>LOCALE<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;ja_JP.UTF-8&#34;</span>
-</span></span><span style="display:flex;"><span>TIMEZONE<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;Asia/Tokyo&#34;</span>
-</span></span><span style="display:flex;"><span>MIRROR_COUNTRY<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;Japan&#34;</span>
-</span></span><span style="display:flex;"><span>AUR_HELPER<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;yay&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === root チェック ===</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> <span style="color:#e6db74">&#34;</span><span style="color:#66d9ef">$(</span>id -u<span style="color:#66d9ef">)</span><span style="color:#e6db74">&#34;</span> -ne <span style="color:#ae81ff">0</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#34;このスクリプトは root で実行してください。&#34;</span>
-</span></span><span style="display:flex;"><span>  exit <span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#34;root のパスワードを設定してください:&#34;</span>
-</span></span><span style="display:flex;"><span>  passwd root
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === pacman.conf の設定 ===</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> ! grep -q <span style="color:#e6db74">&#39;^Color&#39;</span> /etc/pacman.conf; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>	sed -i <span style="color:#e6db74">&#39;s/^# *Color/Color/&#39;</span> /etc/pacman.conf
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> grep -q <span style="color:#e6db74">&#39;^NoProgressBar&#39;</span> /etc/pacman.conf; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>	sed -i <span style="color:#e6db74">&#39;s/^NoProgressBar/#NoProgressBar\nILoveCandy/&#39;</span> /etc/pacman.conf
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === 基本アップデート ===</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;システムを最新にしています...&#34;</span>
-</span></span><span style="display:flex;"><span>pacman -Syu --noconfirm
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;システムを最新にしました。&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === 必須パッケージ ===</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;必須パッケージをインストールしています...&#34;</span>
-</span></span><span style="display:flex;"><span>pacman -S --needed --noconfirm base-devel git neovim networkmanager iproute2 reflector sudo openssh
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;必須パッケージをインストールしました。&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === ユーザー作成 ===</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> ! id <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> &gt;/dev/null 2&gt;&amp;1; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>  useradd -m -G wheel -s <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER_SHELL<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#34;ユーザー </span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74"> を作成しました。パスワードを設定してください:&#34;</span>
-</span></span><span style="display:flex;"><span>  passwd <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#34;ユーザー </span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74"> は既に存在します。&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># wheel グループの sudo 設定を有効化</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> ! grep -q <span style="color:#e6db74">&#39;^%wheel&#39;</span> /etc/sudoers; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>  sed -i <span style="color:#e6db74">&#39;s/^# *%wheel/%wheel/&#39;</span> /etc/sudoers
-</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#34;wheel グループの sudo 権限を有効化しました。&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span>visudo -cf /etc/sudoers
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === ミラー最適化 ===</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> pacman -Qi reflector &gt;/dev/null 2&gt;&amp;1; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#34;ミラーリストを最適化しています...&#34;</span>
-</span></span><span style="display:flex;"><span>  reflector --country <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>MIRROR_COUNTRY<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> --age <span style="color:#ae81ff">12</span> --protocol https --sort rate --save /etc/pacman.d/mirrorlist --verbose 2&gt;&amp;<span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span>  pacman -Syy --noconfirm
-</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#34;ミラーリストを更新しました。&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === ロケール設定 ===</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> ! grep -q <span style="color:#e6db74">&#34;^</span><span style="color:#e6db74">${</span>LOCALE<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> /etc/locale.gen; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>  sed -i <span style="color:#e6db74">&#34;s/^# *\(</span><span style="color:#e6db74">${</span>LOCALE<span style="color:#e6db74">}</span><span style="color:#e6db74"> UTF-8\)/\1/&#34;</span> /etc/locale.gen
-</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#34;ロケール </span><span style="color:#e6db74">${</span>LOCALE<span style="color:#e6db74">}</span><span style="color:#e6db74"> を有効化しました。&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span>locale-gen
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;LANG=</span><span style="color:#e6db74">${</span>LOCALE<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> &gt; /etc/locale.conf
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;ロケールを </span><span style="color:#e6db74">${</span>LOCALE<span style="color:#e6db74">}</span><span style="color:#e6db74"> に設定しました。&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === タイムゾーン設定 ===</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> -f <span style="color:#e6db74">&#34;/usr/share/zoneinfo/</span><span style="color:#e6db74">${</span>TIMEZONE<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>  cp -a /etc/localtime /etc/localtime.bak 2&gt;/dev/null
-</span></span><span style="display:flex;"><span>  ln -sf <span style="color:#e6db74">&#34;/usr/share/zoneinfo/</span><span style="color:#e6db74">${</span>TIMEZONE<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> /etc/localtime
-</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#34;タイムゾーンを </span><span style="color:#e6db74">${</span>TIMEZONE<span style="color:#e6db74">}</span><span style="color:#e6db74"> に設定しました。&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#34;警告: タイムゾーン &#39;</span><span style="color:#e6db74">${</span>TIMEZONE<span style="color:#e6db74">}</span><span style="color:#e6db74">&#39; が存在しません。&#34;</span> &gt;&amp;<span style="color:#ae81ff">2</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># hwclock は WSL 環境では失敗することがあるが無害</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> command -v hwclock &gt;/dev/null 2&gt;&amp;1; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>  hwclock --systohc
-</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#34;システムクロックをハードウェアクロックに同期しました。&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === シェル (zsh) をデフォルトにする場合、ユーザーのシェルを変更 ===</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER_SHELL<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;/bin/zsh&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>  pacman -S --needed --noconfirm zsh
-</span></span><span style="display:flex;"><span>  chsh -s /bin/zsh <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#34;ユーザー </span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74"> のデフォルトシェルを zsh に変更しました。&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === AUR ヘルパー (yay) のインストール ===</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>AUR_HELPER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;yay&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#34;AUR ヘルパー </span><span style="color:#e6db74">${</span>AUR_HELPER<span style="color:#e6db74">}</span><span style="color:#e6db74"> をインストールしています...&#34;</span>
-</span></span><span style="display:flex;"><span>  su - <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> -c <span style="color:#e6db74">&#39;bash -lc &#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    set -e
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    cd /tmp
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    if [ ! -d yay ]; then
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      git clone https://aur.archlinux.org/yay.git
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      cd yay
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      makepkg -si --noconfirm
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      cd ..
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      rm -rf yay
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    fi
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  &#34;&#39;</span>
-</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#34;AUR ヘルパー </span><span style="color:#e6db74">${</span>AUR_HELPER<span style="color:#e6db74">}</span><span style="color:#e6db74"> をインストールしました。&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === SSH 鍵作成（ユーザーとして） ===</span>
-</span></span><span style="display:flex;"><span>su - <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> -c <span style="color:#e6db74">&#39;bash -lc &#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  if [ ! -f ~/.ssh/id_ed25519 ]; then
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    mkdir -p ~/.ssh
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N \&#34;\&#34; -C \&#34;${NEW_USER}@wsl\&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    chmod 700 ~/.ssh
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    chmod 600 ~/.ssh/id_ed25519
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    echo \&#34;SSH の鍵を作成しました: ~/.ssh/id_ed25519\&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  fi
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34;&#39;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === パッケージのインストール ===</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;必要なパッケージをインストールしています...&#34;</span>
-</span></span><span style="display:flex;"><span>pacman -S --needed --noconfirm noto-fonts-cjk man-db man-pages groff tree bat less msedit trash-cli ripgrep fd rsync htop wget lftp neomutt w3m perl-uri feh viu mupdf mpv unzip nodejs python
-</span></span><span style="display:flex;"><span>su - <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> -c <span style="color:#e6db74">&#39;bash -lc &#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">yay -S --needed --noconfirm man-pages-ja
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34;&#39;</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;必要なパッケージをインストールしました。&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === マニュアルデータベースの更新 ===</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;マニュアルデータベースを更新しています...&#34;</span>
-</span></span><span style="display:flex;"><span>mandb
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;マニュアルデータベースを更新しました。&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === ユーザーの設定ファイルを配置 ===</span>
-</span></span><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt;&gt; ~/.bashrc
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">if [ -f ~/.settings ]; then
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    source ~/.settings
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">fi
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">if [ -f ~/.aliases ]; then
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    source ~/.aliases
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">fi
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">if [ -f ~/.functions ]; then
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    source ~/.functions
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">fi
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
-</span></span><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.settings
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export EDITOR=&#39;nvim&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export LANG=&#39;ja_JP.UTF-8&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export PAGER=&#39;bat&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export MANPAGER=&#39;less -R&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 履歴設定
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export HISTFILE=~/.bash_history
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export HISTSIZE=500                     # セッション中に保持する件数
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export HISTFILESIZE=2000                # ファイルに保存する最大件数
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export HISTCONTROL=ignoredups:erasedups # 重複するコマンドを履歴から削除
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export HISTTIMEFORMAT=&#39;%F %T &#39;          # 例: 2026-03-13 12:34:56
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
-</span></span><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.aliases
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias a=&#39;alias&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias c=&#39;clear&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias e=&#39;nvim&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias feh=&#39;feh --geometry 800x600 --image-bg 000000 --scale-down&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias h=&#39;cd ~&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias hi=&#39;history&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias j=&#39;bat&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 再ログイン
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias relogin=&#39;exec $SHELL --login&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias re=&#39;relogin&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># ファイル・ディレクトリ表示
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias ls=&#39;ls -FH --color=auto --group-directories-first&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias la=&#39;ls -A&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias ll=&#39;ls -Alh --time-style=long-iso&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias l=&#39;clear &amp;&amp; ll&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># ファイル・ディレクトリ操作
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias -- -=&#39;cd -&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias ..=&#39;cd ..&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias ...=&#39;cd ../..&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias ....=&#39;cd ../../..&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias cp=&#39;cp -piv&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias mv=&#39;mv -iv&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias rm=&#39;trash -v&#39;         # ゴミ箱に移動
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias tl=&#39;trash-list&#39;       # ゴミ箱の内容を表示
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias tr=&#39;trash-restore&#39;    # ゴミ箱から復元
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># alias rm=&#39;rm -iv&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># alias rmrf=&#39;rm -rf&#39;         # 注意して使用
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias mkdir=&#39;mkdir -v&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias mkdirp=&#39;mkdir -p&#39;     # 親ディレクトリも作成
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># alias rmdir=&#39;rmdir -v&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias rename=&#39;rename -iv&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias chmod=&#39;chmod -v&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias chown=&#39;chown -v&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 検索
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias g=&#39;grep --color=auto&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias eg=&#39;grep -E&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias fg=&#39;grep -F&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 差分表示
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias diff=&#39;git diff --no-index --&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># プロセス管理
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias top=&#39;htop&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># yay
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yy=&#39;yay&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yyu=&#39;yay -Syu&#39;    # システム全体を更新
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yyU=&#39;yay -Syyu&#39;   # パッケージデータベースを強制更新してシステム全体を更新
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yyi=&#39;yay -S&#39;      # パッケージインストール
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yys=&#39;yay -Ss&#39;     # パッケージ検索
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yyv=&#39;yay -Si&#39;     # パッケージ情報表示
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yyV=&#39;yay -Sii&#39;    # パッケージ情報表示(詳細)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yyq=&#39;yay -Qs&#39;     # インストール済みパッケージから検索
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yyl=&#39;yay -Qi&#39;     # インストール済みパッケージの情報表示
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yyL=&#39;yay -Qe&#39;     # 明示的にインストールされたパッケージのリスト表示
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yylf=&#39;yay -Ql&#39;    # パッケージのファイルリスト表示
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yylo=&#39;yay -Qdt&#39;   # 孤立したパッケージのリスト表示
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yyro=&#39;yylo &amp;&amp; yay -Rns $(yay -Qtdq)&#39;  # 孤立したパッケージの削除
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yyr=&#39;yay -Rns&#39;    # パッケージ削除と不要依存の削除
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">alias yyc=&#39;yay -Scc&#39;    # 全キャッシュ削除
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
-</span></span><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.functions
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># w3m-search: w3m で各種検索エンジンを開く関数
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 使い方:
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">#   w3m-search &#34;検索語&#34;     # DuckDuckGo
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">#   w3m-search &#34;検索語&#34; w   # Wikipedia
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">#   w3m-search &#34;検索語&#34; l   # ロングマン英和
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">#   w3m-search &#34;検索語&#34; k   # コトバンク
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">#   w3m-search &#34;検索語&#34; e   # e-Words
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">#
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 例: w3m-search &#34;artificial intelligence&#34; w
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">#
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">w3m-search() {
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  local query engine url enc_q
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  if [ $# -lt 1 ]; then
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    echo &#34;使い方: w3m-search \&#34;検索語\&#34; [w|l|k|e]&#34; &gt;&amp;2
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    return 2
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  fi
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  query=&#34;$1&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  engine=&#34;${2:-ddg}&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # URL エンコード（簡易。UTF-8 環境前提）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  enc_q=$(printf &#39;%s&#39; &#34;$query&#34; | perl -MURI::Escape -ne &#39;chomp; print uri_escape($_), &#34;\n&#34;&#39;)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  case &#34;$engine&#34; in
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    ddg|duckduckgo)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      # DuckDuckGo
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      url=&#34;https://duckduckgo.com/?q=${enc_q}&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      ;;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    w|wiki|wikipedia)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      # Wikipedia（言語は自動検出せず日本語優先）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      if printf &#39;%s&#39; &#34;$query&#34; | grep -qP &#39;[\x{3040}-\x{30FF}\x{4E00}-\x{9FFF}]&#39;; then
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        url=&#34;https://ja.wikipedia.org/wiki/${enc_q}&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      else
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        url=&#34;https://en.wikipedia.org/wiki/${enc_q}&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      fi
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      ;;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    l|longman)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      # ロングマン英和辞典
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      url=&#34;https://www.ldoceonline.com/jp/dictionary/english-japanese/${enc_q}&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      ;;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    k|kotobank)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      # コトバンク
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      url=&#34;https://kotobank.jp/word/${enc_q}&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      ;;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    e|ewords)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      # e-Words
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      url=&#34;https://e-words.jp/w/${enc_q}.html&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      ;;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    *)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      echo &#34;不明なエンジンです: ${engine}&#34; &gt;&amp;2
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      echo &#34;サポートされているのは: ddg, wiki, longman, kotobank, ewords&#34; &gt;&amp;2
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      return 3
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      ;;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  esac
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # w3m を起動（-I utf-8 -O utf-8 は必要に応じて）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  w3m -I utf-8 -O utf-8 &#34;$url&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">}
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
-</span></span><span style="display:flex;"><span>mkdir -vp ~/.config/nvim/vimrc.d
-</span></span><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.config/nvim/init.vim
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; ディレクトリを指定（必要なら変更）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; let s:confdir = expand(&#39;~/.vim/vimrc.d&#39;)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">let s:confdir = expand(&#39;~/.config/nvim/vimrc.d&#39;)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; 存在するファイルを順に読み込む
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">if isdirectory(s:confdir)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  for fname in split(globpath(s:confdir, &#39;*.vim&#39;), &#39;\n&#39;)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    execute &#39;source&#39; fname
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  endfor
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">endif
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
-</span></span><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.config/nvim/vimrc.d/00-settings.vim
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">syntax enable       &#34; シンタックスハイライト
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">filetype indent on  &#34; ファイルタイプごとのインデント
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">filetype plugin on  &#34; ファイルタイプごとのプラグイン
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; 基本動作
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set autochdir                   &#34; カレントディレクトリを自動的に移動
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set backspace=indent,eol,start  &#34; バックスペースの動作を拡張
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set clipboard=unnamedplus       &#34; システムクリップボード共有（必要なら）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set hidden                      &#34; バッファを閉じずに切り替え可能
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set mouse=a                     &#34; マウスを有効化
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set nocompatible                &#34; Vi互換モード無効
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; インターフェイス
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set background=dark &#34; ダークテーマ（好みで）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set cmdheight=2     &#34; コマンドラインの高さ
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set laststatus=2    &#34; 常にステータスライン表示
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set number          &#34; 行番号
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; set relativenumber  &#34; 相対行番号（好みで）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; set ruler           &#34; ルーラー表示（行番号の右にカーソル位置などを表示）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set shiftround      &#34; インデントをタブ幅の倍数に丸める
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set showcmd         &#34; コマンド入力を表示
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set showmode        &#34; モード表示（インサート、ビジュアルなど）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set signcolumn=yes  &#34; 常にシグナルカラムを表示（エラーなどのアイコン用）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set termguicolors   &#34; カラースキームを有効に（端末対応なら）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set wildmenu        &#34; コマンドライン補完をメニュー表示
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; 編集
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set autoindent      &#34; 自動インデント
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; set cursorcolumn    &#34; カーソル列をハイライト
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set cursorline      &#34; カーソル行をハイライト
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set expandtab       &#34; タブをスペースに変換
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set nowrap          &#34; 自動改行を無効（好みで）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set scrolloff=999   &#34; カーソル位置を常に画面中央に表示
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set shiftwidth=4    &#34; インデントの幅
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set showmatch       &#34; 対応する括弧を強調
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set smartindent     &#34; スマートインデント
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set softtabstop=4   &#34; タブキーのスペース数
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set tabstop=4       &#34; タブの幅
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; set textwidth=78    &#34; テキストの幅（自動改行の位置）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; set wrap            &#34; 行の折り返し（好みで）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; 検索
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set hlsearch    &#34; 検索結果ハイライト
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set incsearch   &#34; インクリメンタル検索
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set ignorecase  &#34; 大文字小文字を区別しない検索
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set smartcase   &#34; 大文字を含む検索語は大文字小文字を区別
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; ファイル管理
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set backup                  &#34; バックアップファイルを作成
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set backupdir=~/.vim/backup &#34; バックアップファイルの保存場所
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set swapfile                &#34; スワップファイルを作成
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set directory=~/.vim/swap   &#34; スワップファイルの保存場所
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set undofile                &#34; アンドゥファイルを作成
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set undodir=~/.vim/undo     &#34; アンドゥファイルの保存場所
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set writebackup             &#34; 上書き保存前にバックアップファイルを作成
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; パフォーマンス
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set updatetime=300  &#34; CursorHoldイベントの発火時間を短縮
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">set lazyredraw      &#34; 画面更新を最小限にして高速化
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
-</span></span><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.config/nvim/vimrc.d/10-mappings.vim
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; インサートモードでjjを押すとノーマルモードに戻る
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">inoremap jj &lt;ESC&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; リーダーキー
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">let mapleader=&#34;,&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; 行移動の改善
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">nnoremap &lt;leader&gt;e :NERDTreeToggle&lt;CR&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">nnoremap &lt;C-p&gt; :Files&lt;CR&gt;       &#34; fzf
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">nnoremap &lt;leader&gt;gs :Gstatus&lt;CR&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; バッファ移動（Ctrl+Tab / Ctrl+Shift+Tab）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">noremap &lt;C-Tab&gt; :bn&lt;CR&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">noremap &lt;C-S-Tab&gt; :bp&lt;CR&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; ウィンドウ移動（Ctrl+h/j/k/l）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">nnoremap &lt;C-h&gt; &lt;C-w&gt;h
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">nnoremap &lt;C-j&gt; &lt;C-w&gt;j
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">nnoremap &lt;C-k&gt; &lt;C-w&gt;k
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">nnoremap &lt;C-l&gt; &lt;C-w&gt;l
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
-</span></span><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.config/nvim/vimrc.d/20-plugins.vim
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34; vim-plug のヘッダ
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">call plug#begin(&#39;~/.vim/plugged&#39;)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Plug &#39;vim-jp/nvimdoc-ja&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Plug &#39;tpope/vim-sensible&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Plug &#39;junegunn/fzf&#39;, { &#39;do&#39;: { -&gt; fzf#install() } }
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Plug &#39;junegunn/fzf.vim&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Plug &#39;preservim/nerdtree&#39;       &#34; ファイルツリー（好みで）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Plug &#39;tpope/vim-fugitive&#39;       &#34; Git統合
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Plug &#39;neoclide/coc.nvim&#39;, {&#39;branch&#39;: &#39;release&#39;}  &#34; LSP/補完（代替: nvim-lspconfig + nvim-cmp）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Plug &#39;jiangmiao/auto-pairs&#39;     &#34; 括弧自動補完
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Plug &#39;itchyny/lightline.vim&#39;    &#34; ステータスライン
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">call plug#end()
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
-</span></span><span style="display:flex;"><span>mkdir -vp ~/.config/mpv
-</span></span><span style="display:flex;"><span>/bin/bash -c <span style="color:#e6db74">&#34;</span><span style="color:#66d9ef">$(</span>curl -fsSL https://raw.githubusercontent.com/tomasklaen/uosc/HEAD/installers/unix.sh<span style="color:#66d9ef">)</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.config/mpv/mpv.conf
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">geometry=800x600
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">border=no
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">snap-window=yes
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">volume-max=200
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">af=loudnorm=I=-24.0,acompressor,superequalizer=1b=0.5:3b=0.5:5b=0.4:7b=0.6:9b=0.9:11b=1.0:13b=0.7:15b=0.5:17b=0.4
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">hwdec=auto
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">ytdl-format=best[height&lt;=720]
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">#ytdl-format=best[height&lt;=480]
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">osc=no
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">osd-bar=no
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">osd-font=Noto Sans CJK JP
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">sub-font=Noto Sans CJK JP
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
-</span></span><span style="display:flex;"><span>mv -vt /home/<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>/ /root/<span style="color:#f92672">{</span>.bashrc,.settings,.aliases,.functions<span style="color:#f92672">}</span>
-</span></span><span style="display:flex;"><span>chown -v <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">:</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> /home/<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>/<span style="color:#f92672">{</span>.bashrc,.settings,.aliases,.functions<span style="color:#f92672">}</span>
-</span></span><span style="display:flex;"><span>rsync -a --progress ~/.config/ /home/<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>/.config/
-</span></span><span style="display:flex;"><span>rm -vrf ~/.config
-</span></span><span style="display:flex;"><span>chown -vR <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">:</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> /home/<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>/.config
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;ユーザーの設定ファイルを配置しました。&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Neovim のプラグインをインストールしています...&#34;</span>
-</span></span><span style="display:flex;"><span>su - <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> -c <span style="color:#e6db74">&#39;bash -lc &#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">curl -fLo ~/.local/share/nvim/site/autoload/plug.vim --create-dirs \
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">nvim +PlugInstall +qall
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">nvim -c \&#34;helptags ALL\&#34; -c qa
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34;&#39;</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Neovim のプラグインをインストールしました。&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># === 最低限のチェック出力 ===</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;===== 設定完了 =====&#34;</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;ユーザー: </span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;ロケール: </span><span style="color:#e6db74">${</span>LOCALE<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;タイムゾーン: </span><span style="color:#e6db74">${</span>TIMEZONE<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;AUR ヘルパー: </span><span style="color:#e6db74">${</span>AUR_HELPER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;必要なら WSL を再起動してください。&#34;</span></span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e">#!/bin/bash
+</span></span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Arch Linux on WSL の初期設定スクリプト</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># これを root で実行してください。</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 使い方:</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 1. # chmod +x init-arch-wsl.sh</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 2. # ./init-arch-wsl.sh | tee init-arch-wsl.log</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>set -euo pipefail
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === 設定（必要に応じて変更） ===</span>
+</span></span><span style="display:flex"><span>NEW_USER<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;user&#34;</span>               <span style="color:#75715e"># ここを作成したいユーザー名に変更</span>
+</span></span><span style="display:flex"><span>NEW_USER_SHELL<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;/bin/bash&#34;</span>    <span style="color:#75715e"># /bin/bash または /bin/zsh など</span>
+</span></span><span style="display:flex"><span>LOCALE<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;ja_JP.UTF-8&#34;</span>
+</span></span><span style="display:flex"><span>TIMEZONE<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;Asia/Tokyo&#34;</span>
+</span></span><span style="display:flex"><span>MIRROR_COUNTRY<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;Japan&#34;</span>
+</span></span><span style="display:flex"><span>AUR_HELPER<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;yay&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === root チェック ===</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> <span style="color:#e6db74">&#34;</span><span style="color:#66d9ef">$(</span>id -u<span style="color:#66d9ef">)</span><span style="color:#e6db74">&#34;</span> -ne <span style="color:#ae81ff">0</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>  echo <span style="color:#e6db74">&#34;このスクリプトは root で実行してください。&#34;</span>
+</span></span><span style="display:flex"><span>  exit <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex"><span>  echo <span style="color:#e6db74">&#34;root のパスワードを設定してください:&#34;</span>
+</span></span><span style="display:flex"><span>  passwd root
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === pacman.conf の設定 ===</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> ! grep -q <span style="color:#e6db74">&#39;^Color&#39;</span> /etc/pacman.conf; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>	sed -i <span style="color:#e6db74">&#39;s/^# *Color/Color/&#39;</span> /etc/pacman.conf
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> grep -q <span style="color:#e6db74">&#39;^NoProgressBar&#39;</span> /etc/pacman.conf; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>	sed -i <span style="color:#e6db74">&#39;s/^NoProgressBar/#NoProgressBar\nILoveCandy/&#39;</span> /etc/pacman.conf
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === 基本アップデート ===</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;システムを最新にしています...&#34;</span>
+</span></span><span style="display:flex"><span>pacman -Syu --noconfirm
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;システムを最新にしました。&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === 必須パッケージ ===</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;必須パッケージをインストールしています...&#34;</span>
+</span></span><span style="display:flex"><span>pacman -S --needed --noconfirm base-devel git neovim networkmanager iproute2 reflector sudo openssh
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;必須パッケージをインストールしました。&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === ユーザー作成 ===</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> ! id <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> &gt;/dev/null 2&gt;&amp;1; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>  useradd -m -G wheel -s <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER_SHELL<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>  echo <span style="color:#e6db74">&#34;ユーザー </span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74"> を作成しました。パスワードを設定してください:&#34;</span>
+</span></span><span style="display:flex"><span>  passwd <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex"><span>  echo <span style="color:#e6db74">&#34;ユーザー </span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74"> は既に存在します。&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># wheel グループの sudo 設定を有効化</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> ! grep -q <span style="color:#e6db74">&#39;^%wheel&#39;</span> /etc/sudoers; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>  sed -i <span style="color:#e6db74">&#39;s/^# *%wheel/%wheel/&#39;</span> /etc/sudoers
+</span></span><span style="display:flex"><span>  echo <span style="color:#e6db74">&#34;wheel グループの sudo 権限を有効化しました。&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span>visudo -cf /etc/sudoers
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === ミラー最適化 ===</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> pacman -Qi reflector &gt;/dev/null 2&gt;&amp;1; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>  echo <span style="color:#e6db74">&#34;ミラーリストを最適化しています...&#34;</span>
+</span></span><span style="display:flex"><span>  reflector --country <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>MIRROR_COUNTRY<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> --age <span style="color:#ae81ff">12</span> --protocol https --sort rate --save /etc/pacman.d/mirrorlist --verbose 2&gt;&amp;<span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex"><span>  pacman -Syy --noconfirm
+</span></span><span style="display:flex"><span>  echo <span style="color:#e6db74">&#34;ミラーリストを更新しました。&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === ロケール設定 ===</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> ! grep -q <span style="color:#e6db74">&#34;^</span><span style="color:#e6db74">${</span>LOCALE<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> /etc/locale.gen; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>  sed -i <span style="color:#e6db74">&#34;s/^# *\(</span><span style="color:#e6db74">${</span>LOCALE<span style="color:#e6db74">}</span><span style="color:#e6db74"> UTF-8\)/\1/&#34;</span> /etc/locale.gen
+</span></span><span style="display:flex"><span>  echo <span style="color:#e6db74">&#34;ロケール </span><span style="color:#e6db74">${</span>LOCALE<span style="color:#e6db74">}</span><span style="color:#e6db74"> を有効化しました。&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span>locale-gen
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;LANG=</span><span style="color:#e6db74">${</span>LOCALE<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> &gt; /etc/locale.conf
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;ロケールを </span><span style="color:#e6db74">${</span>LOCALE<span style="color:#e6db74">}</span><span style="color:#e6db74"> に設定しました。&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === タイムゾーン設定 ===</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> -f <span style="color:#e6db74">&#34;/usr/share/zoneinfo/</span><span style="color:#e6db74">${</span>TIMEZONE<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>  cp -a /etc/localtime /etc/localtime.bak 2&gt;/dev/null
+</span></span><span style="display:flex"><span>  ln -sf <span style="color:#e6db74">&#34;/usr/share/zoneinfo/</span><span style="color:#e6db74">${</span>TIMEZONE<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> /etc/localtime
+</span></span><span style="display:flex"><span>  echo <span style="color:#e6db74">&#34;タイムゾーンを </span><span style="color:#e6db74">${</span>TIMEZONE<span style="color:#e6db74">}</span><span style="color:#e6db74"> に設定しました。&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex"><span>  echo <span style="color:#e6db74">&#34;警告: タイムゾーン &#39;</span><span style="color:#e6db74">${</span>TIMEZONE<span style="color:#e6db74">}</span><span style="color:#e6db74">&#39; が存在しません。&#34;</span> &gt;&amp;<span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># hwclock は WSL 環境では失敗することがあるが無害</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> command -v hwclock &gt;/dev/null 2&gt;&amp;1; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>  hwclock --systohc
+</span></span><span style="display:flex"><span>  echo <span style="color:#e6db74">&#34;システムクロックをハードウェアクロックに同期しました。&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === シェル (zsh) をデフォルトにする場合、ユーザーのシェルを変更 ===</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER_SHELL<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;/bin/zsh&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>  pacman -S --needed --noconfirm zsh
+</span></span><span style="display:flex"><span>  chsh -s /bin/zsh <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>  echo <span style="color:#e6db74">&#34;ユーザー </span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74"> のデフォルトシェルを zsh に変更しました。&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === AUR ヘルパー (yay) のインストール ===</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>AUR_HELPER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;yay&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>  echo <span style="color:#e6db74">&#34;AUR ヘルパー </span><span style="color:#e6db74">${</span>AUR_HELPER<span style="color:#e6db74">}</span><span style="color:#e6db74"> をインストールしています...&#34;</span>
+</span></span><span style="display:flex"><span>  su - <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> -c <span style="color:#e6db74">&#39;bash -lc &#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    set -e
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    cd /tmp
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    if [ ! -d yay ]; then
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      git clone https://aur.archlinux.org/yay.git
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      cd yay
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      makepkg -si --noconfirm
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      cd ..
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      rm -rf yay
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    fi
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  &#34;&#39;</span>
+</span></span><span style="display:flex"><span>  echo <span style="color:#e6db74">&#34;AUR ヘルパー </span><span style="color:#e6db74">${</span>AUR_HELPER<span style="color:#e6db74">}</span><span style="color:#e6db74"> をインストールしました。&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === SSH 鍵作成（ユーザーとして） ===</span>
+</span></span><span style="display:flex"><span>su - <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> -c <span style="color:#e6db74">&#39;bash -lc &#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  if [ ! -f ~/.ssh/id_ed25519 ]; then
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    mkdir -p ~/.ssh
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N \&#34;\&#34; -C \&#34;${NEW_USER}@wsl\&#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    chmod 700 ~/.ssh
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    chmod 600 ~/.ssh/id_ed25519
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    echo \&#34;SSH の鍵を作成しました: ~/.ssh/id_ed25519\&#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  fi
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34;&#39;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === パッケージのインストール ===</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;必要なパッケージをインストールしています...&#34;</span>
+</span></span><span style="display:flex"><span>pacman -S --needed --noconfirm noto-fonts-cjk man-db man-pages groff tree bat less msedit trash-cli ripgrep fd rsync htop wget lftp neomutt w3m perl-uri feh viu mupdf mpv unzip nodejs python
+</span></span><span style="display:flex"><span>su - <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> -c <span style="color:#e6db74">&#39;bash -lc &#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">yay -S --needed --noconfirm man-pages-ja
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34;&#39;</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;必要なパッケージをインストールしました。&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === マニュアルデータベースの更新 ===</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;マニュアルデータベースを更新しています...&#34;</span>
+</span></span><span style="display:flex"><span>mandb
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;マニュアルデータベースを更新しました。&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === ユーザーの設定ファイルを配置 ===</span>
+</span></span><span style="display:flex"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt;&gt; ~/.bashrc
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">if [ -f ~/.settings ]; then
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    source ~/.settings
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">fi
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">if [ -f ~/.aliases ]; then
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    source ~/.aliases
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">fi
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">if [ -f ~/.functions ]; then
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    source ~/.functions
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">fi
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.settings
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">export EDITOR=&#39;nvim&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">export LANG=&#39;ja_JP.UTF-8&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">export PAGER=&#39;bat&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">export MANPAGER=&#39;less -R&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74"># 履歴設定
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">export HISTFILE=~/.bash_history
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">export HISTSIZE=500                     # セッション中に保持する件数
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">export HISTFILESIZE=2000                # ファイルに保存する最大件数
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">export HISTCONTROL=ignoredups:erasedups # 重複するコマンドを履歴から削除
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">export HISTTIMEFORMAT=&#39;%F %T &#39;          # 例: 2026-03-13 12:34:56
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.aliases
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias a=&#39;alias&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias c=&#39;clear&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias e=&#39;nvim&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias feh=&#39;feh --geometry 800x600 --image-bg 000000 --scale-down&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias h=&#39;cd ~&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias hi=&#39;history&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias j=&#39;bat&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74"># 再ログイン
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias relogin=&#39;exec $SHELL --login&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias re=&#39;relogin&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74"># ファイル・ディレクトリ表示
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias ls=&#39;ls -FH --color=auto --group-directories-first&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias la=&#39;ls -A&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias ll=&#39;ls -Alh --time-style=long-iso&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias l=&#39;clear &amp;&amp; ll&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74"># ファイル・ディレクトリ操作
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias -- -=&#39;cd -&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias ..=&#39;cd ..&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias ...=&#39;cd ../..&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias ....=&#39;cd ../../..&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias cp=&#39;cp -piv&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias mv=&#39;mv -iv&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias rm=&#39;trash -v&#39;         # ゴミ箱に移動
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias tl=&#39;trash-list&#39;       # ゴミ箱の内容を表示
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias tr=&#39;trash-restore&#39;    # ゴミ箱から復元
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74"># alias rm=&#39;rm -iv&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74"># alias rmrf=&#39;rm -rf&#39;         # 注意して使用
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias mkdir=&#39;mkdir -v&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias mkdirp=&#39;mkdir -p&#39;     # 親ディレクトリも作成
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74"># alias rmdir=&#39;rmdir -v&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias rename=&#39;rename -iv&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias chmod=&#39;chmod -v&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias chown=&#39;chown -v&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74"># 検索
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias g=&#39;grep --color=auto&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias eg=&#39;grep -E&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias fg=&#39;grep -F&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74"># 差分表示
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias diff=&#39;git diff --no-index --&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74"># プロセス管理
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias top=&#39;htop&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74"># yay
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yy=&#39;yay&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yyu=&#39;yay -Syu&#39;    # システム全体を更新
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yyU=&#39;yay -Syyu&#39;   # パッケージデータベースを強制更新してシステム全体を更新
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yyi=&#39;yay -S&#39;      # パッケージインストール
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yys=&#39;yay -Ss&#39;     # パッケージ検索
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yyv=&#39;yay -Si&#39;     # パッケージ情報表示
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yyV=&#39;yay -Sii&#39;    # パッケージ情報表示(詳細)
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yyq=&#39;yay -Qs&#39;     # インストール済みパッケージから検索
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yyl=&#39;yay -Qi&#39;     # インストール済みパッケージの情報表示
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yyL=&#39;yay -Qe&#39;     # 明示的にインストールされたパッケージのリスト表示
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yylf=&#39;yay -Ql&#39;    # パッケージのファイルリスト表示
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yylo=&#39;yay -Qdt&#39;   # 孤立したパッケージのリスト表示
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yyro=&#39;yylo &amp;&amp; yay -Rns $(yay -Qtdq)&#39;  # 孤立したパッケージの削除
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yyr=&#39;yay -Rns&#39;    # パッケージ削除と不要依存の削除
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">alias yyc=&#39;yay -Scc&#39;    # 全キャッシュ削除
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.functions
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74"># w3m-search: w3m で各種検索エンジンを開く関数
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74"># 使い方:
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">#   w3m-search &#34;検索語&#34;     # DuckDuckGo
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">#   w3m-search &#34;検索語&#34; w   # Wikipedia
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">#   w3m-search &#34;検索語&#34; l   # ロングマン英和
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">#   w3m-search &#34;検索語&#34; k   # コトバンク
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">#   w3m-search &#34;検索語&#34; e   # e-Words
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">#
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74"># 例: w3m-search &#34;artificial intelligence&#34; w
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">#
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">w3m-search() {
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  local query engine url enc_q
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  if [ $# -lt 1 ]; then
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    echo &#34;使い方: w3m-search \&#34;検索語\&#34; [w|l|k|e]&#34; &gt;&amp;2
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    return 2
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  fi
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  query=&#34;$1&#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  engine=&#34;${2:-ddg}&#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  # URL エンコード（簡易。UTF-8 環境前提）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  enc_q=$(printf &#39;%s&#39; &#34;$query&#34; | perl -MURI::Escape -ne &#39;chomp; print uri_escape($_), &#34;\n&#34;&#39;)
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  case &#34;$engine&#34; in
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    ddg|duckduckgo)
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      # DuckDuckGo
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      url=&#34;https://duckduckgo.com/?q=${enc_q}&#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      ;;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    w|wiki|wikipedia)
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      # Wikipedia（言語は自動検出せず日本語優先）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      if printf &#39;%s&#39; &#34;$query&#34; | grep -qP &#39;[\x{3040}-\x{30FF}\x{4E00}-\x{9FFF}]&#39;; then
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        url=&#34;https://ja.wikipedia.org/wiki/${enc_q}&#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      else
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        url=&#34;https://en.wikipedia.org/wiki/${enc_q}&#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      fi
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      ;;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    l|longman)
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      # ロングマン英和辞典
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      url=&#34;https://www.ldoceonline.com/jp/dictionary/english-japanese/${enc_q}&#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      ;;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    k|kotobank)
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      # コトバンク
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      url=&#34;https://kotobank.jp/word/${enc_q}&#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      ;;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    e|ewords)
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      # e-Words
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      url=&#34;https://e-words.jp/w/${enc_q}.html&#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      ;;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    *)
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      echo &#34;不明なエンジンです: ${engine}&#34; &gt;&amp;2
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      echo &#34;サポートされているのは: ddg, wiki, longman, kotobank, ewords&#34; &gt;&amp;2
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      return 3
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">      ;;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  esac
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  # w3m を起動（-I utf-8 -O utf-8 は必要に応じて）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  w3m -I utf-8 -O utf-8 &#34;$url&#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">}
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex"><span>mkdir -vp ~/.config/nvim/vimrc.d
+</span></span><span style="display:flex"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.config/nvim/init.vim
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; ディレクトリを指定（必要なら変更）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; let s:confdir = expand(&#39;~/.vim/vimrc.d&#39;)
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">let s:confdir = expand(&#39;~/.config/nvim/vimrc.d&#39;)
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; 存在するファイルを順に読み込む
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">if isdirectory(s:confdir)
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  for fname in split(globpath(s:confdir, &#39;*.vim&#39;), &#39;\n&#39;)
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    execute &#39;source&#39; fname
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  endfor
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">endif
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.config/nvim/vimrc.d/00-settings.vim
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">syntax enable       &#34; シンタックスハイライト
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">filetype indent on  &#34; ファイルタイプごとのインデント
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">filetype plugin on  &#34; ファイルタイプごとのプラグイン
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; 基本動作
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set autochdir                   &#34; カレントディレクトリを自動的に移動
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set backspace=indent,eol,start  &#34; バックスペースの動作を拡張
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set clipboard=unnamedplus       &#34; システムクリップボード共有（必要なら）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set hidden                      &#34; バッファを閉じずに切り替え可能
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set mouse=a                     &#34; マウスを有効化
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set nocompatible                &#34; Vi互換モード無効
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; インターフェイス
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set background=dark &#34; ダークテーマ（好みで）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set cmdheight=2     &#34; コマンドラインの高さ
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set laststatus=2    &#34; 常にステータスライン表示
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set number          &#34; 行番号
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; set relativenumber  &#34; 相対行番号（好みで）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; set ruler           &#34; ルーラー表示（行番号の右にカーソル位置などを表示）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set shiftround      &#34; インデントをタブ幅の倍数に丸める
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set showcmd         &#34; コマンド入力を表示
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set showmode        &#34; モード表示（インサート、ビジュアルなど）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set signcolumn=yes  &#34; 常にシグナルカラムを表示（エラーなどのアイコン用）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set termguicolors   &#34; カラースキームを有効に（端末対応なら）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set wildmenu        &#34; コマンドライン補完をメニュー表示
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; 編集
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set autoindent      &#34; 自動インデント
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; set cursorcolumn    &#34; カーソル列をハイライト
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set cursorline      &#34; カーソル行をハイライト
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set expandtab       &#34; タブをスペースに変換
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set nowrap          &#34; 自動改行を無効（好みで）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set scrolloff=999   &#34; カーソル位置を常に画面中央に表示
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set shiftwidth=4    &#34; インデントの幅
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set showmatch       &#34; 対応する括弧を強調
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set smartindent     &#34; スマートインデント
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set softtabstop=4   &#34; タブキーのスペース数
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set tabstop=4       &#34; タブの幅
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; set textwidth=78    &#34; テキストの幅（自動改行の位置）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; set wrap            &#34; 行の折り返し（好みで）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; 検索
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set hlsearch    &#34; 検索結果ハイライト
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set incsearch   &#34; インクリメンタル検索
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set ignorecase  &#34; 大文字小文字を区別しない検索
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set smartcase   &#34; 大文字を含む検索語は大文字小文字を区別
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; ファイル管理
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set backup                  &#34; バックアップファイルを作成
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set backupdir=~/.vim/backup &#34; バックアップファイルの保存場所
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set swapfile                &#34; スワップファイルを作成
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set directory=~/.vim/swap   &#34; スワップファイルの保存場所
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set undofile                &#34; アンドゥファイルを作成
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set undodir=~/.vim/undo     &#34; アンドゥファイルの保存場所
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set writebackup             &#34; 上書き保存前にバックアップファイルを作成
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; パフォーマンス
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set updatetime=300  &#34; CursorHoldイベントの発火時間を短縮
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">set lazyredraw      &#34; 画面更新を最小限にして高速化
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.config/nvim/vimrc.d/10-mappings.vim
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; インサートモードでjjを押すとノーマルモードに戻る
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">inoremap jj &lt;ESC&gt;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; リーダーキー
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">let mapleader=&#34;,&#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; 行移動の改善
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">nnoremap &lt;leader&gt;e :NERDTreeToggle&lt;CR&gt;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">nnoremap &lt;C-p&gt; :Files&lt;CR&gt;       &#34; fzf
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">nnoremap &lt;leader&gt;gs :Gstatus&lt;CR&gt;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; バッファ移動（Ctrl+Tab / Ctrl+Shift+Tab）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">noremap &lt;C-Tab&gt; :bn&lt;CR&gt;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">noremap &lt;C-S-Tab&gt; :bp&lt;CR&gt;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; ウィンドウ移動（Ctrl+h/j/k/l）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">nnoremap &lt;C-h&gt; &lt;C-w&gt;h
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">nnoremap &lt;C-j&gt; &lt;C-w&gt;j
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">nnoremap &lt;C-k&gt; &lt;C-w&gt;k
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">nnoremap &lt;C-l&gt; &lt;C-w&gt;l
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.config/nvim/vimrc.d/20-plugins.vim
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34; vim-plug のヘッダ
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">call plug#begin(&#39;~/.vim/plugged&#39;)
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">Plug &#39;vim-jp/nvimdoc-ja&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">Plug &#39;tpope/vim-sensible&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">Plug &#39;junegunn/fzf&#39;, { &#39;do&#39;: { -&gt; fzf#install() } }
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">Plug &#39;junegunn/fzf.vim&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">Plug &#39;preservim/nerdtree&#39;       &#34; ファイルツリー（好みで）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">Plug &#39;tpope/vim-fugitive&#39;       &#34; Git統合
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">Plug &#39;neoclide/coc.nvim&#39;, {&#39;branch&#39;: &#39;release&#39;}  &#34; LSP/補完（代替: nvim-lspconfig + nvim-cmp）
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">Plug &#39;jiangmiao/auto-pairs&#39;     &#34; 括弧自動補完
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">Plug &#39;itchyny/lightline.vim&#39;    &#34; ステータスライン
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">call plug#end()
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex"><span>mkdir -vp ~/.config/mpv
+</span></span><span style="display:flex"><span>/bin/bash -c <span style="color:#e6db74">&#34;</span><span style="color:#66d9ef">$(</span>curl -fsSL https://raw.githubusercontent.com/tomasklaen/uosc/HEAD/installers/unix.sh<span style="color:#66d9ef">)</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>cat <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39; &gt; ~/.config/mpv/mpv.conf
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">geometry=800x600
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">border=no
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">snap-window=yes
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">volume-max=200
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">af=loudnorm=I=-24.0,acompressor,superequalizer=1b=0.5:3b=0.5:5b=0.4:7b=0.6:9b=0.9:11b=1.0:13b=0.7:15b=0.5:17b=0.4
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">hwdec=auto
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">ytdl-format=best[height&lt;=720]
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">#ytdl-format=best[height&lt;=480]
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">osc=no
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">osd-bar=no
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">osd-font=Noto Sans CJK JP
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">sub-font=Noto Sans CJK JP
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex"><span>mv -vt /home/<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>/ /root/<span style="color:#f92672">{</span>.bashrc,.settings,.aliases,.functions<span style="color:#f92672">}</span>
+</span></span><span style="display:flex"><span>chown -v <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">:</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> /home/<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>/<span style="color:#f92672">{</span>.bashrc,.settings,.aliases,.functions<span style="color:#f92672">}</span>
+</span></span><span style="display:flex"><span>rsync -a --progress ~/.config/ /home/<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>/.config/
+</span></span><span style="display:flex"><span>rm -vrf ~/.config
+</span></span><span style="display:flex"><span>chown -vR <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">:</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> /home/<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>/.config
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;ユーザーの設定ファイルを配置しました。&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;Neovim のプラグインをインストールしています...&#34;</span>
+</span></span><span style="display:flex"><span>su - <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> -c <span style="color:#e6db74">&#39;bash -lc &#34;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">curl -fLo ~/.local/share/nvim/site/autoload/plug.vim --create-dirs \
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">nvim +PlugInstall +qall
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">nvim -c \&#34;helptags ALL\&#34; -c qa
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">&#34;&#39;</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;Neovim のプラグインをインストールしました。&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># === 最低限のチェック出力 ===</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;===== 設定完了 =====&#34;</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;ユーザー: </span><span style="color:#e6db74">${</span>NEW_USER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;ロケール: </span><span style="color:#e6db74">${</span>LOCALE<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;タイムゾーン: </span><span style="color:#e6db74">${</span>TIMEZONE<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;AUR ヘルパー: </span><span style="color:#e6db74">${</span>AUR_HELPER<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;必要なら WSL を再起動してください。&#34;</span></span></span></code></pre></div></div>
 </figure>
 <p>上記のスクリプトでは以下のようなパッケージをインストールしています。</p>
 <ul>
@@ -649,85 +649,85 @@
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># pacman -h</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># pacman -h</span></span></code></pre></div></div>
 </figure>
 <p>オペレーション-Sのオプションを表示</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># pacman -S -h</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># pacman -S -h</span></span></code></pre></div></div>
 </figure>
 <p>インストール済みのパッケージをアップデート</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># pacman -Syu</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># pacman -Syu</span></span></code></pre></div></div>
 </figure>
 <p>パッケージfooをインストール</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># pacman -S foo</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># pacman -S foo</span></span></code></pre></div></div>
 </figure>
 <p>インストール済みのパッケージを表示</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># pacman -Qe</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># pacman -Qe</span></span></code></pre></div></div>
 </figure>
 <p>名前にfooを含むパッケージを検索(正規表現も使用可)</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># pacman -Ss foo
-</span></span><span style="display:flex;"><span># pacman -Sl | grep foo</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># pacman -Ss foo
+</span></span><span style="display:flex"><span># pacman -Sl | grep foo</span></span></code></pre></div></div>
 </figure>
 <p>パッケージfooの詳細を確認</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># pacman -Si foo</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># pacman -Si foo</span></span></code></pre></div></div>
 </figure>
 <p>パッケージグループのリストを表示</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># pacman -Sg</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># pacman -Sg</span></span></code></pre></div></div>
 </figure>
 <p>パッケージグループfooに含まれているパッケージを表示</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># pacman -Sgg foo</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># pacman -Sgg foo</span></span></code></pre></div></div>
 </figure>
 <p>パッケージfooをアンインストール</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># pacman -Rs foo</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># pacman -Rs foo</span></span></code></pre></div></div>
 </figure>
 <p>未使用のキャッシュを削除</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># pacman -Sc</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># pacman -Sc</span></span></code></pre></div></div>
 </figure>
 <p>pacmanの代わりにyayを使用すればAUR(Arch User Repository)にもアクセスできます。AURには公式にはない多くのパッケージが収録されています。エイリアス(コマンドの別名)を~/.aliasesに設定しているので参照してください。yayの使い方はpacmanと同じですが、管理者権限は不要です。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ cat ~/.aliases | grep yay</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ cat ~/.aliases | grep yay</span></span></code></pre></div></div>
 </figure>
 <h2 id="シェルbash">シェル(bash)</h2>
 <p>入力したコマンドはシェルが実行します。デフォルトのシェルは<a href="https://ja.wikipedia.org/wiki/Bash">bash</a>です。詳細については<a href="https://www.tohoho-web.com/ex/shell.html">とほほのBash入門</a>/<a href="http://se.cite.ehime-u.ac.jp/~aman/memo/bash/">bash入門</a>/<a href="http://x68000.q-e-d.net/~68user/unix/">UNIXの部屋</a>などを参照してください。</p>
@@ -817,7 +817,7 @@
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>*?~#\$&#34;&#39;`!;|&lt;&gt;&amp;()[]{}</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>*?~#\$&#34;&#39;`!;|&lt;&gt;&amp;()[]{}</span></span></code></pre></div></div>
 </figure>
 <p>メタキャラクタを普通の文字として扱いたい場合は\(バックスラッシュ)でエスケープします。&rsquo;(シングルクォート)で文字列を括れば文字列内のメタキャラクタをすべてエスケープできます。&rsquo;(シングルクォート)ではなく&quot;(ダブルクォート)を使用するとメタキャラクタがシェルに解釈されます。</p>
 <p>ワイルドカードを使用すればパターンにマッチする複数のファイルを一括で処理できます。詳細については<a href="http://x68000.q-e-d.net/~68user/unix/pickup?%A5%D5%A5%A1%A5%A4%A5%EB%A5%B0%A5%ED%A5%D6">用語集:ファイルグロブ: UNIXの部屋</a>を参照してください。</p>
@@ -867,7 +867,7 @@ mseditでテキストファイルを開くにはコマンドmseditにテキス�
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ msedit ~/foo.txt</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ msedit ~/foo.txt</span></span></code></pre></div></div>
 </figure>
 <p>後述するvimの操作に慣れるまではmseditを使用するといいでしょう。</p>
 <p><a href="https://ja.wikipedia.org/wiki/Vim">vim</a>はターミナルで使用できるテキストエディタです。neovimはvimを再設計したものです。詳細については<a href="https://maku77.github.io/vim/">まくまくVimノート</a>や<a href="http://nanasi.jp/">名無しのvim使い</a>を参照してください。</p>
@@ -878,8 +878,8 @@ mseditでテキストファイルを開くにはコマンドmseditにテキス�
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ nvim ~/foo.txt
-</span></span><span style="display:flex;"><span>$ nvim -R ~/foo.txt</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ nvim ~/foo.txt
+</span></span><span style="display:flex"><span>$ nvim -R ~/foo.txt</span></span></code></pre></div></div>
 </figure>
 <p>vimには[ノーマル/インサート/ビジュアル/コマンド]の4つのモードがあります。編集コマンドを受け付けるノーマルモードで起動し、ノーマルモードを軸に他の3つのモードに遷移します。文字を入力するときはインサートモードに移行します。範囲を選択するときはビジュアルモードに移行します。検索や置換などのコマンドを実行するときはコマンドモードに移行します。ノーマルモードまたはビジュアルモードで:(コロン)を入力するとコマンドモードに移行し、下のコマンドラインから:に続けて任意のコマンドを入力できます。ノーマルモードに戻るにはEsc(Ctrl+[)もしくはCtrl+cを入力します。</p>
 <figure class="center"><img src="vim_mode.png">
@@ -1230,14 +1230,14 @@ mseditでテキストファイルを開くにはコマンドmseditにテキス�
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ exec $SHELL -l</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ exec $SHELL -l</span></span></code></pre></div></div>
 </figure>
 <p>sourceコマンドを入力して設定ファイルをリロードします。sourceコマンドは.(ドット)コマンドで代用可能です。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ source ~/.bashrc</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ source ~/.bashrc</span></span></code></pre></div></div>
 </figure>
 <p>よく使用するコマンドのエイリアス(alias: 別名)を~/.aliasesに定義しているので参考にしてください。<!-- 詳細については[コマンド:alias: UNIXの部屋](http://x68000.q-e-d.net/~68user/unix/pickup?alias)を参照してください。 -->
 エイリアスを一時的に無効にしたい場合はコマンドの先頭に\(バックスラッシュ)をつけます。たとえばエイリアスとして設定したlsコマンドを本来のlsコマンドとして実行したいときは次のように入力します。</p>
@@ -1245,36 +1245,36 @@ mseditでテキストファイルを開くにはコマンドmseditにテキス�
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ \ls</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ \ls</span></span></code></pre></div></div>
 </figure>
 <p>シェルでは以下のように関数を定義してコマンドを自作することもできます。</p>
 
 
 <figure class="xCodeBlock">
 <figcaption class="xCodeBlock_title">~/.functions</figcaption>
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># cdコマンドを実行するとlsコマンドを実行する</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> cd<span style="color:#f92672">()</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">{</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> builtin cd $1; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>    ls
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;</span>$1<span style="color:#e6db74">に移動できません&#34;</span> 1&gt;&amp;<span style="color:#ae81ff">2</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># ファイルfooのコピーfoo~を作成する</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> bcp<span style="color:#f92672">()</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">{</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> -f <span style="color:#e6db74">&#34;</span>$1<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span> ; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>    cp $1 $1~
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;ファイル</span>$1<span style="color:#e6db74">は存在しません&#34;</span> 1&gt;&amp;<span style="color:#ae81ff">2</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span></span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e"># cdコマンドを実行するとlsコマンドを実行する</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">function</span> cd<span style="color:#f92672">()</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">{</span>
+</span></span><span style="display:flex"><span>  <span style="color:#66d9ef">if</span> builtin cd $1; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>    ls
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex"><span>  <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex"><span>    echo <span style="color:#e6db74">&#34;</span>$1<span style="color:#e6db74">に移動できません&#34;</span> 1&gt;&amp;<span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex"><span>  <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">}</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># ファイルfooのコピーfoo~を作成する</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">function</span> bcp<span style="color:#f92672">()</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">{</span>
+</span></span><span style="display:flex"><span>  <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> -f <span style="color:#e6db74">&#34;</span>$1<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span> ; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>    cp $1 $1~
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex"><span>  <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex"><span>    echo <span style="color:#e6db74">&#34;ファイル</span>$1<span style="color:#e6db74">は存在しません&#34;</span> 1&gt;&amp;<span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex"><span>  <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">}</span></span></span></code></pre></div></div>
 </figure>
 <p>一度にたくさんのコマンドを実行したい場合はシェルスクリプトを利用しましょう。スクリプトの書き方については、<a href="https://maku77.github.io/linux/">まくまくLinux/Shellノート</a>や<a href="http://shellscript.sunone.me/">UNIXコマンド・シェルスクリプトリファレンス</a>で詳しく解説されているので、そちらを参考にしてください。</p>
 <p>変数の特殊な参照方法についてかみ砕いて説明します。ポイントは次の3つです。</p>
@@ -1324,7 +1324,7 @@ mseditでテキストファイルを開くにはコマンドmseditにテキス�
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ git init</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ git init</span></span></code></pre></div></div>
 </figure>
 <p>ローカルリポジトリの実体はディレクトリ.gitです。この中にリポジトリのスナップショット(.gitが置かれているディレクトリの状態)が保存されます。リポジトリにあるファイルを更新してリポジトリを更新(コミット)するとスナップショットが作成されます。複数の時系列(ブランチ)を同時並行で管理したり、異なる時系列を合成(マージ)したりすることもできます。</p>
 <p><a href="https://github.com/kkawailab/git-tutorial">Gitチュートリアル</a>に目を通してから、必要に応じて<a href="https://www.tohoho-web.com/ex/git.html">とほほのGit入門</a>や<a href="https://maku77.github.io/git/">まくまくGitノート</a>などを参照してください。</p>
@@ -1337,7 +1337,7 @@ gitにはGUIのフロントエンドも用意されています。管理して�
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ git gui &amp;</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ git gui &amp;</span></span></code></pre></div></div>
 </figure>
 
 ファイルの更新履歴を確認するにはgitkを起動します。
@@ -1346,7 +1346,7 @@ gitにはGUIのフロントエンドも用意されています。管理して�
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ gitk &amp;</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ gitk &amp;</span></span></code></pre></div></div>
 </figure>
 
 gitkの文字化けを解消するには以下のコマンドを入力します。
@@ -1355,7 +1355,7 @@ gitkの文字化けを解消するには以下のコマンドを入力します�
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ git config --global gui.encoding utf-8</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ git config --global gui.encoding utf-8</span></span></code></pre></div></div>
 </figure>
 -->
 <h2 id="ダウンロードマネージャcurlwget">ダウンロードマネージャ(curl/wget)</h2>
@@ -1365,15 +1365,15 @@ gitkの文字化けを解消するには以下のコマンドを入力します�
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ curl http://www.example.com/path/to/file
-</span></span><span style="display:flex;"><span>$ wget http://www.example.com/path/to/file</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ curl http://www.example.com/path/to/file
+</span></span><span style="display:flex"><span>$ wget http://www.example.com/path/to/file</span></span></code></pre></div></div>
 </figure>
 <p>ウェブサイトをダウンロードするには以下のオプションと共にURLを指定してコマンドwgetを入力します。エイリアスを設定しておくと便利です。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ wget --mirror --convert-links --adjust-extension --page-requisites --no-parent http://www.example.com/</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ wget --mirror --convert-links --adjust-extension --page-requisites --no-parent http://www.example.com/</span></span></code></pre></div></div>
 </figure>
 <h2 id="ftpクライアントlftp">FTPクライアント(lftp)</h2>
 <p><a href="https://ja.wikipedia.org/wiki/Lftp">lftp</a>はターミナルで使用できるFTPクライアントです。FTPサーバとファイルをやりとりするために使用します。コマンドlftpを入力するとlftpのシェルが起動して、以下のようなプロンプトが表示されます。</p>
@@ -1381,8 +1381,8 @@ gitkの文字化けを解消するには以下のコマンドを入力します�
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ lftp
-</span></span><span style="display:flex;"><span>lftp :~&gt;</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ lftp
+</span></span><span style="display:flex"><span>lftp :~&gt;</span></span></code></pre></div></div>
 </figure>
 <p>FTPサーバのアカウントにログインするには続けて次のように入力します。ユーザ名とホスト名を自身のものに置き換えてください。</p>
 <ul>
@@ -1393,7 +1393,7 @@ gitkの文字化けを解消するには以下のコマンドを入力します�
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>lftp :~&gt; open -u USERNAME HOSTNAME</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>lftp :~&gt; open -u USERNAME HOSTNAME</span></span></code></pre></div></div>
 </figure>
 <p>続けてアカウントのパスワードを要求されます。正しいパスワードを入力するとログインに成功します。FTPサーバにログインしたらlftpのコマンドを使用してサーバにファイルをアップロードしたりサーバからファイルをダウンロードしたりできます。</p>
 <p>lftpの基本的なコマンドには以下のようなものがあります。lftpを終了するにはコマンドbye/exit/quitなどを入力します。</p>
@@ -1444,25 +1444,25 @@ gitkの文字化けを解消するには以下のコマンドを入力します�
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ nvim ~/upload.rc</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ nvim ~/upload.rc</span></span></code></pre></div></div>
 </figure>
 
 
 <figure class="xCodeBlock">
 <figcaption class="xCodeBlock_title">~/upload.rc</figcaption>
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># ユーザ名(USERNAME)・パスワード(PASSWORD)・ホスト名(HOSTNAME)を自分のものに置き換えてください。オプション--dry-runを指定して正しく処理されることを確認してください。--dry-runを外すと実行されます。</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>open -u USERNAME,PASSWORD HOSTNAME  <span style="color:#75715e"># FTPサーバにログインします</span>
-</span></span><span style="display:flex;"><span>mirror --reverse -R -n -e -p -v --dry-run /local/path/to/dir /remote/path/to/dir
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># mirror --reverse -R -n -e -p -v /local/path/to/dir /remote/path/to/dir  # FTPサーバにミラーリングアップロードします</span>
-</span></span><span style="display:flex;"><span>close <span style="color:#75715e"># FTPサーバからログアウトします</span></span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e"># ユーザ名(USERNAME)・パスワード(PASSWORD)・ホスト名(HOSTNAME)を自分のものに置き換えてください。オプション--dry-runを指定して正しく処理されることを確認してください。--dry-runを外すと実行されます。</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>open -u USERNAME,PASSWORD HOSTNAME  <span style="color:#75715e"># FTPサーバにログインします</span>
+</span></span><span style="display:flex"><span>mirror --reverse -R -n -e -p -v --dry-run /local/path/to/dir /remote/path/to/dir
+</span></span><span style="display:flex"><span><span style="color:#75715e"># mirror --reverse -R -n -e -p -v /local/path/to/dir /remote/path/to/dir  # FTPサーバにミラーリングアップロードします</span>
+</span></span><span style="display:flex"><span>close <span style="color:#75715e"># FTPサーバからログアウトします</span></span></span></code></pre></div></div>
 </figure>
 <p>スクリプト~/upload.rcを指定してコマンドlftpを入力します。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ lftp -vf ~/upload.rc</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ lftp -vf ~/upload.rc</span></span></code></pre></div></div>
 </figure>
 <h2 id="メールクライアントneomutt">メールクライアント(neomutt)</h2>
 <p><a href="https://ja.wikipedia.org/wiki/Mutt">mutt</a>はターミナルで使用できるメールクライアントです。neomuttはmuttの機能を拡張したものになっています。詳細については<a href="https://wiki.archlinux.jp/index.php/Mutt">Mutt - ArchWiki</a>や<a href="https://www.emaillab.org/mutt/1.4/doc/manual_ja.html">The Mutt E-Mail Client</a>を参照してください。</p>
@@ -1471,30 +1471,30 @@ gitkの文字化けを解消するには以下のコマンドを入力します�
 
 <figure class="xCodeBlock">
 <figcaption class="xCodeBlock_title">~/.muttrc</figcaption>
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 受信(IMAP)の設定</span>
-</span></span><span style="display:flex;"><span>set imap_user <span style="color:#f92672">=</span> USERNAME  <span style="color:#75715e"># ユーザ名</span>
-</span></span><span style="display:flex;"><span>set imap_pass <span style="color:#f92672">=</span> PASSWORD  <span style="color:#75715e"># パスワード</span>
-</span></span><span style="display:flex;"><span>set folder <span style="color:#f92672">=</span> imap<span style="color:#f92672">[</span>s<span style="color:#f92672">]</span>://imap.server.domain<span style="color:#f92672">[</span>:port<span style="color:#f92672">]</span>/<span style="color:#f92672">[</span>folder/<span style="color:#f92672">]</span>  <span style="color:#75715e"># IMAPサーバのアドレス</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 以下の&#34;+&#34;はfolderの内容に置換される</span>
-</span></span><span style="display:flex;"><span>set spoolfile <span style="color:#f92672">=</span> +INBOX  <span style="color:#75715e"># 受信したメールを保存するメールボックス</span>
-</span></span><span style="display:flex;"><span>set postponed <span style="color:#f92672">=</span> +Drafts <span style="color:#75715e"># 下書きのメールを保存するメールボックス</span>
-</span></span><span style="display:flex;"><span>set record <span style="color:#f92672">=</span> +Sent      <span style="color:#75715e"># 送信済みのメールを保存するメールボックス</span>
-</span></span><span style="display:flex;"><span>set header_cache <span style="color:#f92672">=</span> ~/.mutt/cache/headers/     <span style="color:#75715e"># メッセージのヘッダを保存するディレクトリ</span>
-</span></span><span style="display:flex;"><span>set message_cachedir <span style="color:#f92672">=</span> ~/.mutt/cache/bodies/  <span style="color:#75715e"># メッセージを保存するディレクトリ</span>
-</span></span><span style="display:flex;"><span>set certificate_file <span style="color:#f92672">=</span> ~/.mutt/certificates   <span style="color:#75715e"># 証明書を保存するファイル</span>
-</span></span><span style="display:flex;"><span>set imap_check_subscribed <span style="color:#75715e"># 新着メールを定期的にチェック</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># mailboxes +INBOX          # 新着メールをチェックするメールボックス</span>
-</span></span><span style="display:flex;"><span>unset imap_passive        <span style="color:#75715e"># 新着メールをチェックする接続の許可</span>
-</span></span><span style="display:flex;"><span>set imap_keepalive <span style="color:#f92672">=</span> <span style="color:#ae81ff">300</span>  <span style="color:#75715e"># 接続を維持するためのポーリングの間隔(秒)</span>
-</span></span><span style="display:flex;"><span>set mail_check <span style="color:#f92672">=</span> <span style="color:#ae81ff">120</span>      <span style="color:#75715e"># 新着メールをチェックする間隔(秒)</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 送信の設定</span>
-</span></span><span style="display:flex;"><span>set smtp_url <span style="color:#f92672">=</span> smtp<span style="color:#f92672">[</span>s<span style="color:#f92672">]</span>://username@smtp.server.domain<span style="color:#f92672">[</span>:port<span style="color:#f92672">]</span> <span style="color:#75715e"># SMTPサーバのアドレス</span>
-</span></span><span style="display:flex;"><span>set smtp_pass <span style="color:#f92672">=</span> PASSWORD        <span style="color:#75715e"># パスワード;</span>
-</span></span><span style="display:flex;"><span>set from <span style="color:#f92672">=</span> YOUR_E-MAIL_ADDRESS  <span style="color:#75715e"># メールアドレス</span>
-</span></span><span style="display:flex;"><span>set realname <span style="color:#f92672">=</span> YOUR_REAL_NAME   <span style="color:#75715e"># 名前</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>set editor <span style="color:#f92672">=</span> nvim <span style="color:#75715e"># メッセージの編集に使用するエディタ</span></span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e"># 受信(IMAP)の設定</span>
+</span></span><span style="display:flex"><span>set imap_user <span style="color:#f92672">=</span> USERNAME  <span style="color:#75715e"># ユーザ名</span>
+</span></span><span style="display:flex"><span>set imap_pass <span style="color:#f92672">=</span> PASSWORD  <span style="color:#75715e"># パスワード</span>
+</span></span><span style="display:flex"><span>set folder <span style="color:#f92672">=</span> imap<span style="color:#f92672">[</span>s<span style="color:#f92672">]</span>://imap.server.domain<span style="color:#f92672">[</span>:port<span style="color:#f92672">]</span>/<span style="color:#f92672">[</span>folder/<span style="color:#f92672">]</span>  <span style="color:#75715e"># IMAPサーバのアドレス</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 以下の&#34;+&#34;はfolderの内容に置換される</span>
+</span></span><span style="display:flex"><span>set spoolfile <span style="color:#f92672">=</span> +INBOX  <span style="color:#75715e"># 受信したメールを保存するメールボックス</span>
+</span></span><span style="display:flex"><span>set postponed <span style="color:#f92672">=</span> +Drafts <span style="color:#75715e"># 下書きのメールを保存するメールボックス</span>
+</span></span><span style="display:flex"><span>set record <span style="color:#f92672">=</span> +Sent      <span style="color:#75715e"># 送信済みのメールを保存するメールボックス</span>
+</span></span><span style="display:flex"><span>set header_cache <span style="color:#f92672">=</span> ~/.mutt/cache/headers/     <span style="color:#75715e"># メッセージのヘッダを保存するディレクトリ</span>
+</span></span><span style="display:flex"><span>set message_cachedir <span style="color:#f92672">=</span> ~/.mutt/cache/bodies/  <span style="color:#75715e"># メッセージを保存するディレクトリ</span>
+</span></span><span style="display:flex"><span>set certificate_file <span style="color:#f92672">=</span> ~/.mutt/certificates   <span style="color:#75715e"># 証明書を保存するファイル</span>
+</span></span><span style="display:flex"><span>set imap_check_subscribed <span style="color:#75715e"># 新着メールを定期的にチェック</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># mailboxes +INBOX          # 新着メールをチェックするメールボックス</span>
+</span></span><span style="display:flex"><span>unset imap_passive        <span style="color:#75715e"># 新着メールをチェックする接続の許可</span>
+</span></span><span style="display:flex"><span>set imap_keepalive <span style="color:#f92672">=</span> <span style="color:#ae81ff">300</span>  <span style="color:#75715e"># 接続を維持するためのポーリングの間隔(秒)</span>
+</span></span><span style="display:flex"><span>set mail_check <span style="color:#f92672">=</span> <span style="color:#ae81ff">120</span>      <span style="color:#75715e"># 新着メールをチェックする間隔(秒)</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 送信の設定</span>
+</span></span><span style="display:flex"><span>set smtp_url <span style="color:#f92672">=</span> smtp<span style="color:#f92672">[</span>s<span style="color:#f92672">]</span>://username@smtp.server.domain<span style="color:#f92672">[</span>:port<span style="color:#f92672">]</span> <span style="color:#75715e"># SMTPサーバのアドレス</span>
+</span></span><span style="display:flex"><span>set smtp_pass <span style="color:#f92672">=</span> PASSWORD        <span style="color:#75715e"># パスワード;</span>
+</span></span><span style="display:flex"><span>set from <span style="color:#f92672">=</span> YOUR_E-MAIL_ADDRESS  <span style="color:#75715e"># メールアドレス</span>
+</span></span><span style="display:flex"><span>set realname <span style="color:#f92672">=</span> YOUR_REAL_NAME   <span style="color:#75715e"># 名前</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>set editor <span style="color:#f92672">=</span> nvim <span style="color:#75715e"># メッセージの編集に使用するエディタ</span></span></span></code></pre></div></div>
 </figure>
 <!--
 set ssl_force_tls = yes # SSL/TLS
@@ -1505,7 +1505,7 @@ set ssl_starttls = yes # STARTTLS
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ neomutt</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ neomutt</span></span></code></pre></div></div>
 </figure>
 <p>メールサーバに接続すると受信したメールがリストされます。選択してSpaceを押すとメッセージが表示されます。メールボックスを変更するにはcを押します。続けてTabを押すとメールボックスがリストされます。選択してEnterを押すとメールボックスが変更されます。メールを作成するにはmを押します。宛先(To)と件名(Subject)を入力するとエディタが起動するのでメッセージを入力します。保存してyを押すとメールが送信されます。</p>
 <h2 id="ウェブブラウザw3m">ウェブブラウザ(w3m)</h2>
@@ -1515,7 +1515,7 @@ set ssl_starttls = yes # STARTTLS
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ w3m google.co.jp</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ w3m google.co.jp</span></span></code></pre></div></div>
 </figure>
 <p>基本的なキー操作はlessやvimに似ています。マウス操作にも対応しています。Hを押すとヘルプが表示されます。設定を変更したいならoを押します。qを押せば終了します。キーバインドを変更したい場合は~/.w3m/keymapを書き換えます。ウェブを検索する関数w3m-searchを~/.functionsに定義しているので使ってみてください。</p>
 <h2 id="スクリプト言語nodejspythonperl">スクリプト言語(node.js/python/perl)</h2>
@@ -1524,24 +1524,24 @@ set ssl_starttls = yes # STARTTLS
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ node --version
-</span></span><span style="display:flex;"><span>$ python --version
-</span></span><span style="display:flex;"><span>$ perl --version</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ node --version
+</span></span><span style="display:flex"><span>$ python --version
+</span></span><span style="display:flex"><span>$ perl --version</span></span></code></pre></div></div>
 </figure>
 <p>スクリプトが正しく実行されることを確認します。</p>
 
 
 <figure class="xCodeBlock">
 
-<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ cd
-</span></span><span style="display:flex;"><span>$ mkdir hello
-</span></span><span style="display:flex;"><span>$ cd hello
-</span></span><span style="display:flex;"><span>$ echo &#39;console.log(&#34;Hello World!&#34;);&#39; &gt;hello.js
-</span></span><span style="display:flex;"><span>$ echo &#39;print (&#34;Hello World!&#34;)&#39; &gt;hello.py
-</span></span><span style="display:flex;"><span>$ echo &#39;print &#34;Hello World!\n&#34;;&#39; &gt;hello.pl
-</span></span><span style="display:flex;"><span>$ node hello.js
-</span></span><span style="display:flex;"><span>$ python hello.py
-</span></span><span style="display:flex;"><span>$ perl hello.pl</span></span></code></pre></div></div>
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ cd
+</span></span><span style="display:flex"><span>$ mkdir hello
+</span></span><span style="display:flex"><span>$ cd hello
+</span></span><span style="display:flex"><span>$ echo &#39;console.log(&#34;Hello World!&#34;);&#39; &gt;hello.js
+</span></span><span style="display:flex"><span>$ echo &#39;print (&#34;Hello World!&#34;)&#39; &gt;hello.py
+</span></span><span style="display:flex"><span>$ echo &#39;print &#34;Hello World!\n&#34;;&#39; &gt;hello.pl
+</span></span><span style="display:flex"><span>$ node hello.js
+</span></span><span style="display:flex"><span>$ python hello.py
+</span></span><span style="display:flex"><span>$ perl hello.pl</span></span></code></pre></div></div>
 </figure>
 
 
