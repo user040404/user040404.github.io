@@ -10,9 +10,23 @@
 		
 		
 		
-			<lastBuildDate>Thu, 24 Dec 2026 08:28:15 +0900</lastBuildDate>
+			<lastBuildDate>Thu, 24 Dec 2026 08:37:51 +0900</lastBuildDate>
 		
 			<atom:link href="https://user040404.github.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Unixの基本操作</title>
+				<link>https://user040404.github.io/unix_usage.html</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
+				<guid>https://user040404.github.io/unix_usage.html</guid>
+				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;ここではUnixの基本操作を説明します。Unixについては&lt;a href=&#34;unix_windows&#34;&gt;Unixの基本事項&lt;/a&gt;を参照してください。&lt;/p&gt;&#xA;&lt;p&gt;Windows上でUnixを使用するには次のような方法があります。&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;WSL(Windows Subsystem for Linux)&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Windows標準のLinuxエミュレータ。高速・軽量ですぐに使用できる。&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;MSYS2&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;UnixのツールチェーンでWindowsアプリケーションを開発するためのコンパクトなUnix環境。&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;VirtualBox/VMware&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;WindowsやUnix系のOSを動かせるPCエミュレータ。上の方法と比べると若干重い。&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;いちばん手軽な方法は&lt;a href=&#34;https://ja.wikipedia.org/wiki/Windows_Subsystem_for_Linux&#34;&gt;WSL&lt;/a&gt;です。デスクトップ環境を使用したいのであればVirtualBox/VMwareを選択します。ここではWSLを使用します。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>脱ワープロソフトのすすめ</title>
+				<link>https://user040404.github.io/document.html</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
+				<guid>https://user040404.github.io/document.html</guid>
+				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;ここではWindowsでワープロソフトを使わずに文書を作成する方法を紹介します。以下で紹介する方法ならワープロソフトよりも見栄えのいい文書を簡単に作成できます。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Windowsのカスタマイズ</title>
 				<link>https://user040404.github.io/windows.html</link>
@@ -63,13 +77,6 @@
 				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;フォントとアイコンを紹介します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;フォント&#34;&gt;フォント&lt;/h2&gt;&#xA;&lt;p&gt;フォントには可変幅のフォントと固定幅のフォントがあります。可変幅のフォントはプロポーショナルフォントと呼ばれ、隣り合う文字に応じて文字間隔が調整されます。固定幅のフォントは等幅フォントと呼ばれ、隣り合う文字によらず文字幅が一定です。&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>脱ワープロソフトのすすめ</title>
-				<link>https://user040404.github.io/document.html</link>
-				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
-				<guid>https://user040404.github.io/document.html</guid>
-				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;ここではWindowsでワープロソフトを使わずに文書を作成する方法を紹介します。以下で紹介する方法ならワープロソフトよりも見栄えのいい文書を簡単に作成できます。&lt;/p&gt;</description>
-			</item>
-			<item>
 				<title>ファイルのバックアップ</title>
 				<link>https://user040404.github.io/backup.html</link>
 				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
@@ -117,13 +124,6 @@
 				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
 				<guid>https://user040404.github.io/english.html</guid>
 				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;英語をマスターするには訓練を重ねることによってネイティブに近い発音と言語感覚を身につける必要があります。しかし、日本語と英語の間には言語的に大きな差異があり、他の国の人々と比べて日本人は英語の習得に多くの時間(およそ2400時間)を必要とします。また、日本では英語に触れる機会が少なく英語に親しむためには意識的に英語に接する必要があります。ここでは英語を学ぶにあたって何をすべきかを説明します。語学に王道はありませんが正しい学び方はあります。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>Unixの基本操作</title>
-				<link>https://user040404.github.io/unix_usage.html</link>
-				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
-				<guid>https://user040404.github.io/unix_usage.html</guid>
-				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;ここではUnixの基本操作を説明します。Unixについては&lt;a href=&#34;unix_windows&#34;&gt;Unixの基本事項&lt;/a&gt;を参照してください。&lt;/p&gt;&#xA;&lt;p&gt;Windows上でUnixを使用するには次のような方法があります。&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;WSL(Windows Subsystem for Linux)&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Windows標準のLinuxエミュレータ。高速・軽量ですぐに使用できる。&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;MSYS2&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;UnixのツールチェーンでWindowsアプリケーションを開発するためのコンパクトなUnix環境。&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;VirtualBox/VMware&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;WindowsやUnix系のOSを動かせるPCエミュレータ。上の方法と比べると若干重い。&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;いちばん手軽な方法は&lt;a href=&#34;https://ja.wikipedia.org/wiki/Windows_Subsystem_for_Linux&#34;&gt;WSL&lt;/a&gt;です。デスクトップ環境を使用したいのであればVirtualBox/VMwareを選択します。ここではWSLを使用します。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>レジストリのバックアップ</title>
