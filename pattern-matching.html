@@ -9,7 +9,7 @@
 </head>
 <body><header>
 <script type="text/javascript" src="//xa.shinobi.jp/ufo/190668700"></script><noscript><a href="//xa.shinobi.jp/bin/gg?190668700" target="_blank"><img src="//xa.shinobi.jp/bin/ll?190668700" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript>
-<div id="date"><time datetime="2026-12-24 07:49:31">2026-12-24 07:49:31</time></div>
+<div id="date"><time datetime="2026-12-24 08:57:50">2026-12-24 08:57:50</time></div>
 <div><a href="https://user040404.github.io/">トップページ</a></div>
 <h1>テキストのパターンマッチング</h1>
 <nav id="TableOfContents">
@@ -149,8 +149,8 @@
 <table>
 	<thead>
 			<tr>
-					<th></th>
-					<th></th>
+					<th>表記</th>
+					<th>意味</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -228,6 +228,15 @@
 <div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>パターン(foo)(bar)\2\1は文字列foobarbarfooにマッチします。</span></span></code></pre></div></div>
 </figure>
 <p>丸かっこで囲んだグループをキャプチャしてほしくない場合は開く丸かっこを(?:とします。</p>
+<p>パターンの直前および直後に特定の文字列を含まないように指定するには否定後読み(?&lt;!&hellip;)および否定先読み(?!&hellip;)を使用します。</p>
+
+
+<figure class="xCodeBlock">
+
+<div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>パターン(?&lt;!bar)fooはfooの直前にbarがないfooにマッチします。
+</span></span><span style="display:flex"><span>パターンfoo(?!bar)はfooの直後にbarが続かないfooにマッチします。</span></span></code></pre></div></div>
+</figure>
+<p>それぞれfooにだけ一致し、前後の文字列は検索結果に含まれません。</p>
 <p>よく使用される慣用的な正規表現として以下のようなものがあります。</p>
 
 
