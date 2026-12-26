@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Thu, 24 Dec 2026 15:16:57 +0900</lastBuildDate>
+			<lastBuildDate>Sat, 26 Dec 2026 14:21:45 +0900</lastBuildDate>
 		
 			<atom:link href="https://user040404.github.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>ウェブサイト開設の手引き</title>
+				<link>https://user040404.github.io/website.html</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
+				<guid>https://user040404.github.io/website.html</guid>
+				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;Hugoで作成したウェブサイトをGitHubで公開する方法を紹介します。&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://ja.wikipedia.org/wiki/Hugo_%28%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%29&#34;&gt;Hugo&lt;/a&gt;ではウェブページを&lt;a href=&#34;https://ja.wikipedia.org/wiki/HyperText_Markup_Language&#34;&gt;HTML&lt;/a&gt;ではなく&lt;a href=&#34;https://ja.wikipedia.org/wiki/Markdown&#34;&gt;Markdown&lt;/a&gt;で記述します。HugoはMarkdownファイル(*.md)をHTMLファイル(*.html)に変換してくれます。&lt;/p&gt;&#xA;&lt;p&gt;ウェブサーバにHTMLファイルをアップロードすると、ブラウザからウェブサイトとしてアクセスできるようになります。ここではウェブサーバとして&lt;a href=&#34;https://ja.wikipedia.org/wiki/GitHub&#34;&gt;GitHub&lt;/a&gt;を使用します。HTMLファイルのアップロードには&lt;a href=&#34;https://ja.wikipedia.org/wiki/Git&#34;&gt;Git&lt;/a&gt;を使用します。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>脱ワープロソフトのすすめ</title>
 				<link>https://user040404.github.io/document.html</link>
@@ -47,13 +54,6 @@
 				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
 				<guid>https://user040404.github.io/wiki.html</guid>
 				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;ウェブページは&lt;a href=&#34;https://ja.wikipedia.org/wiki/HyperText_Markup_Language&#34;&gt;HTML&lt;/a&gt;というマークアップ言語で記述します。マークアップ言語は文章の構造や見た目を指示するものです。&lt;/p&gt;&#xA;&lt;p&gt;ウィキはウェブページをウェブブラウザで作成・編集する仕組みです。ウィキなら簡単なマークアップ言語でウェブページを作成できます。ウィキはウェブサイトを作成するためのものですが、情報を整理する道具としても役に立ちます。ここではローカルな環境でウィキを使用する方法を紹介します。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>ウェブサイト開設の手引き</title>
-				<link>https://user040404.github.io/website.html</link>
-				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
-				<guid>https://user040404.github.io/website.html</guid>
-				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;Hugoで作成したウェブサイトをGitHubで公開する方法を紹介します。&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://ja.wikipedia.org/wiki/Hugo_%28%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%29&#34;&gt;Hugo&lt;/a&gt;ではウェブページを&lt;a href=&#34;https://ja.wikipedia.org/wiki/HyperText_Markup_Language&#34;&gt;HTML&lt;/a&gt;ではなく&lt;a href=&#34;https://ja.wikipedia.org/wiki/Markdown&#34;&gt;Markdown&lt;/a&gt;で記述します。HugoはMarkdownファイル(*.md)をHTMLファイル(*.html)に変換してくれます。&lt;/p&gt;&#xA;&lt;p&gt;ウェブサーバにHTMLファイルをアップロードすると、ブラウザからウェブサイトとしてアクセスできるようになります。ここではウェブサーバとして&lt;a href=&#34;https://ja.wikipedia.org/wiki/GitHub&#34;&gt;GitHub&lt;/a&gt;を使用します。HTMLファイルのアップロードには&lt;a href=&#34;https://ja.wikipedia.org/wiki/Git&#34;&gt;Git&lt;/a&gt;を使用します。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Unixの基本事項</title>
