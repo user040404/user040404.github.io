@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 11:00:28 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 01:34:15 +0900</lastBuildDate>
 		
 			<atom:link href="https://user040404.github.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>お気に入りのソフト</title>
+				<link>https://user040404.github.io/applications.html</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
+				<guid>https://user040404.github.io/applications.html</guid>
+				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;便利なアプリケーションを紹介します。ほとんどがポータブルアプリケーションなのでどこからでも使用できます。&lt;/p&gt;&#xA;&lt;p&gt;セキュリティを考慮するなら、PCを使い始める前にVeraCryptを使用してシステムドライブ以外のドライブを暗号化しておきます。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Windowsのカスタマイズ</title>
 				<link>https://user040404.github.io/windows.html</link>
@@ -103,13 +110,6 @@
 				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
 				<guid>https://user040404.github.io/dsp.html</guid>
 				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;オーディオプレーヤの再生時にフィルターとして機能するDSPについて説明します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;dspの機能&#34;&gt;DSPの機能&lt;/h2&gt;&#xA;&lt;p&gt;主なDSPとしてイコライザ・コンプレッサ・リバーブがあります。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>お気に入りのソフト</title>
-				<link>https://user040404.github.io/applications.html</link>
-				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
-				<guid>https://user040404.github.io/applications.html</guid>
-				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;便利なアプリケーションを紹介します。ほとんどがポータブルアプリケーションなのでどこからでも使用できます。&lt;/p&gt;&#xA;&lt;p&gt;セキュリティを考慮するなら、PCを使い始める前にVeraCryptを使用してシステムドライブ以外のドライブを暗号化しておきます。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>コーディングスタイルの例</title>
