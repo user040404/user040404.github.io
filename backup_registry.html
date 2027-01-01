@@ -9,7 +9,7 @@
 </head>
 <body><header>
 <script type="text/javascript" src="//xa.shinobi.jp/ufo/190668700"></script><noscript><a href="//xa.shinobi.jp/bin/gg?190668700" target="_blank"><img src="//xa.shinobi.jp/bin/ll?190668700" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript>
-<div id="date"><time datetime="2027-01-02 00:42:46">2027-01-02 00:42:46</time></div>
+<div id="date"><time datetime="2027-01-02 00:54:44">2027-01-02 00:54:44</time></div>
 <div><a href="https://user040404.github.io/">トップページ</a></div>
 <h1>レジストリのバックアップ</h1>
 <nav id="TableOfContents">
@@ -26,8 +26,8 @@
 <h2 id="レジストリ全体のバックアップ">レジストリ全体のバックアップ</h2>
 <p>レジストリ全体をバックアップするには「復元ポイント」を作成します。復元ポイント作成時のレジストリを復元するには「システムの復元」を実行します。詳細については<a href="http://windows.microsoft.com/ja-JP/windows7/Create-a-restore-point">復元ポイントを作成する</a>および<a href="http://windows.microsoft.com/ja-JP/windows7/products/features/system-restore">システムの復元</a>を参照してください。</p>
 <h2 id="レジストリキーのバックアップ">レジストリキーのバックアップ</h2>
-<p>特定のレジストリキーをバックアップするにはレジストリエディタを使用します。詳細については<a href="http://windows.microsoft.com/ja-JP/windows7/Back-up-the-registry">レジストリをバックアップする</a>を参照してください。</p>
-<p>ここではPowerShellのスクリプトを使用して、複数のレジストリキーをまとめてバックアップする方法を紹介します。テキストエディタで以下のようなファイルを作成してください。</p>
+<p>特定のレジストリキーをバックアップするには、レジストリエディタを使用します。詳細については<a href="http://windows.microsoft.com/ja-JP/windows7/Back-up-the-registry">レジストリをバックアップする</a>を参照してください。</p>
+<p>複数のレジストリキーをまとめてバックアップするには、PowerShellのスクリプトを使用します。テキストエディタで以下のようなファイルを作成してください。</p>
 <p>
 
 <figure class="xCodeBlock">
@@ -132,13 +132,13 @@
 </span></span><span style="display:flex"><span>
 </span></span><span style="display:flex"><span><span style="color:#75715e"># ユーザープロファイル配下にエクスポート先を作り、指定キーを .reg 形式で保存します。</span>
 </span></span><span style="display:flex"><span>$profileDirectory = $HOME
-</span></span><span style="display:flex"><span>$registryExportFolder = Join-Path -Path $profileDirectory -ChildPath <span style="color:#e6db74">&#39;ExportedRegKeys&#39;</span>
+</span></span><span style="display:flex"><span>$registryExportFolder = Join-Path -Path $profileDirectory -ChildPath <span style="color:#e6db74">&#39;ExportedRegistryKeys&#39;</span>
 </span></span><span style="display:flex"><span>$logDirectory = $registryExportFolder
 </span></span><span style="display:flex"><span><span style="color:#66d9ef">if</span> (<span style="color:#f92672">-not</span> (Test-Path -LiteralPath $logDirectory -PathType Container)) {
 </span></span><span style="display:flex"><span>    New-Item -ItemType Directory -Path $logDirectory -Force -ErrorAction Stop | Out-Null
 </span></span><span style="display:flex"><span>}
 </span></span><span style="display:flex"><span>$script:LogPath = Join-Path $logDirectory (
-</span></span><span style="display:flex"><span>    <span style="color:#e6db74">&#39;Backup-FilesAndRegKeys_{0}_{1}.log&#39;</span> <span style="color:#f92672">-f</span> (Get-Date -Format <span style="color:#e6db74">&#39;yyyyMMdd_HHmmss_fff&#39;</span>), $PID
+</span></span><span style="display:flex"><span>    <span style="color:#e6db74">&#39;Backup-RegistryKeys_{0}_{1}.log&#39;</span> <span style="color:#f92672">-f</span> (Get-Date -Format <span style="color:#e6db74">&#39;yyyyMMdd_HHmmss_fff&#39;</span>), $PID
 </span></span><span style="display:flex"><span>)
 </span></span><span style="display:flex"><span>New-Item -ItemType File -Path $script:LogPath -ErrorAction Stop | Out-Null
 </span></span><span style="display:flex"><span>Write-Log -Message <span style="color:#e6db74">&#34;レジストリのバックアップ先: </span>$registryExportFolder<span style="color:#e6db74">&#34;</span>
