@@ -2,10 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://user040404.github.io/applications.html</loc>
-    <lastmod>2026-12-30T01:34:15+09:00</lastmod>
+    <loc>https://user040404.github.io/fonts.html</loc>
+    <lastmod>2027-01-01T19:01:41+09:00</lastmod>
   </url><url>
     <loc>https://user040404.github.io/index.html</loc>
+    <lastmod>2027-01-01T19:01:41+09:00</lastmod>
+  </url><url>
+    <loc>https://user040404.github.io/unix_usage.html</loc>
+    <lastmod>2027-01-01T19:01:41+09:00</lastmod>
+  </url><url>
+    <loc>https://user040404.github.io/applications.html</loc>
     <lastmod>2026-12-30T01:34:15+09:00</lastmod>
   </url><url>
     <loc>https://user040404.github.io/windows.html</loc>
@@ -20,9 +26,6 @@
     <loc>https://user040404.github.io/pattern-matching.html</loc>
     <lastmod>2026-12-24T08:57:50+09:00</lastmod>
   </url><url>
-    <loc>https://user040404.github.io/unix_usage.html</loc>
-    <lastmod>2026-12-24T08:37:51+09:00</lastmod>
-  </url><url>
     <loc>https://user040404.github.io/wiki.html</loc>
     <lastmod>2026-12-24T08:28:15+09:00</lastmod>
   </url><url>
@@ -33,9 +36,6 @@
     <lastmod>2026-12-24T08:28:15+09:00</lastmod>
   </url><url>
     <loc>https://user040404.github.io/programming.html</loc>
-    <lastmod>2026-12-24T08:28:15+09:00</lastmod>
-  </url><url>
-    <loc>https://user040404.github.io/fonts_icons.html</loc>
     <lastmod>2026-12-24T08:28:15+09:00</lastmod>
   </url><url>
     <loc>https://user040404.github.io/backup.html</loc>

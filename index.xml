@@ -10,9 +10,23 @@
 		
 		
 		
-			<lastBuildDate>Wed, 30 Dec 2026 01:34:15 +0900</lastBuildDate>
+			<lastBuildDate>Fri, 01 Jan 2027 19:01:41 +0900</lastBuildDate>
 		
 			<atom:link href="https://user040404.github.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>フォントのカスタマイズ</title>
+				<link>https://user040404.github.io/fonts.html</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
+				<guid>https://user040404.github.io/fonts.html</guid>
+				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;フォントには可変幅のフォントと固定幅のフォントがあります。可変幅のフォントはプロポーショナルフォントと呼ばれ、隣り合う文字に応じて文字間隔が調整されます。固定幅のフォントは等幅フォントと呼ばれ、隣り合う文字によらず文字幅が一定です。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Unixの基本操作</title>
+				<link>https://user040404.github.io/unix_usage.html</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
+				<guid>https://user040404.github.io/unix_usage.html</guid>
+				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;ここではUnixの基本操作を説明します。Unixについては&lt;a href=&#34;https://user040404.github.io/unix.html&#34;&gt;Unixの基本事項&lt;/a&gt;を参照してください。&lt;/p&gt;&#xA;&lt;p&gt;Windows上でUnixを使用するには次のような方法があります。&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;WSL(Windows Subsystem for Linux)&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Windows標準のLinuxエミュレータ。高速・軽量ですぐに使用できる。&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;MSYS2&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;UnixのツールチェーンでWindowsアプリケーションを開発するためのコンパクトなUnix環境。&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;VirtualBox/VMware&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;WindowsやUnix系のOSを動かせるPCエミュレータ。上の方法と比べると若干重い。&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;いちばん手軽な方法は&lt;a href=&#34;https://ja.wikipedia.org/wiki/Windows_Subsystem_for_Linux&#34;&gt;WSL&lt;/a&gt;です。デスクトップ環境を使用したいのであればVirtualBox/VMwareを選択します。ここではWSLを使用します。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>お気に入りのソフト</title>
 				<link>https://user040404.github.io/applications.html</link>
@@ -49,13 +63,6 @@
 				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%83%AF%E3%82%A4%E3%83%AB%E3%83%89%E3%82%AB%E3%83%BC%E3%83%89_%28%E6%83%85%E5%A0%B1%E5%87%A6%E7%90%86%29&#34;&gt;ワイルドカード&lt;/a&gt;および&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E6%AD%A3%E8%A6%8F%E8%A1%A8%E7%8F%BE&#34;&gt;正規表現&lt;/a&gt;は文字列のパターンを指定する方法です。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;パターンに文字列が一致することを「マッチする」といい、パターンを指定するための文字としてメタキャラクタ(すべて半角)が定義されています。正規表現は処理系によって記法がまちまちですが、ここではすべての処理系に共通する基本的な正規表現を紹介します。処理系ごとの違いについては&lt;a href=&#34;https://www.tohoho-web.com/ex/regexp.html&#34;&gt;とほほの正規表現入門&lt;/a&gt;を参照してください。&lt;/p&gt;&#xA;&lt;h2 id=&#34;ワイルドカード&#34;&gt;ワイルドカード&lt;/h2&gt;&#xA;&lt;p&gt;ワイルドカードに使用するメタキャラクタは?(疑問符)と*(アスタリスク)です。&lt;/p&gt;&#xA;&lt;p&gt;疑問符は任意の1文字にマッチします。&lt;/p&gt;&#xA;&#xD;&#xA;&#xD;&#xA;&lt;figure class=&#34;xCodeBlock&#34;&gt;&#xD;&#xA;&#xD;&#xA;&lt;div class=&#34;xCodeBlock_code&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex&#34;&gt;&lt;span&gt;パターンfoo???はfoo123,fooabcなどの文字列にマッチします。&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&#xD;&#xA;&lt;/figure&gt;&#xA;&lt;p&gt;アスタリスクは任意の文字列にマッチします。&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>Unixの基本操作</title>
-				<link>https://user040404.github.io/unix_usage.html</link>
-				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
-				<guid>https://user040404.github.io/unix_usage.html</guid>
-				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;ここではUnixの基本操作を説明します。Unixについては&lt;a href=&#34;unix_windows&#34;&gt;Unixの基本事項&lt;/a&gt;を参照してください。&lt;/p&gt;&#xA;&lt;p&gt;Windows上でUnixを使用するには次のような方法があります。&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;WSL(Windows Subsystem for Linux)&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Windows標準のLinuxエミュレータ。高速・軽量ですぐに使用できる。&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;MSYS2&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;UnixのツールチェーンでWindowsアプリケーションを開発するためのコンパクトなUnix環境。&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;VirtualBox/VMware&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;WindowsやUnix系のOSを動かせるPCエミュレータ。上の方法と比べると若干重い。&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;いちばん手軽な方法は&lt;a href=&#34;https://ja.wikipedia.org/wiki/Windows_Subsystem_for_Linux&#34;&gt;WSL&lt;/a&gt;です。デスクトップ環境を使用したいのであればVirtualBox/VMwareを選択します。ここではWSLを使用します。&lt;/p&gt;</description>
-			</item>
-			<item>
 				<title>ローカルウィキのすすめ</title>
 				<link>https://user040404.github.io/wiki.html</link>
 				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
@@ -82,13 +89,6 @@
 				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
 				<guid>https://user040404.github.io/programming.html</guid>
 				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;Windowsでプログラムを作成する方法を紹介します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;プログラミング言語&#34;&gt;プログラミング言語&lt;/h2&gt;&#xA;&lt;p&gt;プログラムを書くために使用する言語、いわゆる&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E8%A8%80%E8%AA%9E&#34;&gt;プログラミング言語&lt;/a&gt;はたくさん存在します。それらのプログラミング言語は、開発の用途や言語の適性によって使い分けられます。&lt;/p&gt;&#xA;&lt;p&gt;以下に掲載するコードは&lt;a href=&#34;https://ja.wikipedia.org/wiki/Rust_%28%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E8%A8%80%E8%AA%9E%29&#34;&gt;Rust&lt;/a&gt;というプログラミング言語で記述されています。Rustは&lt;a href=&#34;https://ja.wikipedia.org/wiki/C%E8%A8%80%E8%AA%9E&#34;&gt;C&lt;/a&gt;および&lt;a href=&#34;https://ja.wikipedia.org/wiki/C%2B%2B&#34;&gt;C++&lt;/a&gt;の後継として期待されている比較的新しいプログラミング言語です。CやC++よりも安全性が高く、CやC++と同じくらい高速なプログラムを作成できます。RustはCやC++と同様、&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2&#34;&gt;システムソフトウェア&lt;/a&gt;の開発に適したプログラミング言語です。システムソフトウェアとはコンピュータのハードウェアを直接操作するようなプログラムのことです。Windowsのデスクトップで動作するような&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2&#34;&gt;アプリケーションソフトウェア&lt;/a&gt;の開発には&lt;a href=&#34;https://ja.wikipedia.org/wiki/Java&#34;&gt;Java&lt;/a&gt;や&lt;a href=&#34;https://ja.wikipedia.org/wiki/C_Sharp&#34;&gt;C#&lt;/a&gt;などのプログラミング言語が向いています。&lt;/p&gt;&#xA;&lt;p&gt;プログラムを作成するにはプログラムのソースコードを編集するためのコードエディタや、ソースファイルから実行ファイルを生成するためのビルドツールなどが必要です。プログラムを作成するために必要なプログラムを総称して&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%83%84%E3%83%BC%E3%83%AB%E3%83%81%E3%82%A7%E3%83%BC%E3%83%B3&#34;&gt;ツールチェーン&lt;/a&gt;といいます。デスクトップアプリケーションを作成するには&lt;a href=&#34;https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A3%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E3%83%BB%E3%83%84%E3%83%BC%E3%83%AB%E3%82%AD%E3%83%83%E3%83%88&#34;&gt;GUIツールキット&lt;/a&gt;と&lt;a href=&#34;https://ja.wikipedia.org/wiki/GUI%E3%83%93%E3%83%AB%E3%83%80&#34;&gt;GUIビルダ&lt;/a&gt;も必要です。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>フォント・アイコンのカスタマイズ</title>
-				<link>https://user040404.github.io/fonts_icons.html</link>
-				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
-				<guid>https://user040404.github.io/fonts_icons.html</guid>
-				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;フォントとアイコンを紹介します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;フォント&#34;&gt;フォント&lt;/h2&gt;&#xA;&lt;p&gt;フォントには可変幅のフォントと固定幅のフォントがあります。可変幅のフォントはプロポーショナルフォントと呼ばれ、隣り合う文字に応じて文字間隔が調整されます。固定幅のフォントは等幅フォントと呼ばれ、隣り合う文字によらず文字幅が一定です。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>ファイルのバックアップ</title>
