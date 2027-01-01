@@ -9,7 +9,7 @@
 </head>
 <body><header>
 <script type="text/javascript" src="//xa.shinobi.jp/ufo/190668700"></script><noscript><a href="//xa.shinobi.jp/bin/gg?190668700" target="_blank"><img src="//xa.shinobi.jp/bin/ll?190668700" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript>
-<div id="date"><time datetime="2026-12-22 09:02:59">2026-12-22 09:02:59</time></div>
+<div id="date"><time datetime="2027-01-02 00:42:46">2027-01-02 00:42:46</time></div>
 <div><a href="https://user040404.github.io/">トップページ</a></div>
 <h1>レジストリのバックアップ</h1>
 <nav id="TableOfContents">
@@ -22,18 +22,16 @@
 </header>
 <div id="content">
 <h2 id="はじめに">はじめに</h2>
-<p>レジストリをバックアップする方法を紹介します。</p>
+<p><a href="https://ja.wikipedia.org/wiki/Windows_%E3%83%AC%E3%82%B8%E3%82%B9%E3%83%88%E3%83%AA">レジストリ</a>をバックアップする方法を紹介します。レジストリにはシステムおよびアプリケーションの設定が保存されています。レジストリエディタでレジストリを操作する際は、細心の注意を払ってください。レジストリが破損してしまうと、システムを起動することができなくなります。</p>
 <h2 id="レジストリ全体のバックアップ">レジストリ全体のバックアップ</h2>
-<p>レジストリ全体をバックアップするには「復元ポイント」を作成します。詳細については<a href="http://windows.microsoft.com/ja-JP/windows7/Create-a-restore-point">復元ポイントを作成する</a>を参照してください。</p>
-<p>復元ポイントの作成によってバックアップしたレジストリを復元するには「システムの復元」を実行します。詳細については<a href="http://windows.microsoft.com/ja-JP/windows7/products/features/system-restore">システムの復元</a>を参照してください。</p>
+<p>レジストリ全体をバックアップするには「復元ポイント」を作成します。復元ポイント作成時のレジストリを復元するには「システムの復元」を実行します。詳細については<a href="http://windows.microsoft.com/ja-JP/windows7/Create-a-restore-point">復元ポイントを作成する</a>および<a href="http://windows.microsoft.com/ja-JP/windows7/products/features/system-restore">システムの復元</a>を参照してください。</p>
 <h2 id="レジストリキーのバックアップ">レジストリキーのバックアップ</h2>
 <p>特定のレジストリキーをバックアップするにはレジストリエディタを使用します。詳細については<a href="http://windows.microsoft.com/ja-JP/windows7/Back-up-the-registry">レジストリをバックアップする</a>を参照してください。</p>
-<p>ここではPowerShellのスクリプトを使用してレジストリをバックアップする方法を紹介します。</p>
-<p>テキストエディタで次のようなスクリプトファイル(*.ps1)を作成してください。</p>
+<p>ここではPowerShellのスクリプトを使用して、複数のレジストリキーをまとめてバックアップする方法を紹介します。テキストエディタで以下のようなファイルを作成してください。</p>
 <p>
 
 <figure class="xCodeBlock">
-<figcaption class="xCodeBlock_title">%UserProfile%\Backup-RegKeys.ps1</figcaption>
+<figcaption class="xCodeBlock_title">%UserProfile%\Backup-RegistryKeys.ps1</figcaption>
 <div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-powershell" data-lang="powershell"><span style="display:flex"><span>$ConfirmPreference = <span style="color:#e6db74">&#39;None&#39;</span>
 </span></span><span style="display:flex"><span>
 </span></span><span style="display:flex"><span><span style="color:#75715e"># レジストリのバックアップ対象キーを指定します。</span>
@@ -152,7 +150,7 @@
 <figure class="xCodeBlock">
 
 <div class="xCodeBlock_code"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span># cd
-</span></span><span style="display:flex"><span># Backup-RegKeys.ps1</span></span></code></pre></div></div>
+</span></span><span style="display:flex"><span># Backup-RegistryKeys.ps1</span></span></code></pre></div></div>
 </figure>
 <p>出力先のフォルダにレジストリファイル(*.reg)が作成されます。レジストリファイルを実行するとレジストリが復元されます。</p>
 

@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Fri, 01 Jan 2027 19:01:41 +0900</lastBuildDate>
+			<lastBuildDate>Sat, 02 Jan 2027 00:42:46 +0900</lastBuildDate>
 		
 			<atom:link href="https://user040404.github.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>レジストリのバックアップ</title>
+				<link>https://user040404.github.io/backup_registry.html</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
+				<guid>https://user040404.github.io/backup_registry.html</guid>
+				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://ja.wikipedia.org/wiki/Windows_%E3%83%AC%E3%82%B8%E3%82%B9%E3%83%88%E3%83%AA&#34;&gt;レジストリ&lt;/a&gt;をバックアップする方法を紹介します。レジストリにはシステムおよびアプリケーションの設定が保存されています。レジストリエディタでレジストリを操作する際は、細心の注意を払ってください。レジストリが破損してしまうと、システムを起動することができなくなります。&lt;/p&gt;&#xA;&lt;h2 id=&#34;レジストリ全体のバックアップ&#34;&gt;レジストリ全体のバックアップ&lt;/h2&gt;&#xA;&lt;p&gt;レジストリ全体をバックアップするには「復元ポイント」を作成します。復元ポイント作成時のレジストリを復元するには「システムの復元」を実行します。詳細については&lt;a href=&#34;http://windows.microsoft.com/ja-JP/windows7/Create-a-restore-point&#34;&gt;復元ポイントを作成する&lt;/a&gt;および&lt;a href=&#34;http://windows.microsoft.com/ja-JP/windows7/products/features/system-restore&#34;&gt;システムの復元&lt;/a&gt;を参照してください。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>フォントのカスタマイズ</title>
 				<link>https://user040404.github.io/fonts.html</link>
@@ -124,13 +131,6 @@
 				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
 				<guid>https://user040404.github.io/english.html</guid>
 				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;英語をマスターするには訓練を重ねることによってネイティブに近い発音と言語感覚を身につける必要があります。しかし、日本語と英語の間には言語的に大きな差異があり、他の国の人々と比べて日本人は英語の習得に多くの時間(およそ2400時間)を必要とします。また、日本では英語に触れる機会が少なく英語に親しむためには意識的に英語に接する必要があります。ここでは英語を学ぶにあたって何をすべきかを説明します。語学に王道はありませんが正しい学び方はあります。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>レジストリのバックアップ</title>
-				<link>https://user040404.github.io/backup_registry.html</link>
-				<pubDate>Wed, 01 Jan 2020 00:00:00 +0900</pubDate>
-				<guid>https://user040404.github.io/backup_registry.html</guid>
-				<description>&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;&#xA;&lt;p&gt;レジストリをバックアップする方法を紹介します。&lt;/p&gt;&#xA;&lt;h2 id=&#34;レジストリ全体のバックアップ&#34;&gt;レジストリ全体のバックアップ&lt;/h2&gt;&#xA;&lt;p&gt;レジストリ全体をバックアップするには「復元ポイント」を作成します。詳細については&lt;a href=&#34;http://windows.microsoft.com/ja-JP/windows7/Create-a-restore-point&#34;&gt;復元ポイントを作成する&lt;/a&gt;を参照してください。&lt;/p&gt;&#xA;&lt;p&gt;復元ポイントの作成によってバックアップしたレジストリを復元するには「システムの復元」を実行します。詳細については&lt;a href=&#34;http://windows.microsoft.com/ja-JP/windows7/products/features/system-restore&#34;&gt;システムの復元&lt;/a&gt;を参照してください。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>ファイルの種類</title>
